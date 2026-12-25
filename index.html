@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://cards.scryfall.io data:; connect-src https://api.scryfall.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://cards.scryfall.io data:; connect-src 'self' https://api.scryfall.com https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -53,6 +53,10 @@ ul{list-style:none;padding:0;margin:0}
 .bar{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:12px 0 8px;background:var(--soft)}
 .nums{display:flex;gap:8px;flex-wrap:wrap}
 .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.opp{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:10px 0}.keys .th{width:100%;height:auto;aspect-ratio:146/204}.keys .th img{width:100%;height:100%}.keys div{font-size:13px;line-height:1.3}
+.tip{background:var(--soft);border-radius:8px;padding:12px 14px;margin:12px 0}.swap b{display:block}
+.head>button{flex:none;white-space:nowrap}
 .empty{background:var(--soft);padding:24px;border-radius:8px;margin-top:16px}
 .empty button{margin:6px 6px 0 0}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(760px,100%);max-width:100%;max-height:100dvh;height:min(860px,100dvh);border-radius:12px}
@@ -76,7 +80,7 @@ textarea{min-height:46vh;font-family:ui-monospace,Menlo,monospace}
 .err{background:var(--buy);padding:10px 12px;border-radius:8px;margin:10px 0}
 ol{padding-left:22px}li{margin:4px 0}
 @media(max-width:640px){
- nav button{font-size:14px}h1{font-size:19px}
+ nav button{font-size:12.5px;padding:4px 1px}h1{font-size:19px}
  .row{grid-template-columns:46px minmax(0,1fr)}.row>.end{grid-column:2;justify-content:flex-start}
  .tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.tools select{width:100%}
  dialog:not(#zoom){height:100dvh;border-radius:0;margin:0}
@@ -91,9 +95,9 @@ ol{padding-left:22px}li{margin:4px 0}
  <select id="fcol" aria-label="Color"><option value="">All colors</option></select>
  <select id="sort" aria-label="Sort"><option value="name">A to Z</option><option value="new">Latest first</option><option value="set">By set</option></select></div>
  <div class="chips" id="fstat"></div><div id="cards"></div></section>
-<section id="v-decks" hidden></section><section id="v-buy" hidden></section><section id="v-up" hidden></section><section id="v-more" hidden></section>
+<section id="v-decks" hidden></section><section id="v-buy" hidden></section><section id="v-up" hidden></section><section id="v-meta" hidden></section><section id="v-more" hidden></section>
 </main>
-<nav aria-label="Sections"><button data-a="tab" data-v="cards">Cards</button><button data-a="tab" data-v="decks">Decks</button><button data-a="tab" data-v="buy">Buy</button><button data-a="tab" data-v="up">Upgrades</button><button data-a="tab" data-v="more">Settings</button></nav>
+<nav aria-label="Sections"><button data-a="tab" data-v="cards">Cards</button><button data-a="tab" data-v="decks">Decks</button><button data-a="tab" data-v="buy">Buy</button><button data-a="tab" data-v="up">Upgrades</button><button data-a="tab" data-v="meta">Meta</button><button data-a="tab" data-v="more">Settings</button></nav>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Add card</h2><button data-a="close">Close</button></div>
 <div class="db">
@@ -151,7 +155,7 @@ function remember(c){info[key(c.name)]={i:imgOf(c),c:colorOf(c),at:Date.now()}}
 let filling=false;
 async function fill(){ if(filling)return;filling=true;
  try{const names=new Map(),add=n=>{const k=key(n),x=info[k];if(k&&(!x||Date.now()-x.at>(x.x?864e5:30*864e5)))names.set(k,n.split('//')[0].trim())};
-  all('card').forEach(c=>add(c.name));[...all('deck'),...all('precon')].forEach(d=>d.list.forEach(c=>add(c.n)));all('up').forEach(c=>add(c.name));
+  all('card').forEach(c=>add(c.name));[...all('deck'),...all('precon')].forEach(d=>d.list.forEach(c=>add(c.n)));all('up').forEach(c=>add(c.name));all('opp').forEach(o=>add(o.name));if(META)META.opponents.forEach(o=>[...o.names,...o.keys,...Object.values(o.swaps).flat().map(x=>x[0])].forEach(add)),META.staples.forEach(x=>add(x.name));
   const L=[...names];for(let i=0;i<L.length;i+=75){const part=L.slice(i,i+75);
    const r=await sf('/cards/collection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(([,n])=>({name:n}))})});
    if(!r)break;r.data.forEach(remember);part.forEach(([k])=>{if(!names.has(k)||!info[k]||info[k].at<Date.now()-6e4)info[k]={x:1,at:Date.now()}});store('mtg-info',info);render()}
@@ -175,9 +179,9 @@ const thumb=(n,own)=>{const u=pic(n,own);return `<button class="th" data-a="zoom
 const seg=c=>`<div class="seg" role="group" aria-label="Status">${ST.map(s=>`<button class="${s}" data-a="stat" data-id="${esc(c.id)}" data-v="${s}" aria-pressed="${c.status===s}">${s}</button>`).join('')}</div>`;
 const chips=(L,cur,a)=>L.map(([v,t])=>`<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(t)}</button>`).join('');
 function render(){
- for(const v of['cards','decks','buy','up','more'])$('v-'+v).hidden=v!==tab;
+ for(const v of['cards','decks','buy','up','meta','more'])$('v-'+v).hidden=v!==tab;
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- ({cards:vCards,decks:vDecks,buy:vBuy,up:vUp,more:vMore})[tab]();syncLabel()}
+ ({cards:vCards,decks:vDecks,buy:vBuy,up:vUp,meta:vMeta,more:vMore})[tab]();syncLabel()}
 const blank=()=>`<div class="empty"><h2>Nothing here yet</h2><p>Bring in your MTG Masterlist Excel file, or connect sync if you already set this up on another device.</p><button class="pri" data-a="import">Import my Excel file</button><button data-a="tab" data-v="more">Connect sync</button></div>`;
 function vCards(){const C=all('card'),n=s=>C.filter(c=>!s||c.status===s).reduce((a,c)=>a+c.qty,0);
  $('fstat').innerHTML=chips([['','All '+n()],...ST.map(s=>[s,s+' '+n(s)])],fst,'fst');
@@ -218,6 +222,36 @@ function vMore(){if($('v-more').contains(document.activeElement)&&/INPUT/.test(d
  +(miss.length?`<h3>Names Scryfall doesn't recognise (${miss.length})</h3><p class="mut">Check the spelling, then fix it in Cards or with Edit list.</p><p>${miss.map(esc).join('<br>')}</p>`:'')
  +`<p class="sm mut" style="margin-top:30px">Card data and images from Scryfall. Magic: The Gathering is © Wizards of the Coast. This is an unofficial personal tool.</p>`}
 
+/* ---------- meta: opponents and swaps ---------- */
+let META=load('mtg-meta',null),oppId='',oppType='',myDeck='';
+async function loadMeta(){try{const r=await fetch('meta.json',{cache:'no-cache'});if(!r.ok)return;const m=await r.json();if(!Array.isArray(m.opponents))return;META=m;store('mtg-meta',m);if(tab==='meta')render();fill()}catch{}}
+const webUrl=u=>/^https:\/\//.test(u||'')?u:'';
+// A deck uses the advice whose name it contains, e.g. "Light-Paws All-Rounder" -> Light-Paws.
+const adviceFor=(o,d)=>{const k=d&&Object.keys(o.swaps).find(n=>key(d.name).includes(key(n)));return k?{swaps:o.swaps[k],keep:o.keep[k]||[]}:null};
+function opponents(){const mine=all('opp').map(o=>{const t=META.opponents.find(x=>x.type===o.type);return{...t,id:o.id,names:[o.name],type:o.type,decks:0,local:'',mine:o,src:'',keys:t.keys.filter(k=>o.list.some(c=>key(c.n)===key(k))),plan:'Your own entry, using the general advice for this type.'}});return[...mine,...META.opponents]}
+function guessType(list){const have=new Set(list.map(c=>key(c.n)));let best=['Control',0];for(const[t,L]of Object.entries(META.signs)){const n=L.filter(x=>have.has(key(x))).length/L.length;if(n>best[1])best=[t,n]}return best}
+const own=(T,n)=>{const s=T.S[key(n)],p=T.P[key(n)];return s?.own||p?['have','Have']:s?['come','Arriving']:['buy',"Don't have"]};
+function vMeta(){const v=$('v-meta');if(!META)return v.innerHTML='<h2>Meta</h2><p>The opponent list has not loaded. Check that meta.json is in the same repository as index.html, then reload.</p>';
+ const D=all('deck'),L=opponents(),T=tally(),d=D.find(x=>x.id===myDeck)||D.find(x=>adviceFor(META.opponents[0],x))||D[0],inD=new Set((d?.list||[]).map(c=>key(c.n)));myDeck=d?.id||'';
+ const pick=D.length?`<div class="chips" role="group" aria-label="My deck">${chips(D.map(x=>[x.id,x.name]),myDeck,'mydeck')}</div>`:'';
+ const face=o=>thumb(o.names[0]).replace(/<button[^>]*>/,'<span class="th">').replace('</button>','</span>');
+ const o=L.find(x=>x.id===oppId);
+ if(o){const A=adviceFor(o,d);let h=`<button class="link" data-a="opp" data-v="">Back to all opponents</button><div class="head"><div><h2>${o.names.map(esc).join(' + ')}</h2><span class="mut">${esc([o.type,o.decks?`${o.decks} of ${META.total} decks`:'',o.local].filter(Boolean).join(' · '))}</span></div>${o.mine?`<button data-a="editopp" data-id="${esc(o.id)}">Edit</button>`:''}</div><p>${esc(o.plan)}</p><div class="tip"><b>How to beat it</b><br>${esc(o.tip)}</div>`+pick;
+  if(!A)h+='<p>There is no swap advice for this deck yet.</p>';else{const S=A.swaps.filter(x=>!inD.has(key(x[0]))),had=[...A.swaps.filter(x=>inD.has(key(x[0]))).map(x=>x[0]),...A.keep.filter(k=>inD.has(key(k)))];
+   h+=`<h3>Suggested swaps</h3><p class="mut sm" style="margin:0">Most useful first. Swap only what you own.</p><ul>`+S.map(([i,out,why])=>{const[k,w]=own(T,i);return `<li class="row">${thumb(i)}<div class="swap"><b>In: ${esc(i)}</b><span>Out: ${inD.has(key(out))?esc(out):'your least useful card here'}</span><div class="mut sm">${esc(why)}</div></div><div class="end"><span class="pill ${k}">${w}</span>${k==='buy'?`<button data-a="got" data-v="${esc(i)}">Add</button>`:''}</div></li>`}).join('')+'</ul>'+(had.length?`<h3>Already in your deck, keep these</h3><p>${had.map(esc).join(', ')}</p>`:'')}
+  if(o.keys.length)h+=`<h3>Cards to watch for</h3><div class="keys">${o.keys.map(k=>`<div>${thumb(k)}${esc(k)}</div>`).join('')}</div>`;
+  if(webUrl(o.src))h+=`<p class="sm"><a href="${esc(webUrl(o.src))}" target="_blank" rel="noopener" style="color:var(--act)">Source</a></p>`;return v.innerHTML=h}
+ const types=[...new Set(L.map(x=>x.type))];if(oppType&&!types.includes(oppType))oppType='';
+ const B={};if(d)for(const x of META.opponents)for(const[i]of adviceFor(x,d)?.swaps||[])if(!inD.has(key(i))&&own(T,i)[0]==='buy'){const b=B[i]??={n:0,w:0};b.n++;b.w+=x.decks}
+ const best=Object.entries(B).sort((a,b)=>b[1].w-a[1].w).slice(0,5);
+ v.innerHTML=`<div class="head"><div><h2>Meta</h2><span class="mut">Duel Commander, ${esc(META.window)}, checked ${esc(META.asof)}</span></div><button data-a="newopp">+ Opponent</button></div>${pick}<div class="chips" role="group" aria-label="Opponent type">${chips([['','All types'],...types.map(t=>[t,t])],oppType,'otype')}</div>`
+ +L.filter(x=>!oppType||x.type===oppType).map(x=>`<button class="opp" data-a="opp" data-v="${esc(x.id)}">${face(x)}<span><b>${x.names.map(esc).join(' + ')}</b><br><span class="mut sm">${esc(x.type)}${x.local?' · '+esc(x.local):''}</span></span><span class="q">${x.decks?(x.decks/META.total*100).toFixed(1)+'%':'Yours'}</span></button>`).join('')
+ +(best.length?`<h3>Best matchup cards to buy for ${esc(d.name)}</h3><ul>`+best.map(([n,b])=>`<li class="row">${thumb(n)}<div><b>${esc(n)}</b><div class="mut sm">Helps against ${b.n} of ${META.opponents.length} listed decks</div></div><div class="end"><button data-a="got" data-v="${esc(n)}">Add</button></div></li>`).join('')+'</ul>':'')
+ +`<h3>Staples you will run into</h3><ul>`+META.staples.map(x=>`<li class="row">${thumb(x.name)}<div><b>${esc(x.name)}</b> <span class="q">${+x.pct}% of decks</span><div class="mut sm">${esc(x.tip)}</div></div></li>`).join('')+`</ul><p class="sm mut">Deck data from ${META.sources.map(([n,u])=>`<a href="${esc(webUrl(u))}" target="_blank" rel="noopener" style="color:var(--act)">${esc(n)}</a>`).join(', ')}. Swaps are suggestions, so adjust them after you test.</p>`}
+function openOpp(x){E=x;$('et').textContent=x.id?'Edit opponent':'Add an opponent';$('eddel').hidden=!x.id;
+ $('eb').innerHTML=`<label for="on" style="margin-top:0">Commander or player</label><input id="on" value="${esc(x.name)}" autocomplete="off"><label for="ol">Their deck list</label><p class="mut sm" style="margin:0 0 6px">Optional. Paste a Moxfield or MTGTop8 export and the type is guessed from the cards.</p><textarea id="ol" style="min-height:30vh" spellcheck="false">${esc(x.list.map(c=>c.q+' '+c.n).join('\n'))}</textarea><label for="ot">Type</label><select id="ot">${Object.keys(META.signs).map(t=>`<option ${t===x.type?'selected':''}>${esc(t)}</option>`).join('')}</select><p class="mut sm" id="og" role="status"></p>`;
+ $('ol').oninput=()=>{const[t,n]=guessType(parseList($('ol').value));if(n){$('ot').value=t;$('og').textContent='Guessed type: '+t+'. Change it if it looks wrong.'}};$('ed').showModal()}
+
 /* ---------- add / edit card ---------- */
 let F=null,prints=[],ptoken=0;
 const step=n=>{for(const i of[1,2,3])$('s'+i).hidden=i!==n;$('df').hidden=n!==3};
@@ -252,7 +286,8 @@ function openList(x){E=x;$('et').textContent=x.id?'Edit '+x.name:x.t==='deck'?'N
  $('eb').innerHTML=`<label for="en" style="margin-top:0">Name</label><input id="en" value="${esc(x.name)}" autocomplete="off"><label for="el">Cards</label><p class="mut sm" style="margin:0 0 6px">One per line, like "1 Mother of Runes". Start a line with # for a category. You can paste a Moxfield export.</p><textarea id="el" spellcheck="false">${esc(s)}</textarea>`;$('ed').showModal()}
 function openUp(x){E=x;$('et').textContent=x.id?'Edit '+x.name:'Add upgrade or matchup card';$('eddel').hidden=!x.id;const f=(i,l,v,ph='')=>`<label for="${i}">${l}</label><input id="${i}" value="${esc(v)}" placeholder="${ph}" autocomplete="off">`;
  $('eb').innerHTML=f('un','Card name',x.name)+`<label for="uk">Type</label><select id="uk"><option value="upgrade">Upgrade</option><option value="matchup" ${x.kind==='matchup'?'selected':''}>Matchup card</option></select><label for="ud">Deck</label><select id="ud">${[...new Set([...all('deck').map(d=>d.name),x.deck].filter(Boolean))].map(d=>`<option ${d===x.deck?'selected':''}>${esc(d)}</option>`).join('')}</select>`+f('ug','Group or opponent',x.group,'Board wipes, Better lands')+f('uw','Why',x.why)+f('us','Swap out',x.swap);$('ed').showModal()}
-function saveEd(){if(E.t==='up'){const n=$('un').value.trim();if(!n)return toast('Type a card name first');put(E.id||uid(),{...E,name:n,kind:$('uk').value,deck:$('ud').value,group:$('ug').value.trim(),why:$('uw').value.trim(),swap:$('us').value.trim()})}
+function saveEd(){if(E.t==='opp'){const n=$('on').value.trim();if(!n)return toast('Type a name first');const id=E.id||uid();oppId=id;put(id,{...E,name:n,type:$('ot').value,list:parseList($('ol').value).map(({n,q})=>({n,q}))})}
+ else if(E.t==='up'){const n=$('un').value.trim();if(!n)return toast('Type a card name first');put(E.id||uid(),{...E,name:n,kind:$('uk').value,deck:$('ud').value,group:$('ug').value.trim(),why:$('uw').value.trim(),swap:$('us').value.trim()})}
  else{const n=$('en').value.trim();if(!n)return toast('Give it a name first');const id=E.id||uid();deckId=id;put(id,{...E,name:n,list:parseList($('el').value)})}$('ed').close();fill()}
 
 /* ---------- read .xlsx without a library ---------- */
@@ -279,12 +314,12 @@ function fromMasterlist(W){const N={},id=(p,s,i)=>`x-${p}-${key(s)}-${i}`,now=Da
    const g=k=>{const i=H.findIndex(x=>k.test(x));return i<0?'':r[i]||''},why=g(/^why/),only=decks.find(d=>why.toLowerCase().includes(`(${d.toLowerCase()} only)`)),inT=decks.find(d=>title.toLowerCase().includes(d.toLowerCase()));
    const kind=/matchup/i.test(title)||H.includes('against')?'matchup':'upgrade';for(const d of only?[only]:inT?[inT]:decks.length?decks:['Any deck'])N[id('up',d+kind+r[0]+g(/^(type|against)/),0)]={t:'up',name:r[0],deck:d,kind,group:g(/^(type|against)/),why:why.replace(/\s*\([^()]* only\)$/,''),swap:g(/^swap/),ord:ord++}})}
  if(!nc&&!decks.length)throw Error("I couldn't find the My Cards or deck tabs in this file.");return N}
-let pend=null;
-$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;try{let N;if(/\.json$/i.test(f.name)){const j=JSON.parse(await f.text());N=j.items;if(!N||!Object.values(N).every(x=>x&&['card','deck','precon','up'].includes(x.t)))throw Error('This is not a Masterlist backup.')}else N=fromMasterlist(await readXlsx(await f.arrayBuffer()));
+let pend=null,pendAll=false;
+$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;try{let N;pendAll=/\.json$/i.test(f.name);if(pendAll){const j=JSON.parse(await f.text());N=j.items;if(!N||!Object.values(N).every(x=>x&&['card','deck','precon','up','opp'].includes(x.t)))throw Error('This is not a Masterlist backup.')}else N=fromMasterlist(await readXlsx(await f.arrayBuffer()));
   pend=N;const n=t=>Object.values(N).filter(x=>x.t===t&&!x.del).length,had=Object.values(items).some(x=>!x.del);if(!had)return applyImport();
   E=null;$('et').textContent='Replace your list?';$('eb').innerHTML=`<p>The file has ${n('card')} card rows, ${n('deck')} decks and ${n('precon')} precons. It will replace everything in this app, including prints you chose here.</p><button class="pri" data-a="doimport">Replace everything</button>`;$('ed').querySelector('.df').hidden=true;$('ed').showModal()}
  catch(e){toast('Import failed: '+e.message)}};
-function applyImport(){const N=pend,old=items;undoAll(()=>{for(const id in items)if(!N[id]&&!items[id].del)put(id,{t:items[id].t,del:1},1);for(const id in N)put(id,N[id],1)},`Imported ${Object.values(N).filter(x=>x.t==='card'&&!x.del).length} card rows`);pend=null;tab='cards';render();fill()}
+function applyImport(){const N=pend,old=items;undoAll(()=>{for(const id in items)if(!N[id]&&!items[id].del&&(items[id].t!=='opp'||pendAll))put(id,{t:items[id].t,del:1},1);for(const id in N)put(id,N[id],1)},`Imported ${Object.values(N).filter(x=>x.t==='card'&&!x.del).length} card rows`);pend=null;tab='cards';render();fill()}
 function undoAll(fn,msg){const o={...items};fn();changed();toast(msg,()=>{for(const id in items)put(id,o[id]||{t:items[id].t,del:1},1);changed()})}
 function download(name,type,s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
@@ -317,7 +352,7 @@ async function connect(){const c={repo:$('grepo').value.trim().replace(/^https:\
 
 /* ---------- actions ---------- */
 const act={
- tab:b=>{tab=b.dataset.v;render();scrollTo(0,0)},fst:b=>{fst=b.dataset.v;render()},deck:b=>{deckId=b.dataset.v;render()},updeck:b=>{upDeck=b.dataset.v;render()},hide:()=>{hideHave=!hideHave;render()},
+ tab:b=>{tab=b.dataset.v;oppId='';render();scrollTo(0,0)},fst:b=>{fst=b.dataset.v;render()},deck:b=>{deckId=b.dataset.v;render()},updeck:b=>{upDeck=b.dataset.v;render()},hide:()=>{hideHave=!hideHave;render()},
  stat:b=>{const x=items[b.dataset.id],v=b.dataset.v;if(x.status!==v)undoable(`${x.name}: ${v}`,[b.dataset.id],()=>put(b.dataset.id,{...x,status:v}))},
  arrived:b=>{const ids=tally().S[b.dataset.v].ids;undoable('Marked as owned',ids,()=>{ids.forEach(i=>put(i,{...items[i],status:'Owned'},1));changed()})},
  allarrived:()=>{const ids=all('card').filter(c=>c.status==='Ordered').map(c=>c.id);undoable(ids.length+' rows marked as owned',ids,()=>{ids.forEach(i=>put(i,{...items[i],status:'Owned'},1));changed()})},
@@ -330,6 +365,7 @@ const act={
  save:()=>{$('dlg').close();saveCard()},savemore:()=>{saveCard();const{status,from,cond}=F;openAdd({status,from,cond})},
  del:()=>{const id=F.id,n=F.name;$('dlg').close();undoable(n+' deleted',[id],()=>put(id,{t:'card',del:1}))},
  newlist:b=>openList({t:b.dataset.v,name:'',list:[]}),editlist:b=>openList({id:b.dataset.id,...items[b.dataset.id]}),newup:()=>openUp({t:'up',name:'',kind:'upgrade',deck:upDeck,group:'',why:'',swap:'',ord:1e6}),editup:b=>openUp({id:b.dataset.id,...items[b.dataset.id]}),
+ mydeck:b=>{myDeck=b.dataset.v;render()},otype:b=>{oppType=b.dataset.v;render()},opp:b=>{oppId=b.dataset.v;render();scrollTo(0,0)},newopp:()=>openOpp({t:'opp',name:'',type:'Control',list:[]}),editopp:b=>openOpp({id:b.dataset.id,...items[b.dataset.id]}),
  edsave:saveEd,eddel:()=>{const{id,t,name}=E;$('ed').close();undoable(name+' deleted',[id],()=>put(id,{t,del:1}))},
  import:()=>$('file').click(),doimport:()=>{$('ed').close();applyImport()},connect,syncnow:sync,disconnect:()=>{cfg=null;try{localStorage.removeItem('mtg-sync')}catch{}render();toast('Disconnected. Your cards are still on this device.')},
  backup:()=>download('mtg-masterlist-backup.json','application/json',JSON.stringify({v:1,items})),
@@ -341,7 +377,7 @@ for(const i of['find','fcol','sort'])$(i).addEventListener('input',vCards);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
 addEventListener('storage',e=>{if(e.key==='mtg-items'){items=load('mtg-items',{});render()}});
 try{navigator.storage?.persist?.()}catch{}
-render();sync();fill();
+render();sync();fill();loadMeta();
 </script>
 </body>
 </html>

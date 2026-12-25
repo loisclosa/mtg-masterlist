@@ -1,0 +1,1430 @@
+{
+ "v": 1,
+ "asof": "2026-12-26",
+ "total": 280,
+ "window": "last 2 weeks",
+ "sources": [
+  [
+   "MTGTop8",
+   "https://www.mtgtop8.com/format?f=EDH"
+  ],
+  [
+   "MTG COMMAND",
+   "https://mtgcommand.app/duel-commander-meta/"
+  ],
+  [
+   "MTGGoldfish",
+   "https://www.mtggoldfish.com/format-staples/duel_commander"
+  ]
+ ],
+ "opponents": [
+  {
+   "id": "uro",
+   "names": [
+    "Uro, Titan of Nature's Wrath"
+   ],
+   "type": "Control",
+   "decks": 17,
+   "local": "",
+   "plan": "Counters and bounces your cards, then brings Uro back from the graveyard for good.",
+   "tip": "Uro needs the graveyard to stay in play. Exile it early and play threats one at a time, because they can bounce the whole board.",
+   "keys": [
+    "Oko, Thief of Crowns",
+    "Evacuation",
+    "Engulf the Shore",
+    "Cyclonic Rift",
+    "Counterspell",
+    "Wash Away"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Rest in Peace",
+      "Sentinel's Eyes",
+      "Shuts off their graveyard"
+     ],
+     [
+      "Elite Spellbinder",
+      "Mask of Law and Grace",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Curse of Silence",
+      "Triclopean Sight",
+      "Name their commander or key card so it costs more"
+     ],
+     [
+      "Archivist of Oghma",
+      "Lashknife",
+      "Draws every time they fetch or tutor"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Scavenger Grounds",
+      "Evolving Wilds",
+      "Exiles graveyards on demand, yours too"
+     ],
+     [
+      "Elite Spellbinder",
+      "Cut Down",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Kaya's Guile",
+      "Disfigure",
+      "Makes them sacrifice, exiles a graveyard, or gains life"
+     ],
+     [
+      "Hope of Ghirapur",
+      "Auriok Champion",
+      "Stops noncreature spells for a turn"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Drannith Magistrate",
+     "Voice of Victory",
+     "Grand Abolisher",
+     "Scavenger Grounds",
+     "Silence"
+    ],
+    "Amalia": [
+     "Voice of Victory",
+     "Thoughtseize",
+     "Duress",
+     "Kambal, Consul of Allocation"
+    ]
+   },
+   "src": "https://www.mtgtop8.com/event?e=95819&d=926658&f=EDH"
+  },
+  {
+   "id": "deadpool",
+   "names": [
+    "Deadpool, Trading Card"
+   ],
+   "type": "Black-red",
+   "decks": 16,
+   "local": "",
+   "plan": "Strips your hand, kills early creatures for 1 mana, then attacks with cheap threats.",
+   "tip": "Nearly all their removal is black or red, so protection from those colors is your best tool. Deadpool can still swap with a protected creature.",
+   "keys": [
+    "Thoughtseize",
+    "Orcish Bowmasters",
+    "Dauthi Voidwalker",
+    "Fatal Push",
+    "Lightning Bolt",
+    "Fury"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Sanctifier en-Vec",
+      "Tithe Taker",
+      "Protection from black and red"
+     ],
+     [
+      "Brave the Elements",
+      "Loran's Escape",
+      "Protects your white creatures from one color"
+     ],
+     [
+      "Spirit Link",
+      "Erase",
+      "Lifegain to win the race"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Mask of Law and Grace",
+      "Helping Hand",
+      "Protection from black and red"
+     ],
+     [
+      "Kaya's Guile",
+      "Duress",
+      "Makes them sacrifice, exiles a graveyard, or gains life"
+     ],
+     [
+      "Portable Hole",
+      "Reprieve",
+      "Exiles a cheap permanent for 1 mana"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Mask of Law and Grace",
+     "Mother of Runes",
+     "Giver of Runes",
+     "Drannith Magistrate",
+     "Reverent Mantra"
+    ],
+    "Amalia": [
+     "Auriok Champion",
+     "Mother of Runes",
+     "Soul Warden",
+     "Swords to Plowshares"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/deadpool-trading-card/"
+  },
+  {
+   "id": "kraum",
+   "names": [
+    "Kraum, Ludevic's Opus",
+    "Yoshimaru, Ever Faithful"
+   ],
+   "type": "Aggro",
+   "decks": 15,
+   "local": "",
+   "plan": "Yoshimaru on turn 1, then a legendary land and a hasty creature every turn. Often wins by turn 4 or 5.",
+   "tip": "Deal with Yoshimaru right away. If you survive the rush, they run out of cards.",
+   "keys": [
+    "Embercleave",
+    "Forth Eorlingas!",
+    "Parallax Wave",
+    "Skullclamp",
+    "Lightning Bolt",
+    "Fury"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Portable Hole",
+      "Mesa Enchantress",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Witch Enchanter",
+      "Erase",
+      "Destroys an artifact or enchantment, or is a land"
+     ],
+     [
+      "Sanctifier en-Vec",
+      "Hope of Ghirapur",
+      "Protection from black and red"
+     ],
+     [
+      "Spirit Link",
+      "Orim's Chant",
+      "Lifegain to win the race"
+     ],
+     [
+      "Get Lost",
+      "Starfield Mystic",
+      "2-mana removal for creatures and enchantments"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Portable Hole",
+      "Duress",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Witch Enchanter",
+      "Reprieve",
+      "Destroys an artifact or enchantment, or is a land"
+     ],
+     [
+      "Get Lost",
+      "Rotten Reunion",
+      "2-mana removal for creatures and enchantments"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Drannith Magistrate",
+     "Swords to Plowshares",
+     "Path to Exile",
+     "Solitude"
+    ],
+    "Amalia": [
+     "Fatal Push",
+     "Cut Down",
+     "Disfigure",
+     "Swords to Plowshares",
+     "Soul Warden"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/kraum-ludevic-s-opus-yoshimaru-ever-faithful/"
+  },
+  {
+   "id": "atraxa",
+   "names": [
+    "Atraxa, Grand Unifier"
+   ],
+   "type": "Control",
+   "decks": 14,
+   "local": "2nd in Taytay, 4th in Marikina",
+   "plan": "Counterspells and board wipes, then Atraxa on turn 5 or a Jace and Tainted Pact win.",
+   "tip": "Win early, before turn 5. Don't commit more than you need, because they wipe once you have about three creatures.",
+   "keys": [
+    "Dream Halls",
+    "Toxic Deluge",
+    "Supreme Verdict",
+    "Teferi, Time Raveler",
+    "Tainted Pact",
+    "Wash Away"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Elite Spellbinder",
+      "Heliod's Pilgrim",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Teferi's Protection",
+      "Lashknife",
+      "Survives a board wipe"
+     ],
+     [
+      "Ranger-Captain of Eos",
+      "Archon of Sun's Grace",
+      "Sacrifice it to stop noncreature spells for a turn"
+     ],
+     [
+      "Witch Enchanter",
+      "Mirran Crusader",
+      "Destroys an artifact or enchantment, or is a land"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Hope of Ghirapur",
+      "Disfigure",
+      "Stops noncreature spells for a turn"
+     ],
+     [
+      "Elite Spellbinder",
+      "Cut Down",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Ranger-Captain of Eos",
+      "Auriok Champion",
+      "Sacrifice it to stop noncreature spells for a turn"
+     ],
+     [
+      "Teferi's Protection",
+      "Fatal Push",
+      "Survives a board wipe"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Voice of Victory",
+     "Drannith Magistrate",
+     "Grand Abolisher",
+     "Hope of Ghirapur",
+     "Silence"
+    ],
+    "Amalia": [
+     "Voice of Victory",
+     "Thoughtseize",
+     "Inquisition of Kozilek",
+     "Duress",
+     "Kambal, Consul of Allocation"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/atraxa-grand-unifier/"
+  },
+  {
+   "id": "aragorn",
+   "names": [
+    "Aragorn, King of Gondor"
+   ],
+   "type": "Control",
+   "decks": 13,
+   "local": "",
+   "plan": "Cheap counterspells and removal, then Aragorn around turn 4 with attacks you can't block.",
+   "tip": "They have few threats. Save an answer for Aragorn and for Phlage, and make them counter on your turn when they can't.",
+   "keys": [
+    "Phlage, Titan of Fire's Fury",
+    "Teferi, Time Raveler",
+    "Solitude",
+    "Swords to Plowshares",
+    "Mental Misstep",
+    "Wash Away"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Elite Spellbinder",
+      "Heliod's Pilgrim",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Sanctifier en-Vec",
+      "Lashknife",
+      "Protection from black and red"
+     ],
+     [
+      "Curse of Silence",
+      "Triclopean Sight",
+      "Name their commander or key card so it costs more"
+     ],
+     [
+      "Archivist of Oghma",
+      "Cast Out",
+      "Draws every time they fetch or tutor"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Elite Spellbinder",
+      "Disfigure",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Kaya's Guile",
+      "Cut Down",
+      "Makes them sacrifice, exiles a graveyard, or gains life"
+     ],
+     [
+      "Archivist of Oghma",
+      "Jolted Awake",
+      "Draws every time they fetch or tutor"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Voice of Victory",
+     "Drannith Magistrate",
+     "Grand Abolisher",
+     "Dust Bowl"
+    ],
+    "Amalia": [
+     "Voice of Victory",
+     "Thoughtseize",
+     "Auriok Champion",
+     "Infernal Grasp"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/aragorn-king-of-gondor/"
+  },
+  {
+   "id": "phelia",
+   "names": [
+    "Phelia, Exuberant Shepherd"
+   ],
+   "type": "Flicker and value",
+   "decks": 11,
+   "local": "4th and 6th in Taytay, 3rd in Marikina",
+   "plan": "Small white creatures with enter effects, reused each time Phelia attacks.",
+   "tip": "Phelia is a 2/2 and dies to almost anything. Containment Priest stops creatures she flickers from coming back. Doorkeeper Thrull also turns off your own Solitude trigger.",
+   "keys": [
+    "Skyclave Apparition",
+    "Solitude",
+    "Parallax Wave",
+    "Recruiter of the Guard",
+    "Containment Priest",
+    "Drannith Magistrate"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Doorkeeper Thrull",
+      "Skyclave Apparition",
+      "Stops their enter-the-battlefield triggers"
+     ],
+     [
+      "Hushbringer",
+      "Heliod's Pilgrim",
+      "Stops enter and death triggers from creatures"
+     ],
+     [
+      "Portable Hole",
+      "Mesa Enchantress",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Get Lost",
+      "Mask of Law and Grace",
+      "2-mana removal for creatures and enchantments"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Portable Hole",
+      "Duress",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Get Lost",
+      "Reprieve",
+      "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Fateful Absence",
+      "Auriok Champion",
+      "2-mana instant removal"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Containment Priest",
+     "Swords to Plowshares",
+     "Path to Exile",
+     "On Thin Ice"
+    ],
+    "Amalia": [
+     "Fatal Push",
+     "Cut Down",
+     "Disfigure",
+     "Infernal Grasp",
+     "Blood Artist"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/phelia-exuberant-shepherd/"
+  },
+  {
+   "id": "geist",
+   "names": [
+    "Geist of Saint Traft"
+   ],
+   "type": "Hexproof",
+   "decks": 10,
+   "local": "",
+   "plan": "A hexproof commander that hits hard from turn 3, backed by counterspells and flash creatures.",
+   "tip": "You can't target Geist, so removal is for everything else. Keep a good blocker back and race. For Amalia, sacrifice effects work best when Geist is alone.",
+   "keys": [
+    "Steel of the Godhead",
+    "Shorikai, Genesis Engine",
+    "Parallax Wave",
+    "Teferi, Time Raveler",
+    "Wrath of the Skies",
+    "Wash Away"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Curse of Silence",
+      "Mask of Law and Grace",
+      "Name their commander or key card so it costs more"
+     ],
+     [
+      "Witch Enchanter",
+      "Erase",
+      "Destroys an artifact or enchantment, or is a land"
+     ],
+     [
+      "Spirit Link",
+      "Ossification",
+      "Lifegain to win the race"
+     ],
+     [
+      "Elite Spellbinder",
+      "On Thin Ice",
+      "See their hand and make the best card cost 2 more"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Sheoldred's Edict",
+      "Path to Exile",
+      "They sacrifice, so hexproof and protection don't help"
+     ],
+     [
+      "Kaya's Guile",
+      "Cut Down",
+      "Makes them sacrifice, exiles a graveyard, or gains life"
+     ],
+     [
+      "Elite Spellbinder",
+      "Disfigure",
+      "See their hand and make the best card cost 2 more"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Voice of Victory",
+     "Drannith Magistrate",
+     "Grand Abolisher"
+    ],
+    "Amalia": [
+     "Thoughtseize",
+     "Inquisition of Kozilek",
+     "Sacred Cat",
+     "Lingering Souls",
+     "Voice of Victory"
+    ]
+   },
+   "src": "https://www.mtgtop8.com/event?e=95583&d=925022&f=EDH"
+  },
+  {
+   "id": "terra",
+   "names": [
+    "Terra, Magical Adept"
+   ],
+   "type": "Reanimator",
+   "decks": 10,
+   "local": "",
+   "plan": "Puts a huge creature in the graveyard and brings it back on turn 2 or 3.",
+   "tip": "Keep graveyard hate or exile removal in your opening hand. Destroying the reanimation enchantment also removes the creature. Hushbringer turns off your own enter effects too.",
+   "keys": [
+    "Archon of Cruelty",
+    "Atraxa, Grand Unifier",
+    "Animate Dead",
+    "Necromancy",
+    "Show and Tell",
+    "Sneak Attack"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Rest in Peace",
+      "Sentinel's Eyes",
+      "Shuts off their graveyard"
+     ],
+     [
+      "Hushbringer",
+      "Skyclave Apparition",
+      "Stops enter and death triggers from creatures"
+     ],
+     [
+      "Elite Spellbinder",
+      "Lashknife",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Get Lost",
+      "Triclopean Sight",
+      "2-mana removal for creatures and enchantments"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Scavenger Grounds",
+      "Evolving Wilds",
+      "Exiles graveyards on demand, yours too"
+     ],
+     [
+      "Kaya's Guile",
+      "Disfigure",
+      "Makes them sacrifice, exiles a graveyard, or gains life"
+     ],
+     [
+      "Get Lost",
+      "Cut Down",
+      "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Sheoldred's Edict",
+      "Fatal Push",
+      "They sacrifice, so hexproof and protection don't help"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Containment Priest",
+     "Scavenger Grounds",
+     "Swords to Plowshares",
+     "Path to Exile",
+     "Erase"
+    ],
+    "Amalia": [
+     "Swords to Plowshares",
+     "Path to Exile",
+     "Thoughtseize",
+     "Duress",
+     "Infernal Grasp"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/terra-magical-adept/"
+  },
+  {
+   "id": "cloud",
+   "names": [
+    "Cloud, Midgar Mercenary"
+   ],
+   "type": "Equipment",
+   "decks": 10,
+   "local": "",
+   "plan": "Cloud finds an Equipment on turn 2, usually Umezawa's Jitte, and attacks on turn 3.",
+   "tip": "Answer the Equipment first, because it moves to another creature when Cloud dies.",
+   "keys": [
+    "Umezawa's Jitte",
+    "Sword of Fire and Ice",
+    "Skullclamp",
+    "Stoneforge Mystic",
+    "Pre-War Formalwear",
+    "Parallax Wave"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Witch Enchanter",
+      "Mask of Law and Grace",
+      "Destroys an artifact or enchantment, or is a land"
+     ],
+     [
+      "Kor Sanctifiers",
+      "Mesa Enchantress",
+      "Destroys an artifact or enchantment"
+     ],
+     [
+      "Portable Hole",
+      "Lashknife",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "March of Otherworldly Light",
+      "Heliod's Pilgrim",
+      "Exiles artifacts, creatures or enchantments"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Witch Enchanter",
+      "Auriok Champion",
+      "Destroys an artifact or enchantment, or is a land"
+     ],
+     [
+      "Kor Sanctifiers",
+      "Rotten Reunion",
+      "Destroys an artifact or enchantment"
+     ],
+     [
+      "Portable Hole",
+      "Reprieve",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "March of Otherworldly Light",
+      "Curious Farm Animals",
+      "Exiles artifacts, creatures or enchantments"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Cathar Commando",
+     "Skyclave Apparition",
+     "Swords to Plowshares",
+     "Path to Exile"
+    ],
+    "Amalia": [
+     "Fatal Push",
+     "Cut Down",
+     "Disfigure",
+     "Duress",
+     "Swift Reconfiguration"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/cloud-midgar-mercenary/"
+  },
+  {
+   "id": "aerid",
+   "names": [
+    "Aerid Konstrari"
+   ],
+   "type": "Creature ramp",
+   "decks": 9,
+   "local": "",
+   "plan": "Mana creatures on turn 1 or 2, then bigger red and green threats and burn.",
+   "tip": "Kill the early mana creatures. Their removal is red, so protection from red goes a long way.",
+   "keys": [
+    "Magus of the Moon",
+    "Birthing Pod",
+    "Fury",
+    "Pyrogoyf",
+    "Fable of the Mirror-Breaker",
+    "Lightning Bolt"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Sanctifier en-Vec",
+      "Hope of Ghirapur",
+      "Protection from black and red"
+     ],
+     [
+      "Portable Hole",
+      "Mesa Enchantress",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Get Lost",
+      "Lashknife",
+      "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Brave the Elements",
+      "Loran's Escape",
+      "Protects your white creatures from one color"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Get Lost",
+      "Duress",
+      "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Portable Hole",
+      "Reprieve",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Mask of Law and Grace",
+      "Helping Hand",
+      "Protection from black and red"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Mask of Law and Grace",
+     "Mother of Runes",
+     "Giver of Runes",
+     "Swords to Plowshares"
+    ],
+    "Amalia": [
+     "Disfigure",
+     "Cut Down",
+     "Fatal Push",
+     "Auriok Champion"
+    ]
+   },
+   "src": "https://www.mtgtop8.com/event?e=95849&d=926863&f=EDH"
+  },
+  {
+   "id": "slimefoot",
+   "names": [
+    "Slimefoot and Squee"
+   ],
+   "type": "Black-red",
+   "decks": 8,
+   "local": "",
+   "plan": "Mana creatures and discard, then creatures that keep coming back from the graveyard.",
+   "tip": "Graveyard hate shuts off most of the deck. They are slower than you, so keep attacking.",
+   "keys": [
+    "Fury",
+    "Orcish Bowmasters",
+    "Goblin Bombardment",
+    "Birthing Pod",
+    "Survival of the Fittest",
+    "Endurance"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Rest in Peace",
+      "Sentinel's Eyes",
+      "Shuts off their graveyard"
+     ],
+     [
+      "Sanctifier en-Vec",
+      "Tithe Taker",
+      "Protection from black and red"
+     ],
+     [
+      "Archivist of Oghma",
+      "Cast Out",
+      "Draws every time they fetch or tutor"
+     ],
+     [
+      "Brave the Elements",
+      "Loran's Escape",
+      "Protects your white creatures from one color"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Scavenger Grounds",
+      "Evolving Wilds",
+      "Exiles graveyards on demand, yours too"
+     ],
+     [
+      "Kaya's Guile",
+      "Duress",
+      "Makes them sacrifice, exiles a graveyard, or gains life"
+     ],
+     [
+      "Mask of Law and Grace",
+      "Helping Hand",
+      "Protection from black and red"
+     ],
+     [
+      "Archivist of Oghma",
+      "Reprieve",
+      "Draws every time they fetch or tutor"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Containment Priest",
+     "Mask of Law and Grace",
+     "Mirran Crusader",
+     "Scavenger Grounds"
+    ],
+    "Amalia": [
+     "Auriok Champion",
+     "Swords to Plowshares",
+     "Path to Exile"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/slimefoot-and-squee/"
+  },
+  {
+   "id": "satya",
+   "names": [
+    "Satya, Aetherflux Genius"
+   ],
+   "type": "Flicker and value",
+   "decks": 8,
+   "local": "",
+   "plan": "Copies its own creatures each attack to repeat their enter effects.",
+   "tip": "Satya arrives on turn 4, so be ahead by then. Without other creatures to copy she does little. Doorkeeper Thrull also turns off your own enter effects.",
+   "keys": [
+    "Reflector Mage",
+    "Skyclave Apparition",
+    "True-Name Nemesis",
+    "Broadside Bombardiers",
+    "Parallax Wave",
+    "Fury"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Doorkeeper Thrull",
+      "Skyclave Apparition",
+      "Stops their enter-the-battlefield triggers"
+     ],
+     [
+      "Sanctifier en-Vec",
+      "Lashknife",
+      "Protection from black and red"
+     ],
+     [
+      "Portable Hole",
+      "Mesa Enchantress",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Get Lost",
+      "Triclopean Sight",
+      "2-mana removal for creatures and enchantments"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Get Lost",
+      "Duress",
+      "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Portable Hole",
+      "Rotten Reunion",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Fateful Absence",
+      "Reprieve",
+      "2-mana instant removal"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Voice of Victory",
+     "Drannith Magistrate",
+     "Swords to Plowshares"
+    ],
+    "Amalia": [
+     "Voice of Victory",
+     "Fatal Push",
+     "Cut Down",
+     "Swords to Plowshares"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/satya-aetherflux-genius/"
+  },
+  {
+   "id": "lightpaws",
+   "names": [
+    "Light-Paws, Emperor's Voice"
+   ],
+   "type": "Auras",
+   "decks": 8,
+   "local": "1st in Taytay",
+   "plan": "The aura deck you play yourself: one protected creature that grows every turn.",
+   "tip": "Remove Light-Paws before she has auras and protection. After that, destroy the auras or use sacrifice effects.",
+   "keys": [
+    "Ethereal Armor",
+    "All That Glitters",
+    "Daybreak Coronet",
+    "Mother of Runes",
+    "Kor Spiritdancer",
+    "Reverent Mantra"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Witch Enchanter",
+      "Mask of Law and Grace",
+      "Destroys an artifact or enchantment, or is a land"
+     ],
+     [
+      "Kor Sanctifiers",
+      "Lashknife",
+      "Destroys an artifact or enchantment"
+     ],
+     [
+      "March of Otherworldly Light",
+      "Triclopean Sight",
+      "Exiles artifacts, creatures or enchantments"
+     ],
+     [
+      "Portable Hole",
+      "Mesa Enchantress",
+      "Exiles a cheap permanent for 1 mana"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Sheoldred's Edict",
+      "Path to Exile",
+      "They sacrifice, so hexproof and protection don't help"
+     ],
+     [
+      "Kaya's Guile",
+      "Auriok Champion",
+      "Makes them sacrifice, exiles a graveyard, or gains life"
+     ],
+     [
+      "Witch Enchanter",
+      "Reprieve",
+      "Destroys an artifact or enchantment, or is a land"
+     ],
+     [
+      "Portable Hole",
+      "Duress",
+      "Exiles a cheap permanent for 1 mana"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Erase",
+     "Cathar Commando",
+     "Drannith Magistrate",
+     "Swords to Plowshares",
+     "Solitude"
+    ],
+    "Amalia": [
+     "Fatal Push",
+     "Cut Down",
+     "Swift Reconfiguration",
+     "Infernal Grasp"
+    ]
+   },
+   "src": "https://www.mtgtop8.com/event?e=95312&f=EDH"
+  },
+  {
+   "id": "glarb",
+   "names": [
+    "Glarb, Calamity's Augur"
+   ],
+   "type": "Combo",
+   "decks": 7,
+   "local": "",
+   "plan": "Counterspells and discard, then Jace, Wielder of Mysteries with an empty library.",
+   "tip": "Keep pressure on and save a Silence effect for the combo turn. If Jace leaves after their library is empty, they lose on their next draw.",
+   "keys": [
+    "Jace, Wielder of Mysteries",
+    "Tainted Pact",
+    "Thought Lash",
+    "Demonic Consultation",
+    "Mental Misstep",
+    "Toxic Deluge"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Ranger-Captain of Eos",
+      "Heliod's Pilgrim",
+      "Sacrifice it to stop noncreature spells for a turn"
+     ],
+     [
+      "Elite Spellbinder",
+      "Lashknife",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Curse of Silence",
+      "Triclopean Sight",
+      "Name their commander or key card so it costs more"
+     ],
+     [
+      "Archivist of Oghma",
+      "Cast Out",
+      "Draws every time they fetch or tutor"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Hope of Ghirapur",
+      "Auriok Champion",
+      "Stops noncreature spells for a turn"
+     ],
+     [
+      "Ranger-Captain of Eos",
+      "Disfigure",
+      "Sacrifice it to stop noncreature spells for a turn"
+     ],
+     [
+      "Elite Spellbinder",
+      "Cut Down",
+      "See their hand and make the best card cost 2 more"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Drannith Magistrate",
+     "Voice of Victory",
+     "Hope of Ghirapur",
+     "Silence",
+     "Orim's Chant"
+    ],
+    "Amalia": [
+     "Voice of Victory",
+     "Thoughtseize",
+     "Duress",
+     "Inquisition of Kozilek",
+     "Kambal, Consul of Allocation"
+    ]
+   },
+   "src": "https://mtgcommand.app/primer/duel-commander/glarb-calamity-s-augur/"
+  },
+  {
+   "id": "tifa",
+   "names": [
+    "Tifa Lockhart"
+   ],
+   "type": "Creature ramp",
+   "decks": 4,
+   "local": "2nd in Marikina",
+   "plan": "One cheap creature whose power doubles with every land they play, so she can win in one big attack.",
+   "tip": "Never let Tifa attack unanswered. Remove her early, or in response to the landfall trigger.",
+   "keys": [
+    "Tifa Lockhart"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Portable Hole",
+      "Mesa Enchantress",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
+      "Get Lost",
+      "Mask of Law and Grace",
+      "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Fateful Absence",
+      "Lashknife",
+      "2-mana instant removal"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Get Lost",
+      "Duress",
+      "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Sheoldred's Edict",
+      "Reprieve",
+      "They sacrifice, so hexproof and protection don't help"
+     ],
+     [
+      "Portable Hole",
+      "Auriok Champion",
+      "Exiles a cheap permanent for 1 mana"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Swords to Plowshares",
+     "Path to Exile",
+     "Solitude",
+     "On Thin Ice",
+     "Ossification"
+    ],
+    "Amalia": [
+     "Fatal Push",
+     "Cut Down",
+     "Infernal Grasp",
+     "Swords to Plowshares",
+     "Path to Exile"
+    ]
+   },
+   "src": "https://www.mtgtop8.com/archetype?a=2643&meta=115&f=EDH"
+  },
+  {
+   "id": "banner",
+   "names": [
+    "Bruce Banner"
+   ],
+   "type": "Control",
+   "decks": 3,
+   "local": "1st in Marikina",
+   "plan": "Blue, red and green control: lots of counterspells, burn and small board wipes around the commander.",
+   "tip": "They have few creatures, so spot removal is weak. Protection from red beats most of their answers.",
+   "keys": [
+    "Fury",
+    "Brotherhood's End",
+    "Pyrokinesis",
+    "Oko, Thief of Crowns",
+    "Mystic Confluence",
+    "Wash Away"
+   ],
+   "swaps": {
+    "Light-Paws": [
+     [
+      "Sanctifier en-Vec",
+      "Lashknife",
+      "Protection from black and red"
+     ],
+     [
+      "Elite Spellbinder",
+      "Heliod's Pilgrim",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Curse of Silence",
+      "Triclopean Sight",
+      "Name their commander or key card so it costs more"
+     ],
+     [
+      "Teferi's Protection",
+      "Mesa Enchantress",
+      "Survives a board wipe"
+     ]
+    ],
+    "Amalia": [
+     [
+      "Elite Spellbinder",
+      "Cut Down",
+      "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Hope of Ghirapur",
+      "Disfigure",
+      "Stops noncreature spells for a turn"
+     ],
+     [
+      "Teferi's Protection",
+      "Rotten Reunion",
+      "Survives a board wipe"
+     ]
+    ]
+   },
+   "keep": {
+    "Light-Paws": [
+     "Mask of Law and Grace",
+     "Voice of Victory",
+     "Drannith Magistrate",
+     "Grand Abolisher"
+    ],
+    "Amalia": [
+     "Auriok Champion",
+     "Voice of Victory",
+     "Thoughtseize",
+     "Kambal, Consul of Allocation"
+    ]
+   },
+   "src": "https://www.mtgtop8.com/event?e=95850&f=EDH"
+  }
+ ],
+ "staples": [
+  {
+   "name": "Swords to Plowshares",
+   "pct": 55,
+   "tip": "Keep a protection spell up when your best creature attacks."
+  },
+  {
+   "name": "Wash Away",
+   "pct": 54,
+   "tip": "Counters your commander for 1 blue mana, because it isn't cast from hand. Bait it, or cast your commander with Voice of Victory out."
+  },
+  {
+   "name": "Mental Misstep",
+   "pct": 52,
+   "tip": "Counters 1-mana spells for free. Don't rely on a single 1-drop."
+  },
+  {
+   "name": "Fatal Push",
+   "pct": 50,
+   "tip": "Kills your 1 and 2-mana creatures. Protection from black stops it."
+  },
+  {
+   "name": "Force Spike",
+   "pct": 46,
+   "tip": "Leave 1 extra mana when you can."
+  },
+  {
+   "name": "Spell Snare",
+   "pct": 44,
+   "tip": "Counters 2-mana spells, and both your commanders cost 2."
+  },
+  {
+   "name": "Mana Leak",
+   "pct": 43,
+   "tip": "Leave 3 extra mana late in the game."
+  },
+  {
+   "name": "Memory Lapse",
+   "pct": 41,
+   "tip": "Puts your spell back on top of your library, so you lose a turn, not the card."
+  },
+  {
+   "name": "Solitude",
+   "pct": 40,
+   "tip": "Exiles a creature for free. Protection from white stops it."
+  },
+  {
+   "name": "Subtlety",
+   "pct": 38,
+   "tip": "Can send your commander back to the library for free. Play around it with Voice of Victory."
+  },
+  {
+   "name": "Orcish Bowmasters",
+   "pct": 35,
+   "tip": "Kills your 1-toughness creatures and punishes extra draws."
+  }
+ ],
+ "signs": {
+  "Control": [
+   "Counterspell",
+   "Mana Leak",
+   "Wash Away",
+   "Memory Lapse",
+   "Remand",
+   "Cryptic Command",
+   "Supreme Verdict",
+   "Mystic Confluence",
+   "Force Spike",
+   "Spell Snare"
+  ],
+  "Black-red": [
+   "Thoughtseize",
+   "Orcish Bowmasters",
+   "Dauthi Voidwalker",
+   "Fatal Push",
+   "Lightning Bolt",
+   "Pyrogoyf",
+   "Barrowgoyf",
+   "Grief",
+   "Duress",
+   "Kolaghan's Command"
+  ],
+  "Aggro": [
+   "Embercleave",
+   "Forth Eorlingas!",
+   "Laelia, the Blade Reforged",
+   "Headliner Scarlett",
+   "Kari Zev, Skyship Raider",
+   "Loyal Apprentice",
+   "Lightning Bolt",
+   "Chain Lightning",
+   "Goblin Guide",
+   "Monastery Swiftspear"
+  ],
+  "Flicker and value": [
+   "Ephemerate",
+   "Flickerwisp",
+   "Blade Splicer",
+   "Recruiter of the Guard",
+   "Phelia, Exuberant Shepherd",
+   "Reflector Mage",
+   "Skyclave Apparition",
+   "Charming Prince",
+   "Soulherder",
+   "Restoration Angel"
+  ],
+  "Hexproof": [
+   "Steel of the Godhead",
+   "Geist of Saint Traft",
+   "Aqueous Form",
+   "Invisible Stalker",
+   "True-Name Nemesis",
+   "Slippery Bogle",
+   "Gladecover Scout"
+  ],
+  "Reanimator": [
+   "Animate Dead",
+   "Necromancy",
+   "Dance of the Dead",
+   "Archon of Cruelty",
+   "Exhume",
+   "Griselbrand",
+   "Goryo's Vengeance",
+   "Persist",
+   "Ashen Rider",
+   "Living Death",
+   "Unburial Rites"
+  ],
+  "Equipment": [
+   "Umezawa's Jitte",
+   "Sword of Fire and Ice",
+   "Sword of Feast and Famine",
+   "Stoneforge Mystic",
+   "Puresteel Paladin",
+   "Skullclamp",
+   "Sigarda's Aid",
+   "Pre-War Formalwear",
+   "Colossus Hammer"
+  ],
+  "Creature ramp": [
+   "Llanowar Elves",
+   "Elvish Mystic",
+   "Fyndhorn Elves",
+   "Birds of Paradise",
+   "Arbor Elf",
+   "Utopia Sprawl",
+   "Wild Growth",
+   "Delighted Halfling",
+   "Green Sun's Zenith",
+   "Sowing Mycospawn"
+  ],
+  "Auras": [
+   "Ethereal Armor",
+   "All That Glitters",
+   "Daybreak Coronet",
+   "Hyena Umbra",
+   "Kor Spiritdancer",
+   "Sram, Senior Edificer",
+   "Rancor",
+   "Sentinel's Eyes",
+   "Light-Paws, Emperor's Voice"
+  ],
+  "Combo": [
+   "Jace, Wielder of Mysteries",
+   "Demonic Consultation",
+   "Thought Lash",
+   "Tainted Pact",
+   "Doomsday",
+   "Laboratory Maniac",
+   "Dream Halls",
+   "Brain Freeze",
+   "Grapeshot",
+   "Aetherflux Reservoir"
+  ]
+ }
+}
