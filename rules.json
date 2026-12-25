@@ -1,0 +1,444 @@
+{
+ "v": 1,
+ "turn": [
+  {
+   "n": "Untap",
+   "t": "Untap all your permanents. Nobody can cast anything here.",
+   "tip": ""
+  },
+  {
+   "n": "Upkeep",
+   "t": "\"At the beginning of your upkeep\" abilities happen.",
+   "tip": "The best time to cast Silence or Orim's Chant on their turn, before they draw."
+  },
+  {
+   "n": "Draw",
+   "t": "Draw 1 card. The player who goes first skips this on turn 1.",
+   "tip": ""
+  },
+  {
+   "n": "Main phase 1",
+   "t": "Play a land (1 per turn), and cast creatures, Auras and sorceries.",
+   "tip": "Cast Auras here if you want them to help in combat."
+  },
+  {
+   "n": "Start of combat",
+   "t": "You say you are going to combat. This is their last chance to act before you attack.",
+   "tip": ""
+  },
+  {
+   "n": "Attack",
+   "t": "Choose attackers and tap them, unless they have vigilance. New creatures can't attack without haste.",
+   "tip": ""
+  },
+  {
+   "n": "Block",
+   "t": "They choose blockers. After blocks, both players can still cast instants.",
+   "tip": "A protection spell here can save your creature from the blocker."
+  },
+  {
+   "n": "Damage",
+   "t": "Creatures deal damage at the same time. First strike and double strike deal theirs earlier.",
+   "tip": ""
+  },
+  {
+   "n": "Main phase 2",
+   "t": "Same as main phase 1. You can play your land here if you haven't yet.",
+   "tip": "If you don't need a card for combat, cast it here so they know less."
+  },
+  {
+   "n": "End step",
+   "t": "\"At the beginning of the end step\" abilities happen. Both players can still cast instants.",
+   "tip": "On their turn, this is a good time for a flash creature, because it can attack on your turn."
+  },
+  {
+   "n": "Cleanup",
+   "t": "Discard down to 7 cards. Damage on creatures goes away, and \"until end of turn\" effects end.",
+   "tip": ""
+  }
+ ],
+ "basics": [
+  {
+   "n": "Life",
+   "t": "You start at 20."
+  },
+  {
+   "n": "Deck",
+   "t": "Exactly 100 cards with your commander, and one copy of each card except basic lands."
+  },
+  {
+   "n": "Commander damage",
+   "t": "It doesn't exist in Duel Commander. Only life total matters, so 21 damage from one commander is not a special rule."
+  },
+  {
+   "n": "Commander tax",
+   "t": "Each time you cast your commander again from the command zone, it costs 2 more. The first time has no extra cost."
+  },
+  {
+   "n": "When your commander leaves",
+   "t": "If it dies or is exiled, you may put it back in the command zone. You choose."
+  },
+  {
+   "n": "Mulligan",
+   "t": "Draw 7 new cards, then put 1 card on the bottom for each mulligan you took."
+  },
+  {
+   "n": "Match",
+   "t": "Usually best of three, with no sideboard."
+  },
+  {
+   "n": "Losing",
+   "t": "You lose at 0 life, with 10 poison counters, or if you must draw from an empty library."
+  }
+ ],
+ "words": [
+  {
+   "g": "Keeping things safe",
+   "n": "Ward",
+   "m": "ward",
+   "t": "When an opponent targets it, they must pay the ward cost or their spell or ability is countered. Amalia's ward costs 3 life."
+  },
+  {
+   "g": "Keeping things safe",
+   "n": "Protection",
+   "m": "protection from",
+   "t": "From that color, it can't be damaged, enchanted, equipped, blocked or targeted. It doesn't stop board wipes that say \"destroy all\". Auras of that color fall off, even your own."
+  },
+  {
+   "g": "Keeping things safe",
+   "n": "Hexproof",
+   "m": "hexproof",
+   "t": "Opponents can't target it. You still can. Sacrifice effects and board wipes still work on it."
+  },
+  {
+   "g": "Keeping things safe",
+   "n": "Shroud",
+   "m": "shroud",
+   "t": "Nobody can target it, not even you."
+  },
+  {
+   "g": "Keeping things safe",
+   "n": "Indestructible",
+   "m": "indestructible",
+   "t": "Damage and \"destroy\" don't kill it. Exile, sacrifice and -1/-1 effects still work."
+  },
+  {
+   "g": "Keeping things safe",
+   "n": "Umbra armor",
+   "m": "umbra armor|totem armor",
+   "t": "If the creature would be destroyed, the Aura is destroyed instead and the creature survives. It doesn't help against exile."
+  },
+  {
+   "g": "Keeping things safe",
+   "n": "Phase out",
+   "m": "phases? out|phasing",
+   "t": "It is treated as if it isn't there until its controller's next untap step. Auras and counters stay on it."
+  },
+  {
+   "g": "Combat",
+   "n": "Flying",
+   "m": "flying",
+   "t": "Only creatures with flying or reach can block it."
+  },
+  {
+   "g": "Combat",
+   "n": "Reach",
+   "m": "reach",
+   "t": "It can block creatures with flying."
+  },
+  {
+   "g": "Combat",
+   "n": "First strike",
+   "m": "first strike",
+   "t": "Deals its combat damage before creatures without it, so it can kill a blocker and take nothing back."
+  },
+  {
+   "g": "Combat",
+   "n": "Double strike",
+   "m": "double strike",
+   "t": "Deals combat damage twice: once early, and once at the normal time."
+  },
+  {
+   "g": "Combat",
+   "n": "Trample",
+   "m": "trample",
+   "t": "Damage left over after killing the blockers goes to the player."
+  },
+  {
+   "g": "Combat",
+   "n": "Vigilance",
+   "m": "vigilance",
+   "t": "Attacking doesn't tap it, so it can still block next turn."
+  },
+  {
+   "g": "Combat",
+   "n": "Lifelink",
+   "m": "lifelink",
+   "t": "You gain life equal to the damage it deals. With Amalia, that counts as gaining life."
+  },
+  {
+   "g": "Combat",
+   "n": "Deathtouch",
+   "m": "deathtouch",
+   "t": "Any amount of damage it deals to a creature is enough to destroy it."
+  },
+  {
+   "g": "Combat",
+   "n": "Menace",
+   "m": "menace",
+   "t": "It must be blocked by two or more creatures."
+  },
+  {
+   "g": "Combat",
+   "n": "Haste",
+   "m": "haste",
+   "t": "It can attack and use tap abilities the turn it arrives."
+  },
+  {
+   "g": "Combat",
+   "n": "Defender",
+   "m": "defender",
+   "t": "It can't attack."
+  },
+  {
+   "g": "Combat",
+   "n": "Prowess",
+   "m": "prowess",
+   "t": "It gets +1/+1 until end of turn when you cast a spell that isn't a creature."
+  },
+  {
+   "g": "Casting",
+   "n": "Flash",
+   "m": "flash",
+   "t": "You can cast it any time you could cast an instant, even on their turn."
+  },
+  {
+   "g": "Casting",
+   "n": "Enchant",
+   "m": "enchant creature|enchant permanent|enchant player",
+   "t": "The Aura is attached to that kind of thing. If the target is gone before it resolves, the Aura goes to the graveyard."
+  },
+  {
+   "g": "Casting",
+   "n": "Equip",
+   "m": "equip",
+   "t": "Pay the cost to attach it to your creature, only when you could cast a sorcery. It stays when the creature dies."
+  },
+  {
+   "g": "Casting",
+   "n": "Kicker",
+   "m": "kicker|kicked",
+   "t": "An optional extra cost when you cast it, for an extra effect."
+  },
+  {
+   "g": "Casting",
+   "n": "Evoke",
+   "m": "evoke",
+   "t": "Cast it for the evoke cost instead. You get its enter effect, then it is sacrificed. That's how Solitude is free."
+  },
+  {
+   "g": "Casting",
+   "n": "Cleave",
+   "m": "cleave",
+   "t": "Pay the cleave cost to remove the words in square brackets, which makes the spell do more."
+  },
+  {
+   "g": "Casting",
+   "n": "Convoke",
+   "m": "convoke",
+   "t": "Tap your creatures to help pay for the spell."
+  },
+  {
+   "g": "Casting",
+   "n": "Offspring",
+   "m": "offspring",
+   "t": "Pay extra to also get a 1/1 token copy of the creature."
+  },
+  {
+   "g": "Casting",
+   "n": "Companion",
+   "m": "companion",
+   "t": "A card that starts outside the game if your whole deck follows its rule."
+  },
+  {
+   "g": "Casting",
+   "n": "Partner",
+   "m": "partner",
+   "t": "You can have two commanders if both have partner."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Escape",
+   "m": "escape",
+   "t": "Cast it from your graveyard by paying the escape cost and exiling other cards from there. It counts as casting, so an Aura cast this way triggers Light-Paws and Sram."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Flashback",
+   "m": "flashback",
+   "t": "Cast it from your graveyard for the flashback cost, then exile it."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Disturb",
+   "m": "disturb",
+   "t": "Cast it from your graveyard as its back side for the disturb cost."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Embalm",
+   "m": "embalm",
+   "t": "Pay the cost and exile the card from your graveyard to make a token copy of it. Only when you could cast a sorcery."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Explore",
+   "m": "explores?",
+   "t": "Reveal your top card. A land goes to your hand. Anything else puts a +1/+1 counter on the creature, and you choose whether that card stays on top or goes to the graveyard."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Scry",
+   "m": "scry",
+   "t": "Look at that many top cards. Put any on the bottom and the rest back on top in any order."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Surveil",
+   "m": "surveil",
+   "t": "Like scry, but the cards you don't want go to your graveyard."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Mill",
+   "m": "mills?",
+   "t": "Put that many cards from the top of the library into the graveyard."
+  },
+  {
+   "g": "Graveyard and library",
+   "n": "Delve",
+   "m": "delve",
+   "t": "Exile cards from your graveyard to help pay for the spell."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Landfall",
+   "m": "landfall",
+   "t": "Happens each time a land enters under your control."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Crew",
+   "m": "crew",
+   "t": "Tap creatures with that much total power to turn the Vehicle into a creature until end of turn."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Token",
+   "m": "tokens?",
+   "t": "A permanent that isn't a card. If it leaves the battlefield, it is gone for good."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Treasure",
+   "m": "treasure",
+   "t": "A token you can tap and sacrifice for 1 mana of any color."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Clue",
+   "m": "clue|investigate",
+   "t": "A token you can sacrifice for 2 mana to draw a card."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Monarch",
+   "m": "monarch",
+   "t": "The monarch draws an extra card at their end step. Hit the monarch with a creature in combat to take it."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Energy",
+   "m": "\\{E\\}",
+   "t": "A counter you keep and spend on cards that ask for it."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Toxic",
+   "m": "toxic",
+   "t": "Combat damage to a player also gives that many poison counters. 10 poison loses the game."
+  },
+  {
+   "g": "Things on the table",
+   "n": "Legend rule",
+   "m": "legend rule",
+   "t": "If you control two legendary permanents with the same name, you keep one and the other goes to the graveyard."
+  },
+  {
+   "g": "Words players say",
+   "n": "The stack",
+   "m": "",
+   "t": "Spells and abilities wait here before they happen. The last one added happens first, so you can answer a spell with your own."
+  },
+  {
+   "g": "Words players say",
+   "n": "Priority",
+   "m": "",
+   "t": "Your chance to act. After each spell, both players may respond before it happens."
+  },
+  {
+   "g": "Words players say",
+   "n": "Cast or put onto the battlefield",
+   "m": "",
+   "t": "These are different. The Aura Light-Paws finds is put onto the battlefield, so it doesn't count as cast and can't be countered."
+  },
+  {
+   "g": "Words players say",
+   "n": "Target",
+   "m": "",
+   "t": "If a card says \"target\", hexproof, ward and protection matter. If it doesn't say it, they don't help."
+  },
+  {
+   "g": "Words players say",
+   "n": "Destroy, exile, sacrifice",
+   "m": "",
+   "t": "Destroy sends it to the graveyard, and indestructible stops it. Exile removes it without using the graveyard. With sacrifice, the player who controls it gives it up, so protection and indestructible don't help."
+  },
+  {
+   "g": "Words players say",
+   "n": "Mana value",
+   "m": "mana value",
+   "t": "The total mana cost as one number. A card that costs 1 and a white has mana value 2."
+  },
+  {
+   "g": "Words players say",
+   "n": "Enters (ETB)",
+   "m": "",
+   "t": "An ability that happens when something arrives. Players still say \"ETB\", for \"enters the battlefield\"."
+  },
+  {
+   "g": "Words players say",
+   "n": "Board wipe",
+   "m": "",
+   "t": "A spell that removes all or most creatures at once."
+  },
+  {
+   "g": "Words players say",
+   "n": "Tutor",
+   "m": "",
+   "t": "A card that searches your library for a card you want."
+  },
+  {
+   "g": "Words players say",
+   "n": "Edict",
+   "m": "",
+   "t": "An effect that makes a player sacrifice a creature. It gets around hexproof and protection."
+  },
+  {
+   "g": "Words players say",
+   "n": "Flicker or blink",
+   "m": "",
+   "t": "Exile a creature and bring it back, so its enter effect happens again."
+  }
+ ]
+}

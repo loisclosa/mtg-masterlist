@@ -76,6 +76,7 @@ label,.lab{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
 textarea{min-height:46vh;font-family:ui-monospace,Menlo,monospace}
 .side,.copy{scroll-margin-top:84px}.copy{margin-top:30px;border-top:1px solid var(--line);padding-top:6px}.copy textarea{min-height:170px;margin:10px 0}.side .row{grid-template-columns:46px minmax(0,1fr)}.side .row>.end{grid-column:2;justify-content:flex-start}
 @media(min-width:900px){.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}.side{position:sticky;top:78px;max-height:calc(100dvh - 150px);overflow:auto;background:var(--soft);border-radius:10px;padding:0 16px 16px}.side .th{background:var(--bg)}.jump{display:none}}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.step>i{font-style:normal;font-weight:700;background:var(--act);color:var(--onact);border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-size:14px}
 .cimg{width:min(300px,78vw);border-radius:14px;display:block;margin:0 auto 14px}.face{border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 12px}.face p{margin:8px 0;white-space:pre-line}
 .sym{display:inline-block;min-width:1.35em;height:1.35em;line-height:1.35em;border-radius:1em;text-align:center;font-size:.82em;font-weight:700;padding:0 .25em;background:#cfc8c2;color:#17120f;vertical-align:.05em;margin:0 1px}.sW{background:#fbf3c4}.sU{background:#a9d8f3}.sB{background:#b9aeb0}.sR{background:#f3a68c}.sG{background:#9ad0ab}
 .look{position:relative}#csug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}
@@ -100,8 +101,8 @@ ol{padding-left:22px}li{margin:4px 0}
  <div class="tools"><input id="find" type="search" placeholder="Find in my cards" aria-label="Find in my cards" autocomplete="off">
  <select id="fcol" aria-label="Color"><option value="">All colors</option></select>
  <select id="sort" aria-label="Sort"><option value="name">A to Z</option><option value="new">Latest first</option><option value="set">By set</option></select></div>
- <div class="chips" id="fstat"></div><button data-a="lookup">Look up any card</button><div id="cards"></div></section>
-<section id="v-decks" hidden></section><section id="v-buy" hidden></section><section id="v-up" hidden></section><section id="v-meta" hidden></section><section id="v-more" hidden></section>
+ <div class="chips" id="fstat"></div><div class="chips"><button data-a="lookup">Look up any card</button><button data-a="tab" data-v="rules">Rules cheat sheet</button></div><div id="cards"></div></section>
+<section id="v-decks" hidden></section><section id="v-buy" hidden></section><section id="v-up" hidden></section><section id="v-meta" hidden></section><section id="v-rules" hidden><button class="link" data-a="tab" data-v="cards">Back to cards</button><h2>Rules cheat sheet</h2><input id="rq" type="search" placeholder="Find a word, like ward or escape" aria-label="Find a rule" autocomplete="off" style="margin-top:10px"><div id="rb"></div></section><section id="v-more" hidden></section>
 </main>
 <nav aria-label="Sections"><button data-a="tab" data-v="cards">Cards</button><button data-a="tab" data-v="decks">Decks</button><button data-a="tab" data-v="buy">Buy</button><button data-a="tab" data-v="up">Upgrades</button><button data-a="tab" data-v="meta">Meta</button><button data-a="tab" data-v="more">Settings</button></nav>
 
@@ -186,9 +187,9 @@ const thumb=(n,own)=>{const u=pic(n,own);return `<button class="th" data-a="card
 const seg=c=>`<div class="seg" role="group" aria-label="Status">${ST.map(s=>`<button class="${s}" data-a="stat" data-id="${esc(c.id)}" data-v="${s}" aria-pressed="${c.status===s}">${s}</button>`).join('')}</div>`;
 const chips=(L,cur,a)=>L.map(([v,t])=>`<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(t)}</button>`).join('');
 function render(){
- for(const v of['cards','decks','buy','up','meta','more'])$('v-'+v).hidden=v!==tab;
+ for(const v of['cards','decks','buy','up','meta','rules','more'])$('v-'+v).hidden=v!==tab;
  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- ({cards:vCards,decks:vDecks,buy:vBuy,up:vUp,meta:vMeta,more:vMore})[tab]();syncLabel()}
+ ({cards:vCards,decks:vDecks,buy:vBuy,up:vUp,meta:vMeta,rules:vRules,more:vMore})[tab]();syncLabel()}
 const blank=()=>`<div class="empty"><h2>Nothing here yet</h2><p>Bring in your MTG Masterlist Excel file, or connect sync if you already set this up on another device.</p><button class="pri" data-a="import">Import my Excel file</button><button data-a="tab" data-v="more">Connect sync</button></div>`;
 function vCards(){const C=all('card'),n=s=>C.filter(c=>!s||c.status===s).reduce((a,c)=>a+c.qty,0);
  $('fstat').innerHTML=chips([['','All '+n()],...ST.map(s=>[s,s+' '+n(s)])],fst,'fst');
@@ -203,20 +204,21 @@ function vDecks(){const D=all('deck'),P=all('precon'),T=tally();let d=[...D,...P
  if(!d)return $('v-decks').innerHTML=h+blank();
  const tot=d.list.reduce((a,c)=>a+c.q,0);h+=`<div class="head"><div><h2>${esc(d.name)}</h2><span class="mut">${tot} cards</span></div><button data-a="editlist" data-id="${esc(d.id)}">Edit list</button></div>`;
  if(d.t==='deck'){h+=`<div class="chips" role="group" aria-label="Deck view">${chips([['list','Cards'],['check','Deck check'],['notes','Combo notes']],dview,'dview')}</div>`;if(dview!=='list')return $('v-decks').innerHTML=h+(dview==='check'?deckCheck(d):notesView(d))}
- const R=d.list.map(c=>[c,d.t==='deck'?state(d,c,T):null]);
+ const BR=d.t==='precon'?new Map(borrowed(T).map(b=>[b.k,b])):null,R=d.list.map(c=>[c,d.t==='deck'?state(d,c,T):BR.has(key(c.n))?['share',`${BR.get(key(c.n)).q} used in ${BR.get(key(c.n)).decks}`]:null]);
  if(d.t==='deck'){const K={have:0,share:0,come:0,buy:0};R.forEach(([c,s])=>K[s[0]]+=c.q);const W={have:'Have',share:'Shared',come:'Arriving',buy:'Buy'};
   h+=`<div class="bar">${Object.entries(K).map(([k,n])=>`<i class="${k}" style="width:${n/(tot||1)*100}%"></i>`).join('')}</div><div class="nums">${Object.entries(K).map(([k,n])=>`<span class="pill ${k}">${W[k]} ${n}</span>`).join('')}</div><div class="chips"><button data-a="hide" aria-pressed="${hideHave}">Only what's missing</button><button class="jump" data-a="jump" data-v="side">Upgrades and meta cards</button><button data-a="jump" data-v="copy">Copy missing cards</button></div><div class="cols"><div>`}
  const G=new Map();R.filter(([,s])=>!(hideHave&&s&&(s[0]==='have'||s[0]==='share'))).forEach(r=>{const g=r[0].c||(d.t==='deck'?'Other':'Cards');G.has(g)||G.set(g,[]);G.get(g).push(r)});
  for(const[g,L]of G)h+=`<h3>${esc(g)}</h3><ul>`+L.map(([c,s])=>`<li class="row">${thumb(c.n)}<div><button class="nm" data-a="card" data-v="${esc(c.n)}">${esc(c.n)}</button> <span class="q">×${c.q}</span><div class="mut sm">${esc(col(c.n))}</div></div><div class="end">${s?`<span class="pill ${s[0]}">${esc(s[1])}</span>`:''}${s?.[0]==='buy'?`<button data-a="got" data-v="${esc(c.n)}">Add</button>`:''}${s?.[0]==='come'?`<button data-a="arrived" data-v="${esc(key(c.n))}">Arrived</button>`:''}</div></li>`).join('')+'</ul>';
- if(d.t==='deck'){const X=extras(d),no=L=>L.filter(x=>own(T,x.n)[0]==='buy').map(x=>[x.n,1]);h+='</div>'+sidePanel(d,T,X)+'</div>'+copyBox([R.filter(([,s])=>s[0]==='buy').map(([c])=>{const k=key(c.n);return[c.n,Math.max(1,c.q-(T.S[k]?.all||0)-(T.P[k]||0))]}),cp.up?no(X.up):[],cp.meta?no(X.meta):[]],true)}
+ if(d.t==='deck'){const X=extras(d),no=L=>L.filter(x=>own(T,x.n)[0]==='buy').map(x=>[x.n,1]);h+='</div>'+sidePanel(d,T,X)+'</div>'+copyBox([R.filter(([,s])=>s[0]==='buy').map(([c])=>{const k=key(c.n);return[c.n,Math.max(1,c.q-(T.S[k]?.all||0)-(T.P[k]||0))]}),cp.up?no(X.up):[],cp.meta?no(X.meta):[],cp.pre?borrowed(T).filter(b=>d.list.some(c=>key(c.n)===b.k)).map(b=>[b.n,b.q]):[]],{opts:true})}
+ else{const L=borrowed(T).filter(b=>d.list.some(c=>key(c.n)===b.k));h+=copyBox([L.map(b=>[b.n,b.q])],{...PRE,note:L.length?PRE.note:'Your decks are not using any card from this precon.'})}
  $('v-decks').innerHTML=h}
-function vBuy(){const T=tally(),D=all('deck'),A=[],B=[],C=[];
- for(const[k,n]of Object.entries(T.N)){const s=T.S[k]?.all||0,p=T.P[k]||0,short=Math.max(0,n.tot-s-p),pre=Math.max(0,n.tot-s)-short,w=D.filter(d=>n.by[d.id]).map(d=>d.name).join(', ');
-  if(short)(s+p?B:A).push([n.name,short,w]);if(pre)C.push([n.name,pre,w])}
- const sec=(t,note,L)=>`<h3>${t} (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">${note}</p><ul>`+L.map(([n,q,w])=>`<li class="row">${thumb(n)}<div><b>${esc(n)}</b> <span class="q">×${q}</span><div class="mut sm">${esc([w,col(n)].filter(Boolean).join(' · '))}</div></div><div class="end"><button data-a="got" data-v="${esc(n)}" data-q="${q}">Add</button></div></li>`).join('')+'</ul>';
+function vBuy(){const T=tally(),D=all('deck'),A=[],B=[],C=borrowed(T).map(b=>[b.n,b.q,b.decks,b.pre]);
+ for(const[k,n]of Object.entries(T.N)){const s=T.S[k]?.all||0,p=T.P[k]||0,short=Math.max(0,n.tot-s-p),w=D.filter(d=>n.by[d.id]).map(d=>d.name).join(', ');
+  if(short)(s+p?B:A).push([n.name,short,w]);}
+ const sec=(t,note,L)=>`<h3>${t} (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">${note}</p><ul>`+L.map(([n,q,w,pre])=>`<li class="row">${thumb(n)}<div><b>${esc(n)}</b> <span class="q">×${q}</span><div class="mut sm">${esc([w,pre?'from '+pre:col(n)].filter(Boolean).join(pre?', ':' · '))}</div></div><div class="end"><button data-a="got" data-v="${esc(n)}" data-q="${q}">Add</button></div></li>`).join('')+'</ul>';
  const O=all('card').filter(c=>c.status!=='Owned').sort((a,b)=>a.status<b.status?1:a.status>b.status?-1:a.name.localeCompare(b.name));
- $('v-buy').innerHTML=`<h2>Buy list</h2>`+(D.length?sec("Don't own yet",'No copy anywhere.',A)+sec('Need more copies','You have some, but not enough for every deck that plays it.',B)+sec('To keep precons complete','Lower priority. Your decks are borrowing these from precons.',C):'<p>Add a deck to see what is missing.</p>')
- +`<div class="head" style="margin-top:26px"><h3 style="margin:0">On the way (${O.reduce((a,c)=>a+c.qty,0)})</h3>${O.some(c=>c.status==='Ordered')?'<button data-a="allarrived">All ordered arrived</button>':''}</div><ul>`+O.map(c=>`<li class="row">${thumb(c.name,c.img)}<div><b>${esc(c.name)}</b> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.from,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`).join('')+'</ul>'+(D.length?copyBox([A,B]):'')}
+ $('v-buy').innerHTML=`<h2>Buy list</h2>`+(D.length?sec("Don't own yet",'No copy anywhere.',A)+sec('Need more copies','You have some, but not enough for every deck that plays it.',B)+copyBox([A,B]):'<p>Add a deck to see what is missing.</p>')
+ +`<div class="head" style="margin-top:26px"><h3 style="margin:0">On the way (${O.reduce((a,c)=>a+c.qty,0)})</h3>${O.some(c=>c.status==='Ordered')?'<button data-a="allarrived">All ordered arrived</button>':''}</div><ul>`+O.map(c=>`<li class="row">${thumb(c.name,c.img)}<div><b>${esc(c.name)}</b> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.from,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`).join('')+'</ul>'+(D.length&&C.length?sec('For your precons, buy last','Your decks are borrowing these from your precons. Buy a copy only if you want every precon to stay complete.',C)+copyBox([C],PRE):'')}
 function vUp(){const U=all('up'),T=tally(),ds=[...new Set(U.map(u=>u.deck))].sort((a,b)=>b.localeCompare(a));if(upDeck&&!ds.includes(upDeck))upDeck='';
  const cur=upDeck||ds[0]||'';let h=`<div class="head"><div><h2>Upgrades and matchups</h2><span class="mut">Cards to swap in, not in your lists yet</span></div><button data-a="newup">+ Add</button></div><div class="chips">${chips(ds.map(d=>[d,d]),cur,'updeck')}</div>`;
  for(const[kind,t]of[['upgrade','Upgrades'],['matchup','Matchup cards']]){const L=U.filter(u=>u.deck===cur&&u.kind===kind).sort((a,b)=>(a.ord||0)-(b.ord||0));if(!L.length)continue;
@@ -231,6 +233,17 @@ function vMore(){if($('v-more').contains(document.activeElement)&&/INPUT/.test(d
  +(miss.length?`<h3>Names Scryfall doesn't recognise (${miss.length})</h3><p class="mut">Check the spelling, then fix it in Cards or with Edit list.</p><p>${miss.map(esc).join('<br>')}</p>`:'')
  +`<p class="sm mut" style="margin-top:30px">Card data and images from Scryfall. Magic: The Gathering is © Wizards of the Coast. This is an unofficial personal tool.</p>`}
 
+/* ---------- rules cheat sheet ---------- */
+let RULES=load('mtg-rules',null);
+async function loadRules(){try{const r=await fetch('rules.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();if(!Array.isArray(j.words))return;RULES=j;store('mtg-rules',j);if(tab==='rules')render()}catch{}}
+const wordRow=w=>`<div class="note"><b>${esc(w.n)}</b><p>${esc(w.t)}</p></div>`;
+function vRules(){const b=$('rb');if(!RULES)return b.innerHTML='<p>The cheat sheet has not loaded. Go online and reload the page.</p>';
+ const q=$('rq').value.trim().toLowerCase(),hit=x=>!q||[x.n,x.t,x.tip,x.g].join(' ').toLowerCase().includes(q),W=RULES.words.filter(hit).sort((a,b)=>q?b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q):0),S=RULES.turn.map((x,i)=>[x,i]).filter(([x])=>hit(x)),B=RULES.basics.filter(hit),G=[...new Set(W.map(w=>w.g))];
+ const turn=S.length?'<h3>Your turn, step by step</h3>'+S.map(([x,i])=>`<div class="step"><i>${i+1}</i><div><b>${esc(x.n)}</b><div>${esc(x.t)}</div>${x.tip?`<div class="mut sm">Tip: ${esc(x.tip)}</div>`:''}</div></div>`).join(''):'',basics=B.length?'<h3>Duel Commander basics</h3>'+B.map(wordRow).join(''):'',words=q?(W.length?'<h3>Words</h3>'+W.map(wordRow).join(''):''):G.map(g=>`<h3>${esc(g)}</h3>`+W.filter(w=>w.g===g).map(wordRow).join('')).join('');
+ b.innerHTML=(q?words+turn+basics:turn+basics+words)||'<p class="mut">Nothing found. For a rule on one card, use Look up any card.</p>'}
+// Words from the cheat sheet that appear in a card's own text.
+const wordsOn=f=>{const t=f.map(a=>a.o).join('\n');return(RULES?.words||[]).filter(w=>{if(!w.m)return false;try{return new RegExp(w.m[0]==='\\'?w.m:'\\b(?:'+w.m+')\\b','i').test(t)}catch{return false}})};
+
 /* ---------- card helper ---------- */
 let texts=load('mtg-text',{}),cardNow=0;
 const sym=t=>esc(t).replace(/\{([^}]+)\}/g,(_,x)=>`<span class="sym ${/^[WUBRG]$/.test(x)?'s'+x:''}">${x}</span>`);
@@ -241,6 +254,7 @@ async function showCard(n,own){const me=++cardNow;$('cq').value='';$('csug').inn
  document.querySelector('#card .db').scrollTop=0;$('ct').textContent=n;let x=texts[key(n)];
  const draw=msg=>{const u=safeImg(own)||safeImg(x?.i)||pic(n),L=legal(x?.n||n,x?.d),N=all('note').filter(o=>o.cards.some(c=>key(c)===key(x?.n||n)));
   $('cb').innerHTML=(u?`<img class="cimg" src="${esc(u)}" alt="">`:'')+(x?x.f.map(f=>`<div class="face"><b>${esc(f.n)}</b> ${sym(f.mc)}<div class="mut">${esc(f.t)}</div><p>${sym(f.o)||'<span class="mut">No rules text.</span>'}</p>${f.p?`<b>${esc(f.p)}</b>`:''}</div>`).join('')+(L[1]?`<span class="pill ${L[0]}">${L[1]}</span>`:''):'')+(msg?`<p class="mut">${esc(msg)}</p>`:'')
+  +(x&&wordsOn(x.f).length?'<h3>Words on this card</h3>'+wordsOn(x.f).map(wordRow).join(''):'')
   +(N.length?'<h3>Your combo notes</h3>'+N.map(o=>`<div class="note"><b>${o.cards.map(esc).join(' + ')}</b><p>${esc(o.text)}</p></div>`).join(''):'')
   +(x&&(x.r||!msg)?`<h3>Rulings${x.r?.length?` (${x.r.length})`:''}</h3>`+(x.r?.length?x.r.map(q=>`<div class="note"><p>${sym(q.c)}</p><span class="mut sm">${q.s==='wotc'?'Wizards of the Coast':'Scryfall note'}, ${esc(q.d)}</span></div>`).join(''):x.r?'<p class="mut">No rulings for this card.</p>':'<p class="mut">Rulings did not load. Open the card again when you are online.</p>'):'')};
  if(x)draw();else draw('Loading…');if(x?.r&&Date.now()-x.at<14*864e5)return;
@@ -252,6 +266,9 @@ async function showCard(n,own){const me=++cardNow;$('cq').value='';$('csug').inn
 let ct;$('cq').oninput=()=>{clearTimeout(ct);const v=$('cq').value.trim();if(v.length<2)return $('csug').innerHTML='';ct=setTimeout(async()=>{try{const q=await sf('/cards/autocomplete?q='+encodeURIComponent(v));if($('cq').value.trim()!==v)return;$('csug').innerHTML=(q?.data||[]).slice(0,8).map(n=>`<button data-a="card" data-v="${esc(n)}">${esc(n)}</button>`).join('')||'<p class="mut">No card found.</p>'}catch{$('csug').innerHTML='<p class="mut">Couldn\'t reach Scryfall.</p>'}},220)};
 
 /* ---------- deck side panel and copy box ---------- */
+// Copies the decks are borrowing from precons: buying these lets every deck and precon stay whole.
+function borrowed(T){const D=all('deck'),L=[];for(const[k,n]of Object.entries(T.N)){const s=T.S[k]?.all||0,p=T.P[k]||0,q=Math.max(0,n.tot-s)-Math.max(0,n.tot-s-p);if(q)L.push({k,n:n.name,q,decks:D.filter(d=>n.by[d.id]).map(d=>d.name).join(', '),pre:all('precon').filter(x=>x.list.some(c=>key(c.n)===k)).map(x=>x.name).join(', ')})}return L}
+const PRE={id:'copypre',title:'Copy cards for precons',note:'Lowest priority. With these, your decks no longer need cards from your precons.'};
 let cp={qty:true,up:false,meta:false,...load('mtg-copy',{})};
 const sameDeck=(d,n)=>{const a=key(d.name),b=key(n);return !!b&&(a.includes(b)||b.includes(a))};
 function extras(d){const inD=new Set(d.list.map(c=>key(c.n))),ups=all('up').filter(u=>sameDeck(d,u.deck)&&!inD.has(key(u.name))).sort((a,b)=>(a.ord||0)-(b.ord||0));
@@ -263,10 +280,10 @@ function sidePanel(d,T,X){const row=x=>{const[k,w]=own(T,x.n);return `<li class=
  const sec=(t,L,no)=>`<h3>${t}${L.length?` (${L.length})`:''}</h3>`+(L.length?`<ul>${L.map(row).join('')}</ul>`:`<p class="mut sm">${no}</p>`);
  return `<aside class="side" id="side" aria-label="Upgrades and meta cards">${sec('Upgrades',X.up,'No upgrades saved for this deck. Add some in the Upgrades tab.')}${sec('Good against the meta',X.meta,'No meta advice for this deck yet.')}</aside>`}
 // Each line is [name, quantity]; repeated names are kept once with the larger quantity.
-function copyBox(groups,opts){const m=new Map();groups.flat().forEach(([n,q])=>{const f=n.split('//')[0].trim(),k=key(f),o=m.get(k);m.set(k,[f,Math.max(q,o?.[1]||0)])});const L=[...m.values()].sort((a,b)=>a[0].localeCompare(b[0]));
- return `<section class="copy" id="copy"><h3>Copy missing cards (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">Cards you don't have and that aren't on the way.</p><div class="chips" role="group" aria-label="Format">${chips([['1','1 Card name'],['','Card name only']],cp.qty?'1':'','cpq')}</div>${opts?`<div class="chips" role="group" aria-label="Also include">${[['up','Include upgrades'],['meta','Include meta cards']].map(([k,t])=>`<button data-a="cpi" data-v="${k}" aria-pressed="${!!cp[k]}">${t}</button>`).join('')}</div>`:''}`
- +(L.length?`<textarea id="ctxt" readonly aria-label="Missing cards">${esc(L.map(([n,q])=>cp.qty?q+' '+n:n).join('\n'))}</textarea><button class="pri" data-a="copy">Copy list</button>`:'<p>Nothing is missing.</p>')+'</section>'}
-async function copyList(){const t=$('ctxt');try{await navigator.clipboard.writeText(t.value);toast('Copied '+t.value.split('\n').length+' cards')}catch{t.focus();t.select();toast('Press and hold the selected text to copy it')}}
+function copyBox(groups,{opts,id='copy',title='Copy missing cards',note="Cards you don't have and that aren't on the way."}={}){const m=new Map();groups.flat().forEach(([n,q])=>{const f=n.split('//')[0].trim(),k=key(f),o=m.get(k);m.set(k,[f,Math.max(q,o?.[1]||0)])});const L=[...m.values()].sort((a,b)=>a[0].localeCompare(b[0]));
+ return `<section class="copy" id="${id}"><h3>${esc(title)} (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">${esc(note)}</p><div class="chips" role="group" aria-label="Format">${chips([['1','1 Card name'],['','Card name only']],cp.qty?'1':'','cpq')}</div>${opts?`<div class="chips" role="group" aria-label="Also include">${[['up','Include upgrades'],['meta','Include meta cards'],['pre','Include copies for precons']].map(([k,t])=>`<button data-a="cpi" data-v="${k}" aria-pressed="${!!cp[k]}">${t}</button>`).join('')}</div>`:''}`
+ +(L.length?`<textarea id="${id}-t" readonly aria-label="Missing cards">${esc(L.map(([n,q])=>cp.qty?q+' '+n:n).join('\n'))}</textarea><button class="pri" data-a="copy" data-v="${id}-t">Copy list</button>`:'<p>Nothing is missing.</p>')+'</section>'}
+async function copyList(b){const t=$(b.dataset.v);try{await navigator.clipboard.writeText(t.value);toast('Copied '+t.value.split('\n').length+' cards')}catch{t.focus();t.select();toast('Press and hold the selected text to copy it')}}
 
 /* ---------- deck check ---------- */
 const ANYNUM=new Set(['Relentless Rats','Rat Colony','Shadowborn Apostle','Persistent Petitioners',"Dragon's Approach",'Slime Against Humanity','Templar Knight','Hare Apparent','Tempest Hawk','Cid, Timeless Artificer'].map(key));
@@ -316,7 +333,7 @@ function vMeta(){const v=$('v-meta');if(!META)return v.innerHTML='<h2>Meta</h2><
  const types=[...new Set(L.map(x=>x.type))];if(oppType&&!types.includes(oppType))oppType='';
  const B={};if(d)for(const x of META.opponents)for(const[i]of adviceFor(x,d)?.swaps||[])if(!inD.has(key(i))&&own(T,i)[0]==='buy'){const b=B[i]??={n:0,w:0};b.n++;b.w+=x.decks}
  const best=Object.entries(B).sort((a,b)=>b[1].w-a[1].w).slice(0,5);
- v.innerHTML=`<div class="head"><div><h2>Meta</h2><span class="mut">Duel Commander, ${esc(META.window)}, checked ${esc(META.asof)}</span></div><button data-a="newopp">+ Opponent</button></div><div class="chips"><button data-a="lookup">Look up any card</button></div>${pick}<div class="chips" role="group" aria-label="Opponent type">${chips([['','All types'],...types.map(t=>[t,t])],oppType,'otype')}</div>`
+ v.innerHTML=`<div class="head"><div><h2>Meta</h2><span class="mut">Duel Commander, ${esc(META.window)}, checked ${esc(META.asof)}</span></div><button data-a="newopp">+ Opponent</button></div><div class="chips"><button data-a="lookup">Look up any card</button><button data-a="tab" data-v="rules">Rules cheat sheet</button></div>${pick}<div class="chips" role="group" aria-label="Opponent type">${chips([['','All types'],...types.map(t=>[t,t])],oppType,'otype')}</div>`
  +L.filter(x=>!oppType||x.type===oppType).map(x=>`<button class="opp" data-a="opp" data-v="${esc(x.id)}">${face(x)}<span><b>${x.names.map(esc).join(' + ')}</b><br><span class="mut sm">${esc(x.type)}${x.local?' · '+esc(x.local):''}</span></span><span class="q">${x.decks?(x.decks/META.total*100).toFixed(1)+'%':'Yours'}</span></button>`).join('')
  +(best.length?`<h3>Best matchup cards to buy for ${esc(d.name)}</h3><ul>`+best.map(([n,b])=>`<li class="row">${thumb(n)}<div><b>${esc(n)}</b><div class="mut sm">Helps against ${b.n} of ${META.opponents.length} listed decks</div></div><div class="end"><button data-a="got" data-v="${esc(n)}">Add</button></div></li>`).join('')+'</ul>':'')
  +`<h3>Staples you will run into</h3><ul>`+META.staples.map(x=>`<li class="row">${thumb(x.name)}<div><b>${esc(x.name)}</b> <span class="q">${+x.pct}% of decks</span><div class="mut sm">${esc(x.tip)}</div></div></li>`).join('')+`</ul><p class="sm mut">Deck data from ${META.sources.map(([n,u])=>`<a href="${esc(webUrl(u))}" target="_blank" rel="noopener" style="color:var(--act)">${esc(n)}</a>`).join(', ')}. Swaps are suggestions, so adjust them after you test.</p>`}
@@ -451,7 +468,8 @@ for(const i of['find','fcol','sort'])$(i).addEventListener('input',vCards);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
 addEventListener('storage',e=>{if(e.key==='mtg-items'){items=load('mtg-items',{});render()}});
 try{navigator.storage?.persist?.()}catch{}
-render();sync();fill();loadMeta();
+render();sync();fill();loadMeta();loadRules();
+$('rq').addEventListener('input',vRules);
 </script>
 </body>
 </html>
