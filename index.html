@@ -77,6 +77,7 @@ textarea{min-height:46vh;font-family:ui-monospace,Menlo,monospace}
 .side,.copy{scroll-margin-top:84px}.copy{margin-top:30px;border-top:1px solid var(--line);padding-top:6px}.copy textarea{min-height:170px;margin:10px 0}.side .row{grid-template-columns:46px minmax(0,1fr)}.side .row>.end{grid-column:2;justify-content:flex-start}
 @media(min-width:900px){.cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:start}.side{position:sticky;top:78px;max-height:calc(100dvh - 150px);overflow:auto;background:var(--soft);border-radius:10px;padding:0 16px 16px}.side .th{background:var(--bg)}.jump{display:none}}
 .step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.step>i{font-style:normal;font-weight:700;background:var(--act);color:var(--onact);border-radius:50%;width:28px;height:28px;line-height:28px;text-align:center;font-size:14px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;min-height:44px}
 .cimg{width:min(300px,78vw);border-radius:14px;display:block;margin:0 auto 14px}.face{border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 12px}.face p{margin:8px 0;white-space:pre-line}
 .sym{display:inline-block;min-width:1.35em;height:1.35em;line-height:1.35em;border-radius:1em;text-align:center;font-size:.82em;font-weight:700;padding:0 .25em;background:#cfc8c2;color:#17120f;vertical-align:.05em;margin:0 1px}.sW{background:#fbf3c4}.sU{background:#a9d8f3}.sB{background:#b9aeb0}.sR{background:#f3a68c}.sG{background:#9ad0ab}
 .look{position:relative}#csug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}
@@ -160,14 +161,14 @@ const colorOf=c=>/\bLand\b/.test((c.type_line||'').split('//')[0])?'Land':((c.co
 const imgOf=c=>(c.image_uris||c.card_faces?.[0]?.image_uris||{}).normal||'';
 const front=c=>c.card_faces?.[0]&&!c.mana_cost?c.card_faces[0]:c;
 function remember(c){info[key(c.name)]={i:imgOf(c),c:colorOf(c),m:c.cmc||0,t:(c.type_line||'').split('//')[0].trim(),d:c.legalities?.duel||'',ci:(c.color_identity||[]).join(''),mc:front(c).mana_cost||'',pm:(c.produced_mana||[]).join(''),at:Date.now()}}
-let filling=false;
-async function fill(){ if(filling)return;filling=true;
+let filling=false,fillAgain=false;
+async function fill(){ if(filling){fillAgain=true;return}filling=true;
  try{const names=new Map(),add=n=>{const k=key(n),x=info[k];if(k&&(!x||(!x.x&&x.d===undefined)||Date.now()-x.at>(x.x?864e5:30*864e5)))names.set(k,n.split('//')[0].trim())};
-  all('card').forEach(c=>add(c.name));[...all('deck'),...all('precon')].forEach(d=>d.list.forEach(c=>add(c.n)));all('up').forEach(c=>add(c.name));all('opp').forEach(o=>add(o.name));all('note').forEach(n=>n.cards.forEach(add));if(META)META.opponents.forEach(o=>[...o.names,...o.keys,...Object.values(o.swaps).flat().map(x=>x[0])].forEach(add)),META.staples.forEach(x=>add(x.name));
+  all('card').forEach(c=>add(c.name));[...all('deck'),...all('precon')].forEach(d=>d.list.forEach(c=>add(c.n)));all('up').forEach(c=>add(c.name));all('opp').forEach(o=>add(o.name));all('note').forEach(n=>n.cards.forEach(add));if(PLANS)Object.values(PLANS.plans).forEach(p=>p.phases.forEach(f=>f.list.forEach(c=>add(c.n))));if(META)META.opponents.forEach(o=>[...o.names,...o.keys,...Object.values(o.swaps).flat().map(x=>x[0])].forEach(add)),META.staples.forEach(x=>add(x.name));
   const L=[...names];for(let i=0;i<L.length;i+=75){const part=L.slice(i,i+75);
    const r=await sf('/cards/collection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(([,n])=>({name:n}))})});
    if(!r)break;r.data.forEach(remember);part.forEach(([k])=>{if(!names.has(k)||!info[k]||info[k].at<Date.now()-6e4)info[k]={x:1,at:Date.now()}});store('mtg-info',info);render()}
- }catch(e){console.warn('Card details:',e.message)}finally{filling=false}}
+ }catch(e){console.warn('Card details:',e.message)}finally{filling=false;if(fillAgain){fillAgain=false;fill()}}}
 const pic=(name,own)=>safeImg(own)||safeImg(info[key(name)]?.i);
 const col=(name,own)=>own&&own!=='?'?own:info[key(name)]?.c||own||'';
 
@@ -202,8 +203,8 @@ function vCards(){const C=all('card'),n=s=>C.filter(c=>!s||c.status===s).reduce(
 function vDecks(){const D=all('deck'),P=all('precon'),T=tally();let d=[...D,...P].find(x=>x.id===deckId)||D[0]||P[0];deckId=d?.id||'';
  let h=`<div class="chips">${chips([...D,...P].map(x=>[x.id,x.name+(x.t==='precon'?' (precon)':'')]),deckId,'deck')}<button data-a="newlist" data-v="deck">+ Deck</button><button data-a="newlist" data-v="precon">+ Precon</button></div>`;
  if(!d)return $('v-decks').innerHTML=h+blank();
- const tot=d.list.reduce((a,c)=>a+c.q,0);h+=`<div class="head"><div><h2>${esc(d.name)}</h2><span class="mut">${tot} cards</span></div><button data-a="editlist" data-id="${esc(d.id)}">Edit list</button></div>`;
- if(d.t==='deck'){h+=`<div class="chips" role="group" aria-label="Deck view">${chips([['list','Cards'],['check','Deck check'],['notes','Combo notes']],dview,'dview')}</div>`;if(dview!=='list')return $('v-decks').innerHTML=h+(dview==='check'?deckCheck(d):notesView(d))}
+ const tot=d.list.reduce((a,c)=>a+c.q,0),cn=d.list.filter(isComp).reduce((a,c)=>a+c.q,0);h+=`<div class="head"><div><h2>${esc(d.name)}</h2><span class="mut">${tot-cn} cards${cn?' and a companion':''}</span></div><button data-a="editlist" data-id="${esc(d.id)}">Edit list</button></div>`;
+ if(d.t==='deck'){h+=`<div class="chips" role="group" aria-label="Deck view">${chips([['list','Cards'],...(planFor(d)?[['plan','Phases']]:[]),['check','Deck check'],['notes','Combo notes']],dview,'dview')}</div>`;if(dview!=='list'&&!(dview==='plan'&&!planFor(d)))return $('v-decks').innerHTML=h+(dview==='check'?deckCheck(d):dview==='plan'?planView(d,T):notesView(d))}
  const BR=d.t==='precon'?new Map(borrowed(T).map(b=>[b.k,b])):null,R=d.list.map(c=>[c,d.t==='deck'?state(d,c,T):BR.has(key(c.n))?['share',`${BR.get(key(c.n)).q} used in ${BR.get(key(c.n)).decks}`]:null]);
  if(d.t==='deck'){const K={have:0,share:0,come:0,buy:0};R.forEach(([c,s])=>K[s[0]]+=c.q);const W={have:'Have',share:'Shared',come:'Arriving',buy:'Buy'};
   h+=`<div class="bar">${Object.entries(K).map(([k,n])=>`<i class="${k}" style="width:${n/(tot||1)*100}%"></i>`).join('')}</div><div class="nums">${Object.entries(K).map(([k,n])=>`<span class="pill ${k}">${W[k]} ${n}</span>`).join('')}</div><div class="chips"><button data-a="hide" aria-pressed="${hideHave}">Only what's missing</button><button class="jump" data-a="jump" data-v="side">Upgrades and meta cards</button><button data-a="jump" data-v="copy">Copy missing cards</button></div><div class="cols"><div>`}
@@ -283,12 +284,32 @@ function sidePanel(d,T,X){const row=x=>{const[k,w]=own(T,x.n);return `<li class=
 function copyBox(groups,{opts,id='copy',title='Copy missing cards',note="Cards you don't have and that aren't on the way."}={}){const m=new Map();groups.flat().forEach(([n,q])=>{const f=n.split('//')[0].trim(),k=key(f),o=m.get(k);m.set(k,[f,Math.max(q,o?.[1]||0)])});const L=[...m.values()].sort((a,b)=>a[0].localeCompare(b[0]));
  return `<section class="copy" id="${id}"><h3>${esc(title)} (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">${esc(note)}</p><div class="chips" role="group" aria-label="Format">${chips([['1','1 Card name'],['','Card name only']],cp.qty?'1':'','cpq')}</div>${opts?`<div class="chips" role="group" aria-label="Also include">${[['up','Include upgrades'],['meta','Include meta cards'],['pre','Include copies for precons']].map(([k,t])=>`<button data-a="cpi" data-v="${k}" aria-pressed="${!!cp[k]}">${t}</button>`).join('')}</div>`:''}`
  +(L.length?`<textarea id="${id}-t" readonly aria-label="Missing cards">${esc(L.map(([n,q])=>cp.qty?q+' '+n:n).join('\n'))}</textarea><button class="pri" data-a="copy" data-v="${id}-t">Copy list</button>`:'<p>Nothing is missing.</p>')+'</section>'}
-async function copyList(b){const t=$(b.dataset.v);try{await navigator.clipboard.writeText(t.value);toast('Copied '+t.value.split('\n').length+' cards')}catch{t.focus();t.select();toast('Press and hold the selected text to copy it')}}
+async function copyList(b){const t=$(b.dataset.v);try{await navigator.clipboard.writeText(t.value);toast('List copied')}catch{t.focus();t.select();toast('Press and hold the selected text to copy it')}}
+
+/* ---------- deck phases ---------- */
+let PLANS=load('mtg-plans',null),phase=0;
+async function loadPlans(){try{const r=await fetch('plans.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();if(!j.plans)return;PLANS=j;store('mtg-plans',j);if(tab==='decks')render();fill()}catch{}}
+const isComp=c=>/^companion/i.test(c.c||'');
+const planFor=d=>{const k=Object.keys(PLANS?.plans||{}).find(n=>key(d.name).includes(key(n)));return k?PLANS.plans[k]:null};
+// Status of a phase card, leaving out this deck's own current list so it isn't counted twice.
+function planState(d,c,T){const k=key(c.n),s=T.S[k]||{all:0,own:0,inc:0},p=T.P[k]||0,J=(T.N[k]?.tot||0)-(T.N[k]?.by[d.id]||0),o=all('deck').filter(x=>x.id!==d.id&&T.N[k]?.by[x.id]).map(x=>x.name).join(', ');
+ if(s.own+p>=c.q+J)return['have','Have'];if(s.own+p>=c.q)return['share','Have, shared with '+o];if(s.all+p>=c.q)return['come','Arriving'];return['buy','Buy']}
+const sameList=(a,b)=>{const f=L=>L.map(c=>key(c.n)+c.q).sort().join();return f(a)===f(b)};
+function planView(d,T){const P=planFor(d);phase=Math.min(phase,P.phases.length-1);const f=P.phases[phase],R=f.list.map(c=>[c,planState(d,c,T)]),K={have:0,share:0,come:0,buy:0},W={have:'Have',share:'Shared',come:'Arriving',buy:'Buy'};R.forEach(([c,x])=>K[x[0]]+=c.q);
+ const tot=f.list.reduce((a,c)=>a+c.q,0),miss=R.filter(([,x])=>x[0]==='buy').map(([c])=>{const k=key(c.n);return[c.n,Math.max(1,c.q-(T.S[k]?.all||0)-(T.P[k]||0))]}),G=new Map();R.forEach(r=>{const g=r[0].c;G.has(g)||G.set(g,[]);G.get(g).push(r)});
+ const comp=f.list.filter(isComp),full=[...f.list.filter(c=>!isComp(c)).map(c=>(cp.qty?c.q+' ':'')+c.n),...(comp.length?['','Sideboard',...comp.map(c=>(cp.qty?c.q+' ':'')+c.n)]:[])].join('\n'),st=x=>`<span class="pill ${x[0]}">${esc(x[1])}</span>`;
+ return `<div class="chips" role="group" aria-label="Phase">${chips(P.phases.map((x,i)=>[String(i),`${i+1}. ${x.name}`]),String(phase),'phase')}</div><p>${esc(f.about)}</p>
+ <div class="bar">${Object.entries(K).map(([k,n])=>`<i class="${k}" style="width:${n/tot*100}%"></i>`).join('')}</div><div class="nums">${Object.entries(K).map(([k,n])=>`<span class="pill ${k}">${W[k]} ${n}</span>`).join('')}</div>
+ <div class="chips">${sameList(f.list,d.list)?'<span class="pill have">This is your deck now</span>':'<button class="pri" data-a="useplan">Make this my deck</button>'}<button data-a="jump" data-v="copyplan">Copy missing cards</button></div>${phase===0&&P.note?`<div class="tip">${esc(P.note)}</div>`:''}`
+ +(f.swaps.length?`<h3>What changes from ${esc(P.phases[phase-1].name)} (${f.swaps.length})</h3><p class="mut sm" style="margin:0">Buy from the top down.</p><ul>`+f.swaps.map(w=>{const c=f.list.find(c=>c.n===w.i)||{n:w.i,q:1},x=planState(d,c,T);return `<li class="row">${thumb(w.i)}<div class="swap"><b>In: ${esc(w.i)}</b><span>Out: ${esc(w.o)}</span><div class="mut sm">${esc(w.why)}</div></div><div class="end">${st(x)}${x[0]==='buy'?`<button data-a="got" data-v="${esc(w.i)}">Add</button>`:''}</div></li>`}).join('')+'</ul>':'')
+ +`<h3>Full list</h3>`+[...G].map(([g,L])=>`<details><summary><b>${esc(g)}</b> <span class="q">${L.reduce((a,[c])=>a+c.q,0)}</span></summary><ul>${L.map(([c,x])=>`<li class="row">${thumb(c.n)}<div><button class="nm" data-a="card" data-v="${esc(c.n)}">${esc(c.n)}</button> <span class="q">×${c.q}</span></div><div class="end">${st(x)}${x[0]==='buy'?`<button data-a="got" data-v="${esc(c.n)}">Add</button>`:''}</div></li>`).join('')}</ul></details>`).join('')
+ +copyBox([miss],{id:'copyplan',title:`Copy missing cards for ${f.name}`})+`<section class="copy" id="copyfull"><h3>Copy the full deck</h3><p class="mut sm" style="margin:0">All 100 cards, with the companion at the end.</p><textarea id="copyfull-t" readonly aria-label="Full deck">${esc(full)}</textarea><button class="pri" data-a="copy" data-v="copyfull-t">Copy full deck</button></section>`}
 
 /* ---------- deck check ---------- */
 const ANYNUM=new Set(['Relentless Rats','Rat Colony','Shadowborn Apostle','Persistent Petitioners',"Dragon's Approach",'Slime Against Humanity','Templar Knight','Hare Apparent','Tempest Hawk','Cid, Timeless Artificer'].map(key));
-function deckCheck(d){const L=d.list.map(c=>({...c,x:info[key(c.n)]})),ok=L.filter(c=>c.x&&!c.x.x&&c.x.d!==undefined),miss=L.filter(c=>!ok.includes(c)),tot=L.reduce((a,c)=>a+c.q,0),isCom=c=>/^commander/i.test(c.c||''),com=ok.filter(isCom),I=[];
+function deckCheck(d){const comp=d.list.filter(isComp),L=d.list.filter(c=>!isComp(c)).map(c=>({...c,x:info[key(c.n)]})),ok=L.filter(c=>c.x&&!c.x.x&&c.x.d!==undefined),miss=L.filter(c=>!ok.includes(c)),tot=L.reduce((a,c)=>a+c.q,0),isCom=c=>/^commander/i.test(c.c||''),com=ok.filter(isCom),I=[];
  const names=a=>a.map(c=>c.n).join(', ');
+ if(comp.some(c=>key(c.n)===key('Lurrus of the Dream-Den'))){const big=ok.filter(c=>c.x.m>2&&!/\b(Land|Instant|Sorcery)\b/.test(c.x.t));if(big.length)I.push(['buy',"Lurrus can't be your companion with these, because they cost more than 2: "+names(big)+'.'])}
  if(tot!==100)I.push(['buy',`The deck has ${tot} cards. It needs exactly 100, with the commander.`]);
  const B=META?.bans,ban=L.filter(c=>inList(B?.deck,c.n)||(!B&&c.x?.d==='banned')),bc=L.filter(c=>isCom(c)&&inList(B?.commander,c.n)),nl=ok.filter(c=>c.x.d==='not_legal'&&!ban.includes(c));
  if(ban.length)I.push(['buy','Banned: '+names(ban)+'.']);if(bc.length)I.push(['buy','Banned as commander: '+names(bc)+'.']);if(nl.length)I.push(['share','Scryfall lists these as not legal: '+names(nl)+'.']);
@@ -457,6 +478,7 @@ const act={
  newlist:b=>openList({t:b.dataset.v,name:'',list:[]}),editlist:b=>openList({id:b.dataset.id,...items[b.dataset.id]}),newup:()=>openUp({t:'up',name:'',kind:'upgrade',deck:upDeck,group:'',why:'',swap:'',ord:1e6}),editup:b=>openUp({id:b.dataset.id,...items[b.dataset.id]}),
  mydeck:b=>{myDeck=b.dataset.v;render()},otype:b=>{oppType=b.dataset.v;render()},opp:b=>{oppId=b.dataset.v;render();scrollTo(0,0)},newopp:()=>openOpp({t:'opp',name:'',type:'Control',list:[]}),editopp:b=>openOpp({id:b.dataset.id,...items[b.dataset.id]}),
  jump:b=>$(b.dataset.v).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),cpq:b=>{cp.qty=!!b.dataset.v;store('mtg-copy',cp);render()},cpi:b=>{cp[b.dataset.v]=!cp[b.dataset.v];store('mtg-copy',cp);render()},copy:copyList,
+ phase:b=>{phase=+b.dataset.v;render()},useplan:()=>{const d=items[deckId],f=planFor(d).phases[phase],id=deckId;undoable(`${d.name} is now ${f.name}`,[id],()=>put(id,{...d,list:f.list.map(c=>({...c}))}))},
  edsave:saveEd,eddel:()=>{const{id,t,name}=E;$('ed').close();undoable((name||'Note')+' deleted',[id],()=>put(id,{t,del:1}))},
  import:()=>$('file').click(),doimport:()=>{$('ed').close();applyImport()},connect,syncnow:sync,disconnect:()=>{cfg=null;try{localStorage.removeItem('mtg-sync')}catch{}render();toast('Disconnected. Your cards are still on this device.')},
  backup:()=>download('mtg-masterlist-backup.json','application/json',JSON.stringify({v:1,items})),
@@ -468,7 +490,7 @@ for(const i of['find','fcol','sort'])$(i).addEventListener('input',vCards);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
 addEventListener('storage',e=>{if(e.key==='mtg-items'){items=load('mtg-items',{});render()}});
 try{navigator.storage?.persist?.()}catch{}
-render();sync();fill();loadMeta();loadRules();
+render();sync();fill();loadMeta();loadRules();loadPlans();
 $('rq').addEventListener('input',vRules);
 </script>
 </body>
