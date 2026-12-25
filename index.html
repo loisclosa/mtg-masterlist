@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://cards.scryfall.io data:; connect-src https://api.scryfall.com https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Masterlist">
+<meta name="theme-color" content="#3b2a5c">
+<title>MTG Masterlist</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15101f);--ink:light-dark(#1e162e,#efeaf7);--mut:light-dark(#625a72,#aaa0bd);--line:light-dark(#ddd6e8,#372d4a);--soft:light-dark(#f3eff9,#211a30);--brand:#3b2a5c;--act:light-dark(#5a3d96,#b79bf0);--onact:light-dark(#fff,#190f2c);
+--have:light-dark(#c6efce,#1d4a2a);--share:light-dark(#ffeb9c,#574712);--come:light-dark(#d3e5f7,#1d3f5f);--buy:light-dark(#ffc7ce,#642631)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;padding:8px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--act);outline-offset:1px}
+.pri{background:var(--act);color:var(--onact);border-color:var(--act);font-weight:600}
+.link{border:0;background:none;color:var(--act);padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:44px}
+header{position:sticky;top:0;z-index:4;background:var(--brand);color:#fff;padding:calc(12px + env(safe-area-inset-top)) max(16px,calc(50vw - 540px)) 12px;display:flex;align-items:center;gap:12px}
+h1{font-size:22px;line-height:1.1;margin:0;flex:1}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}h3{font-size:17px;margin:26px 0 4px}
+#sync{background:none;color:#fff;border-color:#8371ab;font-size:14px;min-height:40px}
+#add{background:#fff;color:#3b2a5c;border:0;font-weight:700}
+main{max-width:1080px;margin:auto;padding:18px 16px}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;flex:1;max-width:180px;min-height:56px;padding:4px;color:var(--mut);font-weight:600}
+nav button[aria-current=page]{color:var(--act);box-shadow:inset 0 3px var(--act)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{border-radius:22px;padding:8px 14px}
+[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:var(--act)}
+.tools{display:grid;grid-template-columns:1fr auto auto;gap:8px}.tools select{width:auto}
+.mut{color:var(--mut)}.sm{font-size:14px}
+ul{list-style:none;padding:0;margin:0}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.th{width:46px;height:64px;padding:0;min-height:0;border:0;border-radius:3px;background:var(--soft);overflow:hidden;display:block}
+.th img{width:46px;height:64px;object-fit:contain;display:block}
+.nm{border:0;background:none;padding:2px 0;min-height:32px;text-align:left;font-weight:600;line-height:1.25}
+.q{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;font-size:14px;padding:8px 11px;color:var(--mut)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.seg .Owned[aria-pressed=true]{background:var(--have)}.seg .Ordered[aria-pressed=true]{background:var(--share)}.seg .Incoming[aria-pressed=true]{background:var(--come)}
+.pill{border-radius:6px;padding:4px 9px;font-size:14px;font-weight:600;display:inline-block}
+.have{background:var(--have)}.share{background:var(--share)}.come{background:var(--come)}.buy{background:var(--buy)}
+.end{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:12px 0 8px;background:var(--soft)}
+.nums{display:flex;gap:8px;flex-wrap:wrap}
+.head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.empty{background:var(--soft);padding:24px;border-radius:8px;margin-top:16px}
+.empty button{margin:6px 6px 0 0}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(760px,100%);max-width:100%;max-height:100dvh;height:min(860px,100dvh);border-radius:12px}
+dialog::backdrop{background:#0d0818b0}
+dialog[open]{display:flex;flex-direction:column}
+.dh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}.dh h2{flex:1;font-size:20px;margin:0}
+.db{overflow:auto;padding:14px 16px;flex:1;overscroll-behavior:contain}
+.df{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.df .pri{flex:1}
+label,.lab{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+#sug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:10px}
+#prints button{padding:6px;text-align:left;font-size:13px;line-height:1.3;border-width:2px;align-self:start}
+#prints img{width:100%;aspect-ratio:146/204;display:block;margin-bottom:6px;border-radius:5px;background:var(--soft)}
+#prints button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--act)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.picked{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}.picked img{width:92px;border-radius:5px}
+textarea{min-height:46vh;font-family:ui-monospace,Menlo,monospace}
+#zoom{background:none;height:auto;width:min(420px,92vw)}#zoom img{width:100%;border-radius:18px;display:block}
+#toast{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));background:#241838;color:#fff;border-radius:8px;padding:8px 14px;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw}
+#toast button{background:none;color:#d3bfff;border:0;font-weight:700}
+.err{background:var(--buy);padding:10px 12px;border-radius:8px;margin:10px 0}
+ol{padding-left:22px}li{margin:4px 0}
+@media(max-width:640px){
+ nav button{font-size:14px}h1{font-size:19px}
+ .row{grid-template-columns:46px minmax(0,1fr)}.row>.end{grid-column:2;justify-content:flex-start}
+ .tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.tools select{width:100%}
+ dialog:not(#zoom){height:100dvh;border-radius:0;margin:0}
+}
+</style>
+</head>
+<body>
+<header><h1>MTG Masterlist</h1><button id="sync" data-a="tab" data-v="more">This device</button><button id="add" data-a="add">+ Add card</button></header>
+<main>
+<section id="v-cards">
+ <div class="tools"><input id="find" type="search" placeholder="Find in my cards" aria-label="Find in my cards" autocomplete="off">
+ <select id="fcol" aria-label="Color"><option value="">All colors</option></select>
+ <select id="sort" aria-label="Sort"><option value="name">A to Z</option><option value="new">Latest first</option><option value="set">By set</option></select></div>
+ <div class="chips" id="fstat"></div><div id="cards"></div></section>
+<section id="v-decks" hidden></section><section id="v-buy" hidden></section><section id="v-up" hidden></section><section id="v-more" hidden></section>
+</main>
+<nav aria-label="Sections"><button data-a="tab" data-v="cards">Cards</button><button data-a="tab" data-v="decks">Decks</button><button data-a="tab" data-v="buy">Buy</button><button data-a="tab" data-v="up">Upgrades</button><button data-a="tab" data-v="more">Settings</button></nav>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Add card</h2><button data-a="close">Close</button></div>
+<div class="db">
+ <div id="s1"><input id="q" type="search" placeholder="Type a card name" aria-label="Card name" autocomplete="off" autocorrect="off" spellcheck="false"><div id="sug"></div></div>
+ <div id="s2" hidden><div class="head"><div><b id="pn"></b><div class="mut sm">Tap the print you have</div></div><button data-a="rename">Other card</button></div>
+  <input id="pf" type="search" placeholder="Filter by set, number or year" aria-label="Filter prints" autocomplete="off" style="margin-top:10px"><div id="pmsg" class="mut" role="status"></div><div id="prints"></div><p><button data-a="skipprint">Continue without choosing a print</button></p></div>
+ <div id="s3" hidden><div class="picked" id="picked"></div>
+  <div class="lab">Status</div><div class="chips" id="cstat"></div>
+  <div class="lab">Finish</div><div class="chips" id="cfin"></div>
+  <div class="lab">Condition</div><div class="chips" id="ccond"></div>
+  <div class="lab">Quantity</div><div class="chips" style="align-items:center"><button data-a="qty" data-v="-1" aria-label="One less">−</button><b id="cqty" style="min-width:32px;text-align:center">1</b><button data-a="qty" data-v="1" aria-label="One more">+</button></div>
+  <div class="two"><div><label for="cpaid">Paid</label><input id="cpaid" placeholder="₱" autocomplete="off"></div><div><label for="cfrom">From</label><input id="cfrom" placeholder="Shop or friend" autocomplete="off"></div></div>
+  <label for="cnote">Notes</label><input id="cnote" autocomplete="off">
+  <p><button id="del" data-a="del">Delete this card</button></p></div>
+</div><div class="df" id="df" hidden><button class="pri" data-a="save">Save</button><button id="more1" data-a="savemore">Save, add another</button></div></dialog>
+
+<dialog id="ed" aria-labelledby="et"><div class="dh"><h2 id="et"></h2><button data-a="close">Close</button></div><div class="db" id="eb"></div><div class="df"><button class="pri" data-a="edsave">Save</button><button id="eddel" data-a="eddel">Delete</button></div></dialog>
+<dialog id="zoom" data-a="close" aria-label="Card image"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="file" accept=".xlsx,.json" hidden>
+
+<script>
+'use strict';
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ST=['Owned','Ordered','Incoming'], CONDS=['NM','LP','MP','HP','DMG'], FIN={nonfoil:'Non-foil',foil:'Foil',etched:'Etched'};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('This browser is not saving data. Connect sync in Settings.');return false}};
+// Names are matched without punctuation or accents, on the front face only.
+const key=n=>String(n??'').split('//')[0].normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase();
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const safeImg=u=>/^https:\/\/cards\.scryfall\.io\//.test(u||'')?u:'';
+const small=u=>safeImg(u).replace('/normal/','/small/');
+
+/* ---------- data: id -> {t:type, u:updated, del?} ---------- */
+let items=load('mtg-items',{}), cfg=load('mtg-sync',null), info=load('mtg-info',{}), rev=0;
+let tab='cards', fst='', deckId='', upDeck='', hideHave=false;
+const all=t=>Object.entries(items).filter(([,x])=>x.t===t&&!x.del).map(([id,x])=>({id,...x}));
+function put(id,x,quiet){const o=items[id];const {id:_,...d}=x;items[id]={...d,u:Math.max(Date.now(),(o?.u||0)+1)};if(!quiet)changed()}
+function changed(){rev++;store('mtg-items',items);render();clearTimeout(changed.t);changed.t=setTimeout(sync,1200)}
+function undoable(msg,ids,fn){const old=ids.map(i=>[i,items[i]]);fn();toast(msg,()=>{old.forEach(([i,x])=>put(i,x||{t:'card',del:1},1));changed()})}
+let tt;function toast(m,undo){const e=$('toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;
+ const open=document.querySelector('dialog[open]');(open||document.body).append(e);clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}
+
+/* ---------- Scryfall ---------- */
+let last=0,chain=Promise.resolve();
+function sf(url,opt){const run=async()=>{const w=last+110-Date.now();if(w>0)await wait(w);last=Date.now();
+  const r=await fetch(url.startsWith('https://api.scryfall.com/')?url:'https://api.scryfall.com'+url,opt);
+  if(r.status===404)return null;if(r.status===429)throw Error('Scryfall is busy. Wait a minute and try again.');if(!r.ok)throw Error('Scryfall error '+r.status);return r.json()};
+ const p=chain.then(run);chain=p.catch(()=>{});return p}
+const NAMES={W:'White',U:'Blue',B:'Black',R:'Red',G:'Green'};
+const colorOf=c=>/\bLand\b/.test((c.type_line||'').split('//')[0])?'Land':((c.colors||c.card_faces?.[0]?.colors||[]).map(x=>NAMES[x]).join('/')||'Colorless');
+const imgOf=c=>(c.image_uris||c.card_faces?.[0]?.image_uris||{}).normal||'';
+function remember(c){info[key(c.name)]={i:imgOf(c),c:colorOf(c),at:Date.now()}}
+let filling=false;
+async function fill(){ if(filling)return;filling=true;
+ try{const names=new Map(),add=n=>{const k=key(n),x=info[k];if(k&&(!x||Date.now()-x.at>(x.x?864e5:30*864e5)))names.set(k,n.split('//')[0].trim())};
+  all('card').forEach(c=>add(c.name));[...all('deck'),...all('precon')].forEach(d=>d.list.forEach(c=>add(c.n)));all('up').forEach(c=>add(c.name));
+  const L=[...names];for(let i=0;i<L.length;i+=75){const part=L.slice(i,i+75);
+   const r=await sf('/cards/collection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(([,n])=>({name:n}))})});
+   if(!r)break;r.data.forEach(remember);part.forEach(([k])=>{if(!names.has(k)||!info[k]||info[k].at<Date.now()-6e4)info[k]={x:1,at:Date.now()}});store('mtg-info',info);render()}
+ }catch(e){console.warn('Card details:',e.message)}finally{filling=false}}
+const pic=(name,own)=>safeImg(own)||safeImg(info[key(name)]?.i);
+const col=(name,own)=>own&&own!=='?'?own:info[key(name)]?.c||own||'';
+
+/* ---------- counting: decks first, precons last ---------- */
+function tally(){const S={},P={},N={};
+ all('card').forEach(c=>{const s=S[key(c.name)]??={all:0,own:0,inc:0,ids:[]};s.all+=c.qty;if(c.status==='Owned')s.own+=c.qty;else s.ids.push(c.id);if(c.status==='Incoming')s.inc+=c.qty});
+ all('precon').forEach(p=>p.list.forEach(c=>P[key(c.n)]=(P[key(c.n)]||0)+c.q));
+ all('deck').forEach(d=>d.list.forEach(c=>{const n=N[key(c.n)]??={name:c.n,tot:0,by:{}};n.tot+=c.q;n.by[d.id]=(n.by[d.id]||0)+c.q}));
+ return {S,P,N}}
+function state(d,c,T){const k=key(c.n),s=T.S[k]||{all:0,own:0,inc:0},p=T.P[k]||0,C=c.q,J=T.N[k].tot-T.N[k].by[d.id];
+ const come=s.inc>0?'Arriving from a friend':'Arriving, ordered';
+ if(s.own+p>=C&&s.all+p<C+J){const o=all('deck').filter(x=>x.id!==d.id&&T.N[k].by[x.id]).map(x=>x.name).join(', ');return['share','Have, shared with '+o]}
+ if(s.own>=C)return['have','Have'];if(s.all>=C)return['come',come];if(s.own+p>=C)return['have','Have (precon copy)'];if(s.all+p>=C)return['come',come];return['buy','Buy']}
+
+/* ---------- views ---------- */
+const thumb=(n,own)=>{const u=pic(n,own);return `<button class="th" data-a="zoom" data-v="${esc(u)}" aria-label="Show ${esc(n)}">${u?`<img loading="lazy" src="${esc(small(u))}" alt="">`:''}</button>`};
+const seg=c=>`<div class="seg" role="group" aria-label="Status">${ST.map(s=>`<button class="${s}" data-a="stat" data-id="${esc(c.id)}" data-v="${s}" aria-pressed="${c.status===s}">${s}</button>`).join('')}</div>`;
+const chips=(L,cur,a)=>L.map(([v,t])=>`<button data-a="${a}" data-v="${esc(v)}" aria-pressed="${v===cur}">${esc(t)}</button>`).join('');
+function render(){
+ for(const v of['cards','decks','buy','up','more'])$('v-'+v).hidden=v!==tab;
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ ({cards:vCards,decks:vDecks,buy:vBuy,up:vUp,more:vMore})[tab]();syncLabel()}
+const blank=()=>`<div class="empty"><h2>Nothing here yet</h2><p>Bring in your MTG Masterlist Excel file, or connect sync if you already set this up on another device.</p><button class="pri" data-a="import">Import my Excel file</button><button data-a="tab" data-v="more">Connect sync</button></div>`;
+function vCards(){const C=all('card'),n=s=>C.filter(c=>!s||c.status===s).reduce((a,c)=>a+c.qty,0);
+ $('fstat').innerHTML=chips([['','All '+n()],...ST.map(s=>[s,s+' '+n(s)])],fst,'fst');
+ const cols=[...new Set(C.map(c=>col(c.name,c.color)).filter(Boolean))].sort(),fc=$('fcol'),cur=fc.value;
+ fc.innerHTML='<option value="">All colors</option>'+cols.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+ const q=$('find').value.trim().toLowerCase(),so=$('sort').value;
+ const L=C.filter(c=>(!fst||c.status===fst)&&(!fc.value||col(c.name,c.color)===fc.value)&&(!q||[c.name,c.setName,c.from,c.notes].join(' ').toLowerCase().includes(q)||(key(q)&&key(c.name).includes(key(q)))))
+  .sort((a,b)=>(so==='new'?(b.added||0)-(a.added||0):so==='set'?(a.setName||'~').localeCompare(b.setName||'~'):0)||a.name.localeCompare(b.name));
+ $('cards').innerHTML=!Object.values(items).some(x=>!x.del)?blank():L.length?'<ul>'+L.map(c=>`<li class="row">${thumb(c.name,c.img)}<div><button class="nm" data-a="edit" data-id="${esc(c.id)}">${esc(c.name)}</button> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.set?`${c.setName} #${c.num}`:'Print not chosen',c.finish&&c.finish!=='nonfoil'?FIN[c.finish]:'',c.cond,c.paid,c.from,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`).join('')+'</ul>':'<p class="mut">No cards match.</p>'}
+function vDecks(){const D=all('deck'),P=all('precon'),T=tally();let d=[...D,...P].find(x=>x.id===deckId)||D[0]||P[0];deckId=d?.id||'';
+ let h=`<div class="chips">${chips([...D,...P].map(x=>[x.id,x.name+(x.t==='precon'?' (precon)':'')]),deckId,'deck')}<button data-a="newlist" data-v="deck">+ Deck</button><button data-a="newlist" data-v="precon">+ Precon</button></div>`;
+ if(!d)return $('v-decks').innerHTML=h+blank();
+ const tot=d.list.reduce((a,c)=>a+c.q,0);h+=`<div class="head"><div><h2>${esc(d.name)}</h2><span class="mut">${tot} cards</span></div><button data-a="editlist" data-id="${esc(d.id)}">Edit list</button></div>`;
+ const R=d.list.map(c=>[c,d.t==='deck'?state(d,c,T):null]);
+ if(d.t==='deck'){const K={have:0,share:0,come:0,buy:0};R.forEach(([c,s])=>K[s[0]]+=c.q);const W={have:'Have',share:'Shared',come:'Arriving',buy:'Buy'};
+  h+=`<div class="bar">${Object.entries(K).map(([k,n])=>`<i class="${k}" style="width:${n/(tot||1)*100}%"></i>`).join('')}</div><div class="nums">${Object.entries(K).map(([k,n])=>`<span class="pill ${k}">${W[k]} ${n}</span>`).join('')}</div><div class="chips"><button data-a="hide" aria-pressed="${hideHave}">Only what's missing</button></div>`}
+ const G=new Map();R.filter(([,s])=>!(hideHave&&s&&(s[0]==='have'||s[0]==='share'))).forEach(r=>{const g=r[0].c||(d.t==='deck'?'Other':'Cards');G.has(g)||G.set(g,[]);G.get(g).push(r)});
+ for(const[g,L]of G)h+=`<h3>${esc(g)}</h3><ul>`+L.map(([c,s])=>`<li class="row">${thumb(c.n)}<div><b>${esc(c.n)}</b> <span class="q">×${c.q}</span><div class="mut sm">${esc(col(c.n))}</div></div><div class="end">${s?`<span class="pill ${s[0]}">${esc(s[1])}</span>`:''}${s?.[0]==='buy'?`<button data-a="got" data-v="${esc(c.n)}">Add</button>`:''}${s?.[0]==='come'?`<button data-a="arrived" data-v="${esc(key(c.n))}">Arrived</button>`:''}</div></li>`).join('')+'</ul>';
+ $('v-decks').innerHTML=h}
+function vBuy(){const T=tally(),D=all('deck'),A=[],B=[],C=[];
+ for(const[k,n]of Object.entries(T.N)){const s=T.S[k]?.all||0,p=T.P[k]||0,short=Math.max(0,n.tot-s-p),pre=Math.max(0,n.tot-s)-short,w=D.filter(d=>n.by[d.id]).map(d=>d.name).join(', ');
+  if(short)(s+p?B:A).push([n.name,short,w]);if(pre)C.push([n.name,pre,w])}
+ const sec=(t,note,L)=>`<h3>${t} (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">${note}</p><ul>`+L.map(([n,q,w])=>`<li class="row">${thumb(n)}<div><b>${esc(n)}</b> <span class="q">×${q}</span><div class="mut sm">${esc([w,col(n)].filter(Boolean).join(' · '))}</div></div><div class="end"><button data-a="got" data-v="${esc(n)}" data-q="${q}">Add</button></div></li>`).join('')+'</ul>';
+ const O=all('card').filter(c=>c.status!=='Owned').sort((a,b)=>a.status<b.status?1:a.status>b.status?-1:a.name.localeCompare(b.name));
+ $('v-buy').innerHTML=`<h2>Buy list</h2>`+(D.length?sec("Don't own yet",'No copy anywhere.',A)+sec('Need more copies','You have some, but not enough for every deck that plays it.',B)+sec('To keep precons complete','Lower priority. Your decks are borrowing these from precons.',C):'<p>Add a deck to see what is missing.</p>')
+ +`<div class="head" style="margin-top:26px"><h3 style="margin:0">On the way (${O.reduce((a,c)=>a+c.qty,0)})</h3>${O.some(c=>c.status==='Ordered')?'<button data-a="allarrived">All ordered arrived</button>':''}</div><ul>`+O.map(c=>`<li class="row">${thumb(c.name,c.img)}<div><b>${esc(c.name)}</b> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.from,c.paid,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`).join('')+'</ul>'}
+function vUp(){const U=all('up'),T=tally(),ds=[...new Set(U.map(u=>u.deck))].sort((a,b)=>b.localeCompare(a));if(upDeck&&!ds.includes(upDeck))upDeck='';
+ const cur=upDeck||ds[0]||'';let h=`<div class="head"><div><h2>Upgrades and matchups</h2><span class="mut">Cards to swap in, not in your lists yet</span></div><button data-a="newup">+ Add</button></div><div class="chips">${chips(ds.map(d=>[d,d]),cur,'updeck')}</div>`;
+ for(const[kind,t]of[['upgrade','Upgrades'],['matchup','Matchup cards']]){const L=U.filter(u=>u.deck===cur&&u.kind===kind).sort((a,b)=>(a.ord||0)-(b.ord||0));if(!L.length)continue;
+  h+=`<h3>${t}</h3><ul>`+L.map(u=>{const s=T.S[key(u.name)],p=T.P[key(u.name)],[k,w]=s?.own||p?['have','Have']:s?['come','Arriving']:['buy',"Don't have"];
+   return `<li class="row">${thumb(u.name)}<div><button class="nm" data-a="editup" data-id="${esc(u.id)}">${esc(u.name)}</button><div class="sm"><b>${esc(u.group)}</b>${u.why?' · '+esc(u.why):''}</div>${u.swap?`<div class="mut sm">Swap out ${esc(u.swap)}</div>`:''}</div><div class="end"><span class="pill ${k}">${w}</span>${k==='buy'?`<button data-a="got" data-v="${esc(u.name)}">Add</button>`:''}</div></li>`}).join('')+'</ul>'}
+ $('v-up').innerHTML=h}
+function vMore(){if($('v-more').contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName))return;
+ const u=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'your-username',miss=[...all('card').map(c=>c.name),...[...all('deck'),...all('precon')].flatMap(d=>d.list.map(c=>c.n)),...all('up').map(x=>x.name)].filter((n,i,a)=>info[key(n)]?.x&&a.indexOf(n)===i);
+ $('v-more').innerHTML=`<h2>Settings</h2><h3>Sync</h3>`+(cfg?`<p>Saving to your private repository <b>${esc(cfg.repo)}</b>. ${esc(syncMsg)}</p><div class="chips"><button data-a="syncnow">Sync now</button><button data-a="disconnect">Disconnect this device</button></div>`
+ :`<p>Right now your cards are saved in this browser only. Connect a private GitHub repository to use the same list on your phone and computer.</p><div id="cerr"></div><label for="grepo">Private repository</label><input id="grepo" value="${esc(u)}/mtg-data" autocomplete="off" autocapitalize="none" spellcheck="false"><label for="gtok">Access token for that repository</label><input id="gtok" type="password" placeholder="github_pat_..." autocomplete="off"><p class="sm mut">The token stays in this browser and is sent only to GitHub. Anyone using this browser profile can open your list.</p><button class="pri" data-a="connect">Connect</button>`)
+ +`<h3>Bring in cards</h3><p>Import the MTG Masterlist Excel file, or a backup made here.</p><button data-a="import">Choose a file</button><h3>Back up</h3><div class="chips"><button data-a="backup">Download backup</button><button data-a="csv">Download cards for Excel</button></div>`
+ +(miss.length?`<h3>Names Scryfall doesn't recognise (${miss.length})</h3><p class="mut">Check the spelling, then fix it in Cards or with Edit list.</p><p>${miss.map(esc).join('<br>')}</p>`:'')
+ +`<p class="sm mut" style="margin-top:30px">Card data and images from Scryfall. Magic: The Gathering is © Wizards of the Coast. This is an unofficial personal tool.</p>`}
+
+/* ---------- add / edit card ---------- */
+let F=null,prints=[],ptoken=0;
+const step=n=>{for(const i of[1,2,3])$('s'+i).hidden=i!==n;$('df').hidden=n!==3};
+function openAdd(d={}){F={status:'Owned',finish:'nonfoil',cond:'NM',qty:1,paid:'',from:'',notes:'',...d};$('dt').textContent=F.id?'Edit card':'Add card';$('q').value='';$('sug').innerHTML='';$('del').hidden=!F.id;$('more1').hidden=!!F.id;
+ if(!$('dlg').open)$('dlg').showModal();if(F.id){step(3);form()}else if(F.name)pickName(F.name);else{step(1);$('q').focus()}}
+let qt;$('q').oninput=()=>{clearTimeout(qt);const v=$('q').value.trim();if(v.length<2)return $('sug').innerHTML='';qt=setTimeout(async()=>{try{const r=await sf('/cards/autocomplete?q='+encodeURIComponent(v));if($('q').value.trim()!==v)return;
+ $('sug').innerHTML=(r?.data||[]).map(n=>`<button data-a="pick" data-v="${esc(n)}">${esc(n)}</button>`).join('')||`<p class="mut">No card found.</p><button data-a="manual">Use "${esc(v)}" anyway</button>`}
+ catch(e){$('sug').innerHTML=`<div class="err">Couldn't reach Scryfall. ${esc(e.message)}</div><button data-a="manual">Use "${esc(v)}" without a print</button>`}},220)};
+async function pickName(n){const me=++ptoken;F.name=n;prints=[];step(2);$('pn').textContent=n;$('pf').value='';$('prints').innerHTML='';$('pmsg').textContent='Loading prints…';
+ try{const front=n.split('//')[0].trim();const c=await sf('/cards/named?exact='+encodeURIComponent(front))||await sf('/cards/named?fuzzy='+encodeURIComponent(front));if(me!==ptoken)return;
+  if(!c){$('pmsg').textContent="Scryfall doesn't know this name.";return}
+  F.name=c.name;$('pn').textContent=c.name;F.color=colorOf(c);remember(c);store('mtg-info',info);
+  let u=c.prints_search_uri;while(u){const r=await sf(u);if(me!==ptoken)return;prints.push(...(r?.data||[]).filter(p=>!p.digital&&(!p.games||p.games.includes('paper'))));drawPrints();u=r?.has_more?r.next_page:null}
+  $('pmsg').textContent=prints.length?prints.length+(prints.length===1?' print':' prints'):'No paper prints found.'}
+ catch(e){if(me===ptoken)$('pmsg').textContent="Couldn't load prints. "+e.message}}
+function drawPrints(){const q=$('pf').value.trim().toLowerCase();$('prints').innerHTML=prints.map((p,i)=>[p,i]).filter(([p])=>!q||`${p.set_name} ${p.set} ${p.collector_number} ${p.released_at}`.toLowerCase().includes(q)).map(([p,i])=>{
+ const pr=p.prices||{},$$=[pr.usd&&'$'+pr.usd,pr.usd_foil&&'foil $'+pr.usd_foil,pr.usd_etched&&'etched $'+pr.usd_etched].filter(Boolean).join(', '),x=[p.border_color==='borderless'?'Borderless':'',...(p.frame_effects||[]).filter(f=>/showcase|extendedart|etched/.test(f)).map(f=>({showcase:'Showcase',extendedart:'Extended art',etched:'Etched'})[f]),p.full_art?'Full art':'',p.promo?'Promo':''].filter(Boolean).join(', ');
+ return `<button data-a="print" data-v="${i}" aria-pressed="${p.id===F.sid}"><img loading="lazy" src="${esc(small(imgOf(p)))}" alt=""><b>${esc(p.set_name)}</b><br>#${esc(p.collector_number)} · ${esc((p.released_at||'').slice(0,4))}${x?'<br>'+esc(x):''}${$$?'<br>'+esc($$):''}</button>`}).join('')}
+$('pf').oninput=drawPrints;
+function form(){const u=pic(F.name,F.img);$('picked').innerHTML=`${u?`<img src="${esc(u)}" alt="">`:'<div class="th"></div>'}<div><b>${esc(F.name)}</b><div class="mut">${F.set?esc(`${F.setName} #${F.num}`):'Print not chosen'}</div><button data-a="reprint">${F.set?'Change print':'Choose print'}</button></div>`;
+ chipsForm();$('cpaid').value=F.paid||'';$('cfrom').value=F.from||'';$('cnote').value=F.notes||''}
+function chipsForm(){$('cstat').innerHTML=chips(ST.map(s=>[s,s]),F.status,'fs');$('cfin').innerHTML=chips((F.fins||Object.keys(FIN)).map(f=>[f,FIN[f]||f]),F.finish,'ff');$('ccond').innerHTML=chips(CONDS.map(c=>[c,c]),F.cond,'fc');$('cqty').textContent=F.qty}
+const readForm=()=>{F.paid=$('cpaid').value.trim();F.from=$('cfrom').value.trim();F.notes=$('cnote').value.trim()};
+function saveCard(){readForm();const id=F.id||uid();put(id,{...F,t:'card',added:F.added||Date.now()});toast(`${F.name} saved as ${F.status}`);fill()}
+
+/* ---------- list + upgrade editors ---------- */
+let E=null;
+function parseList(txt){const L=[];let c='';for(let s of txt.split(/\r?\n/)){s=s.trim();if(!s)continue;if(s[0]==='#'||s.startsWith('//')){c=s.replace(/^[#/\s]+/,'');continue}
+ const m=s.match(/^(\d+)\s*x?\s+(.+)$/i);let n=(m?m[2]:s);if(!m&&/^[\w /&-]+(\s*\(\d+\)|:)$/.test(n)){c=n.replace(/\s*\(\d+\)$|:$/,'');continue}
+ n=n.replace(/\s+\*[A-Z]+\*\s*$/i,'').replace(/\s+\([A-Z0-9]{2,6}\)(\s+\S+)?$/i,'').trim();if(n)L.push({n,q:m?+m[1]:1,c})}return L}
+function openList(x){E=x;$('et').textContent=x.id?'Edit '+x.name:x.t==='deck'?'New deck':'New precon';$('eddel').hidden=!x.id;let c=null,s='';x.list.forEach(k=>{if(k.c!==c){c=k.c;if(c)s+=(s?'\n':'')+'# '+c+'\n'}s+=k.q+' '+k.n+'\n'});
+ $('eb').innerHTML=`<label for="en" style="margin-top:0">Name</label><input id="en" value="${esc(x.name)}" autocomplete="off"><label for="el">Cards</label><p class="mut sm" style="margin:0 0 6px">One per line, like "1 Mother of Runes". Start a line with # for a category. You can paste a Moxfield export.</p><textarea id="el" spellcheck="false">${esc(s)}</textarea>`;$('ed').showModal()}
+function openUp(x){E=x;$('et').textContent=x.id?'Edit '+x.name:'Add upgrade or matchup card';$('eddel').hidden=!x.id;const f=(i,l,v,ph='')=>`<label for="${i}">${l}</label><input id="${i}" value="${esc(v)}" placeholder="${ph}" autocomplete="off">`;
+ $('eb').innerHTML=f('un','Card name',x.name)+`<label for="uk">Type</label><select id="uk"><option value="upgrade">Upgrade</option><option value="matchup" ${x.kind==='matchup'?'selected':''}>Matchup card</option></select><label for="ud">Deck</label><select id="ud">${[...new Set([...all('deck').map(d=>d.name),x.deck].filter(Boolean))].map(d=>`<option ${d===x.deck?'selected':''}>${esc(d)}</option>`).join('')}</select>`+f('ug','Group or opponent',x.group,'Board wipes, Better lands')+f('uw','Why',x.why)+f('us','Swap out',x.swap);$('ed').showModal()}
+function saveEd(){if(E.t==='up'){const n=$('un').value.trim();if(!n)return toast('Type a card name first');put(E.id||uid(),{...E,name:n,kind:$('uk').value,deck:$('ud').value,group:$('ug').value.trim(),why:$('uw').value.trim(),swap:$('us').value.trim()})}
+ else{const n=$('en').value.trim();if(!n)return toast('Give it a name first');const id=E.id||uid();deckId=id;put(id,{...E,name:n,list:parseList($('el').value)})}$('ed').close();fill()}
+
+/* ---------- read .xlsx without a library ---------- */
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf);let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('This is not an Excel file.');
+ let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true),F={},D=new TextDecoder();
+ for(let i=0;i<n;i++){const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),o=v.getUint32(p+42,true),name=D.decode(u.subarray(p+46,p+46+nl));
+  F[name]=async()=>{const s=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true),d=u.subarray(s,s+cs);return D.decode(m?await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer():d)};p+=46+nl+xl+cl}return F}
+async function readXlsx(buf){const Z=await unzip(buf),X=async f=>new DOMParser().parseFromString(await Z[f](),'text/xml'),T=(d,t)=>[...d.getElementsByTagNameNS('*',t)];
+ const txt=n=>T(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const SS=Z['xl/sharedStrings.xml']?T(await X('xl/sharedStrings.xml'),'si').map(txt):[];
+ const R={};T(await X('xl/_rels/workbook.xml.rels'),'Relationship').forEach(r=>R[r.getAttribute('Id')]=r.getAttribute('Target'));const out={};
+ for(const s of T(await X('xl/workbook.xml'),'sheet')){const id=[...s.attributes].find(a=>a.localName==='id'&&a.name!=='id')?.value,t=R[id];if(!t)continue;const f=t[0]==='/'?t.slice(1):'xl/'+t;if(!Z[f])continue;const rows=[];
+  for(const c of T(await X(f),'c')){const m=(c.getAttribute('r')||'').match(/^([A-Z]+)(\d+)$/);if(!m)continue;const ty=c.getAttribute('t'),vv=T(c,'v')[0]?.textContent;const val=ty==='s'?SS[+vv]:ty==='inlineStr'?txt(c):vv;if(val==null||val===''||ty==='e')continue;
+   let k=0;for(const ch of m[1])k=k*26+ch.charCodeAt(0)-64;(rows[m[2]-1]??=[])[k-1]=String(val).trim()}out[s.getAttribute('name')]=rows}return out}
+function fromMasterlist(W){const N={},id=(p,s,i)=>`x-${p}-${key(s)}-${i}`,now=Date.now();let nc=0;const decks=[];
+ for(const[sheet,rows]of Object.entries(W)){const h=rows.findIndex(r=>r&&/^card/i.test(r[0]||'')&&/^colou?r$/i.test(r[1]||'')&&/^qty|quantity/i.test(r[2]||''));if(h<0)continue;const H=rows[h].map(x=>(x||'').toLowerCase()),body=rows.slice(h+1).filter(r=>r&&r[0]);
+  if(H[3]==='status'){const nI=H.indexOf('notes'),seen={};body.forEach(r=>{const x={t:'card',name:r[0],color:r[1]||'',qty:Math.max(1,parseInt(r[2])||1),status:ST.find(s=>s.toLowerCase()===(r[3]||'').toLowerCase())||'Owned',finish:'nonfoil',cond:'',paid:'',from:'',added:now};
+    const keep=[];for(const t of(nI<0?'':r[nI]||'').split(' · ').map(s=>s.trim()).filter(Boolean)){const cm={'near mint':'NM','lightly played':'LP','light play':'LP','moderately played':'MP','heavily played':'HP',damaged:'DMG',nm:'NM',lp:'LP',mp:'MP',hp:'HP',dmg:'DMG'}[t.toLowerCase()];
+     if(cm)x.cond=cm;else if(/^[\d,.]+ (php|usd|jpy|yen|eur|₱|\$)$/i.test(t))x.paid=t;else if(/foil|etched/i.test(t)&&!/non-?foil/i.test(t)){x.finish=/etched/i.test(t)?'etched':'foil';if(!/^(foil|etched foil|etched)$/i.test(t))keep.push(t)}else if(!/^non-?foil$/i.test(t))keep.push(t)}
+    x.notes=keep.join(' · ');const k=key(x.name);seen[k]=(seen[k]||0)+1;N[id('card',x.name,seen[k])]=x;nc++})}
+  else if(H[3]==='category'){decks.push(sheet);N[id('deck',sheet,0)]={t:'deck',name:sheet,list:body.map(r=>({n:r[0],q:Math.max(1,parseInt(r[2])||1),c:r[3]||''}))}}}
+ const P=W.Precons;if(P){const h=P.findIndex(r=>r&&/^paste/i.test(r[0]||''));if(h>0)P[h].forEach((x,c)=>{if(!/^paste/i.test(x||''))return;const nm=P[h-1]?.[c]||'',list=parseList(P.slice(h+1).map(r=>r?.[c]||'').join('\n'));if(list.length)N[id('precon',nm,c)]={t:'precon',name:nm||'Precon',list:list.map(k=>({...k,c:''}))}})}
+ const U=W.Upgrades;if(U){let title='',H=null,ord=0;U.forEach(r=>{if(!r||!r[0])return;if(/^card$/i.test(r[0])){H=r.map(x=>(x||'').toLowerCase());return}if(r.filter(Boolean).length===1){title=r[0];H=null;return}if(!H)return;
+   const g=k=>{const i=H.findIndex(x=>k.test(x));return i<0?'':r[i]||''},why=g(/^why/),only=decks.find(d=>why.toLowerCase().includes(`(${d.toLowerCase()} only)`)),inT=decks.find(d=>title.toLowerCase().includes(d.toLowerCase()));
+   const kind=/matchup/i.test(title)||H.includes('against')?'matchup':'upgrade';for(const d of only?[only]:inT?[inT]:decks.length?decks:['Any deck'])N[id('up',d+kind+r[0]+g(/^(type|against)/),0)]={t:'up',name:r[0],deck:d,kind,group:g(/^(type|against)/),why:why.replace(/\s*\([^()]* only\)$/,''),swap:g(/^swap/),ord:ord++}})}
+ if(!nc&&!decks.length)throw Error("I couldn't find the My Cards or deck tabs in this file.");return N}
+let pend=null;
+$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;try{let N;if(/\.json$/i.test(f.name)){const j=JSON.parse(await f.text());N=j.items;if(!N||!Object.values(N).every(x=>x&&['card','deck','precon','up'].includes(x.t)))throw Error('This is not a Masterlist backup.')}else N=fromMasterlist(await readXlsx(await f.arrayBuffer()));
+  pend=N;const n=t=>Object.values(N).filter(x=>x.t===t&&!x.del).length,had=Object.values(items).some(x=>!x.del);if(!had)return applyImport();
+  E=null;$('et').textContent='Replace your list?';$('eb').innerHTML=`<p>The file has ${n('card')} card rows, ${n('deck')} decks and ${n('precon')} precons. It will replace everything in this app, including prints you chose here.</p><button class="pri" data-a="doimport">Replace everything</button>`;$('ed').querySelector('.df').hidden=true;$('ed').showModal()}
+ catch(e){toast('Import failed: '+e.message)}};
+function applyImport(){const N=pend,old=items;undoAll(()=>{for(const id in items)if(!N[id]&&!items[id].del)put(id,{t:items[id].t,del:1},1);for(const id in N)put(id,N[id],1)},`Imported ${Object.values(N).filter(x=>x.t==='card'&&!x.del).length} card rows`);pend=null;tab='cards';render();fill()}
+function undoAll(fn,msg){const o={...items};fn();changed();toast(msg,()=>{for(const id in items)put(id,o[id]||{t:items[id].t,del:1},1);changed()})}
+function download(name,type,s){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- sync with a private GitHub repo ---------- */
+const FILE='masterlist.json';let busy=false,again=false,syncMsg='',syncBad=false;
+const b64=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(o)},ub64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const gh=(c,p,o={})=>fetch('https://api.github.com/repos/'+c.repo+p,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+c.token}});
+const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
+function syncLabel(){$('sync').textContent=!cfg?'This device':busy?'Syncing…':syncBad?'Not synced':'Synced'}
+async function sync(){if(!cfg)return;if(busy){again=true;return}busy=true;syncLabel();const c=cfg;
+ try{for(let i=0;i<5;i++){const r=await gh(c,'/contents/'+FILE);let sha,rem={};
+   if(r.ok){const j=await r.json();sha=j.sha;let t=j.content;if(j.encoding!=='base64'){const b=await gh(c,'/git/blobs/'+sha);if(!b.ok)throw Error('GitHub error '+b.status);t=(await b.json()).content}
+    rem=JSON.parse(ub64(t)).items;if(!rem||typeof rem!=='object')throw Error('The saved file could not be read, so nothing was overwritten.')}
+   else if(r.status!==404)throw Error(r.status===401?'The token has expired or is wrong. Disconnect, then connect with a new one.':'GitHub error '+r.status);
+   if(cfg!==c)return;const M={...items};for(const id in rem)if(!M[id]||rem[id].u>M[id].u)M[id]=rem[id];
+   if(canon(M)!==canon(items)){items=M;store('mtg-items',items);render();fill()}
+   if(canon(M)===canon(rem))break;const at=rev;
+   const w=await gh(c,'/contents/'+FILE,{method:'PUT',body:JSON.stringify({message:'Update masterlist',content:b64(JSON.stringify({v:1,items:M})),sha})});
+   if(w.status===409||w.status===422){await wait(400*(i+1));continue}
+   if(!w.ok)throw Error(w.status===403||w.status===404?'The token cannot write to this repository. It needs Contents: Read and write.':'GitHub error '+w.status);
+   if(at===rev)break}
+  syncBad=false;syncMsg='Last synced '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.'}
+ catch(e){syncBad=true;syncMsg=(e instanceof TypeError?'Offline or GitHub unreachable. Changes are kept here and will sync later.':e.message)}
+ finally{busy=false;syncLabel();if(tab==='more')vMore();if(again){again=false;sync()}}}
+async function connect(){const c={repo:$('grepo').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$|\.git$/g,''),token:$('gtok').value.trim()},bad=m=>$('cerr').innerHTML=`<div class="err">${esc(m)}</div>`;
+ if(!/^[\w.-]+\/[\w.-]+$/.test(c.repo)||!c.token)return bad('Fill in the repository as username/name, and the token.');
+ try{const r=await gh(c,'');if(!r.ok)return bad(r.status===401?'GitHub did not accept this token.':'GitHub cannot find that repository with this token. Check the name, and that the token includes it.');
+  if((await r.json()).private!==true)return bad('That repository is public, so anyone could read your list. Make it private, then connect.');
+  document.activeElement.blur();cfg=c;store('mtg-sync',c);await sync();render();if(!syncBad)toast('Connected')}catch(e){bad('Could not reach GitHub. '+e.message)}}
+
+/* ---------- actions ---------- */
+const act={
+ tab:b=>{tab=b.dataset.v;render();scrollTo(0,0)},fst:b=>{fst=b.dataset.v;render()},deck:b=>{deckId=b.dataset.v;render()},updeck:b=>{upDeck=b.dataset.v;render()},hide:()=>{hideHave=!hideHave;render()},
+ stat:b=>{const x=items[b.dataset.id],v=b.dataset.v;if(x.status!==v)undoable(`${x.name}: ${v}`,[b.dataset.id],()=>put(b.dataset.id,{...x,status:v}))},
+ arrived:b=>{const ids=tally().S[b.dataset.v].ids;undoable('Marked as owned',ids,()=>{ids.forEach(i=>put(i,{...items[i],status:'Owned'},1));changed()})},
+ allarrived:()=>{const ids=all('card').filter(c=>c.status==='Ordered').map(c=>c.id);undoable(ids.length+' rows marked as owned',ids,()=>{ids.forEach(i=>put(i,{...items[i],status:'Owned'},1));changed()})},
+ add:()=>openAdd(),got:b=>openAdd({name:b.dataset.v,qty:+b.dataset.q||1,status:'Ordered'}),edit:b=>openAdd({id:b.dataset.id,...items[b.dataset.id]}),
+ close:b=>{b.closest('dialog').close()},zoom:b=>{if(!safeImg(b.dataset.v))return;$('zoom').innerHTML=`<img src="${esc(b.dataset.v)}" alt="Card">`;$('zoom').showModal()},
+ pick:b=>pickName(b.dataset.v),manual:()=>{F.name=$('q').value.trim();step(3);form()},rename:()=>{ptoken++;step(1);$('q').focus()},
+ print:b=>{const p=prints[b.dataset.v];Object.assign(F,{name:p.name,sid:p.id,set:p.set,setName:p.set_name,num:p.collector_number,img:imgOf(p),color:colorOf(p),fins:p.finishes});if(p.finishes?.length&&!p.finishes.includes(F.finish))F.finish=p.finishes[0];step(3);form();document.querySelector('#dlg .db').scrollTop=0},
+ skipprint:()=>{ptoken++;step(3);form()},reprint:()=>{readForm();pickName(F.name)},
+ fs:b=>{F.status=b.dataset.v;chipsForm()},ff:b=>{F.finish=b.dataset.v;chipsForm()},fc:b=>{F.cond=F.cond===b.dataset.v?'':b.dataset.v;chipsForm()},qty:b=>{F.qty=Math.max(1,F.qty+ +b.dataset.v);chipsForm()},
+ save:()=>{$('dlg').close();saveCard()},savemore:()=>{saveCard();const{status,from,cond}=F;openAdd({status,from,cond})},
+ del:()=>{const id=F.id,n=F.name;$('dlg').close();undoable(n+' deleted',[id],()=>put(id,{t:'card',del:1}))},
+ newlist:b=>openList({t:b.dataset.v,name:'',list:[]}),editlist:b=>openList({id:b.dataset.id,...items[b.dataset.id]}),newup:()=>openUp({t:'up',name:'',kind:'upgrade',deck:upDeck,group:'',why:'',swap:'',ord:1e6}),editup:b=>openUp({id:b.dataset.id,...items[b.dataset.id]}),
+ edsave:saveEd,eddel:()=>{const{id,t,name}=E;$('ed').close();undoable(name+' deleted',[id],()=>put(id,{t,del:1}))},
+ import:()=>$('file').click(),doimport:()=>{$('ed').close();applyImport()},connect,syncnow:sync,disconnect:()=>{cfg=null;try{localStorage.removeItem('mtg-sync')}catch{}render();toast('Disconnected. Your cards are still on this device.')},
+ backup:()=>download('mtg-masterlist-backup.json','application/json',JSON.stringify({v:1,items})),
+ csv:()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};download('mtg-cards.csv','text/csv','\ufeff'+[['Card','Color','Qty','Status','Set','Number','Finish','Condition','Paid','From','Notes'],...all('card').sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.name,col(c.name,c.color),c.qty,c.status,c.setName,c.num,FIN[c.finish],c.cond,c.paid,c.from,c.notes])].map(r=>r.map(q).join(',')).join('\r\n'))}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b)});
+$('ed').addEventListener('close',()=>{$('ed').querySelector('.df').hidden=false});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>document.body.append($('toast'))));
+for(const i of['find','fcol','sort'])$(i).addEventListener('input',vCards);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync);
+addEventListener('storage',e=>{if(e.key==='mtg-items'){items=load('mtg-items',{});render()}});
+try{navigator.storage?.persist?.()}catch{}
+render();sync();fill();
+</script>
+</body>
+</html>
