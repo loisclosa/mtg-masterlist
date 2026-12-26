@@ -1474,5 +1474,157 @@
     }
    ]
   }
+ },
+ "play": {
+  "Light-Paws": {
+   "for": {
+    "Gift of Granite": [
+     [
+      "Solid Footing",
+      "A 1-mana flash Aura, so it still triggers Light-Paws at any time."
+     ],
+     [
+      "Zealot's Conviction",
+      "A 1-mana flash Aura that gives +1/+1."
+     ],
+     [
+      "Military Discipline",
+      "A 1-mana flash Aura that gives +1/+0 and first strike for the turn."
+     ]
+    ],
+    "Mask of Law and Grace": [
+     [
+      "Zealot's Conviction",
+      "A 1-mana flash Aura that gives +1/+1."
+     ],
+     [
+      "Military Discipline",
+      "A 1-mana flash Aura that gives +1/+0 and first strike for the turn."
+     ],
+     [
+      "Spirit Link",
+      "A 1-mana Aura that gains you life."
+     ]
+    ],
+    "Hope of Ghirapur": [
+     [
+      "Transcendent Envoy",
+      "A flyer that makes your Auras cost 1 less."
+     ],
+     [
+      "Thraben Inspector",
+      "A cheap extra creature that also draws a card later."
+     ]
+    ],
+    "Spectacular Spider-Man": [
+     [
+      "Illuminator Virtuoso",
+      "A second attacker with double strike. Aim your Auras at it to connive."
+     ],
+     [
+      "Blacksmith's Skill",
+      "1 mana for hexproof and indestructible for the turn."
+     ],
+     [
+      "Sheltering Light",
+      "1 mana to make a creature indestructible for the turn."
+     ]
+    ],
+    "The Duke, Rebel Sentry": [
+     [
+      "Feather of Flight",
+      "A flash Aura that gives flying and draws a card."
+     ],
+     [
+      "Blacksmith's Skill",
+      "1 mana for hexproof and indestructible for the turn."
+     ],
+     [
+      "Sheltering Light",
+      "1 mana to make a creature indestructible for the turn."
+     ],
+     [
+      "Military Discipline",
+      "A 1-mana flash Aura that gives +1/+0 and first strike for the turn."
+     ],
+     [
+      "Thraben Inspector",
+      "A cheap extra creature that also draws a card later."
+     ]
+    ]
+   },
+   "pool": [
+    [
+     "Military Discipline",
+     "A 1-mana flash Aura that gives +1/+0 and first strike for the turn."
+    ],
+    [
+     "Sentinel's Mark",
+     "A flash Aura that gives +1/+2 and vigilance."
+    ],
+    [
+     "Spirit Link",
+     "A 1-mana Aura that gains you life."
+    ],
+    [
+     "Blacksmith's Skill",
+     "1 mana for hexproof and indestructible for the turn."
+    ],
+    [
+     "Sheltering Light",
+     "1 mana to make a creature indestructible for the turn."
+    ],
+    [
+     "Thraben Inspector",
+     "A cheap extra creature that also draws a card later."
+    ],
+    [
+     "Transcendent Envoy",
+     "A flyer that makes your Auras cost 1 less."
+    ],
+    [
+     "Illuminator Virtuoso",
+     "A second attacker with double strike. Aim your Auras at it to connive."
+    ],
+    [
+     "Feather of Flight",
+     "A flash Aura that gives flying and draws a card."
+    ],
+    [
+     "Apostle's Blessing",
+     "Protection from one color for the turn."
+    ],
+    [
+     "Open the Armory",
+     "Finds any Aura or Equipment."
+    ],
+    [
+     "Reprieve",
+     "Returns a spell to its owner's hand and draws a card."
+    ],
+    [
+     "Temporal Isolation",
+     "Stops one creature from dealing damage."
+    ],
+    [
+     "Solid Footing",
+     "A 1-mana flash Aura, so it still triggers Light-Paws at any time."
+    ],
+    [
+     "Zealot's Conviction",
+     "A 1-mana flash Aura that gives +1/+1."
+    ]
+   ],
+   "land": [
+    [
+     "Snow-Covered Plains",
+     "A land for a land, so your mana stays the same."
+    ],
+    [
+     "Plains",
+     "A land for a land, so your mana stays the same."
+    ]
+   ]
+  }
  }
 }
