@@ -106,14 +106,14 @@ ol{padding-left:22px}li{margin:4px 0}
  <div class="tools"><input id="find" type="search" placeholder="Find in my cards" aria-label="Find in my cards" autocomplete="off">
  <select id="fcol" aria-label="Color"><option value="">All colors</option></select>
  <select id="sort" data-sort="cards" aria-label="Sort"></select></div>
- <div class="chips" id="fstat"></div><div class="chips"><button data-a="lookup">Look up any card</button><button data-a="tab" data-v="rules">Rules cheat sheet</button></div><div id="cards"></div></section>
+ <div class="chips" id="fstat"></div><div class="chips"><button data-a="lookup">Look up any card</button><button data-a="tab" data-v="rules">Rules cheat sheet</button><button data-a="bulk">Add many cards</button></div><div id="cards"></div></section>
 <section id="v-decks" hidden></section><section id="v-buy" hidden></section><section id="v-up" hidden></section><section id="v-meta" hidden></section><section id="v-rules" hidden><button class="link" data-a="tab" data-v="cards">Back to cards</button><h2>Rules cheat sheet</h2><input id="rq" type="search" placeholder="Find a word, like ward or escape" aria-label="Find a rule" autocomplete="off" style="margin-top:10px"><div id="rb"></div></section><section id="v-more" hidden></section>
 </main>
 <nav aria-label="Sections"><button data-a="tab" data-v="cards">Cards</button><button data-a="tab" data-v="decks">Decks</button><button data-a="tab" data-v="buy">Buy</button><button data-a="tab" data-v="up">Upgrades</button><button data-a="tab" data-v="meta">Meta</button><button data-a="tab" data-v="more">Settings</button></nav>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Add card</h2><button data-a="close">Close</button></div>
 <div class="db">
- <div id="s1"><input id="q" type="search" placeholder="Type a card name" aria-label="Card name" autocomplete="off" autocorrect="off" spellcheck="false"><div id="sug"></div></div>
+ <div id="s1"><input id="q" type="search" placeholder="Type a card name" aria-label="Card name" autocomplete="off" autocorrect="off" spellcheck="false"><div id="sug"></div><p><button data-a="bulk">Add many cards at once</button></p></div>
  <div id="s2" hidden><div class="head"><div><b id="pn"></b><div class="mut sm">Tap the print you have</div></div><button data-a="rename">Other card</button></div>
   <input id="pf" type="search" placeholder="Filter by set, number or year" aria-label="Filter prints" autocomplete="off" style="margin-top:10px"><div id="pmsg" class="mut" role="status"></div><div id="prints"></div><p><button data-a="skipprint">Continue without choosing a print</button></p></div>
  <div id="s3" hidden><div class="picked" id="picked"></div>
@@ -126,7 +126,7 @@ ol{padding-left:22px}li{margin:4px 0}
   <p><button id="del" data-a="del">Delete this card</button></p></div>
 </div><div class="df" id="df" hidden><button class="pri" data-a="save">Save</button><button id="more1" data-a="savemore">Save, add another</button></div></dialog>
 
-<dialog id="ed" aria-labelledby="et"><div class="dh"><h2 id="et"></h2><button data-a="close">Close</button></div><div class="db" id="eb"></div><div class="df"><button class="pri" data-a="edsave">Save</button><button id="eddel" data-a="eddel">Delete</button></div></dialog>
+<dialog id="ed" aria-labelledby="et"><div class="dh"><h2 id="et"></h2><button data-a="close">Close</button></div><div class="db" id="eb"></div><div class="df"><button class="pri" data-a="edsave" id="edsave">Save</button><button id="eddel" data-a="eddel">Delete</button></div></dialog>
 <dialog id="card" aria-labelledby="ct"><div class="dh"><h2 id="ct">Card helper</h2><button data-a="close">Close</button></div><div class="db"><input id="cq" type="search" placeholder="Look up any card" aria-label="Look up any card" autocomplete="off" autocorrect="off" spellcheck="false"><div id="csug"></div><div id="cb" style="margin-top:14px"></div></div></dialog>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="file" accept=".xlsx,.json" hidden>
@@ -478,6 +478,43 @@ function saveEd(){if(E.t==='note'){const c=$('ncards').value.split('\n').map(v=>
  else if(E.t==='up'){const n=$('un').value.trim();if(!n)return toast('Type a card name first');put(E.id||uid(),{...E,name:n,kind:$('uk').value,deck:$('ud').value,group:$('ug').value.trim(),why:$('uw').value.trim(),swap:$('us').value.trim()})}
  else{const n=$('en').value.trim();if(!n)return toast('Give it a name first');const id=E.id||uid();deckId=id;put(id,{...E,name:n,list:parseList($('el').value)})}$('ed').close();fill()}
 
+/* ---------- add many cards ---------- */
+// B stays in memory while the page is open, so closing the box by accident doesn't lose the list.
+let B={t:'bulk',txt:'',status:'Owned',cond:'NM',from:'',rows:null},bulkRun=0;
+function parseBulk(txt,status){const M=new Map();let st=status;for(let s of txt.split(/\r?\n/)){s=s.trim();const h=s.replace(/^[#/\s]+/,'').replace(/\s*(\(\d+\))?\s*:?$/,''),hs=ST.find(x=>x.toLowerCase()===h.toLowerCase());if(hs){st=hs;continue}
+ if(/^(deck|sideboard|commander|companion|maybeboard|about|mainboard)$/i.test(h))continue;
+ const end=s.match(/^(\D.*?)\s+[x×]\s*(\d+)$/i);if(end)s=end[2]+' '+end[1];
+ const x=parseList(s)[0];if(!x||!x.q)continue;const m=s.match(/\(([a-z0-9]{2,6})\)(?:\s+([^\s*]+))?/i),f=/\*F\*/i.test(s)?'foil':/\*E\*/i.test(s)?'etched':'nonfoil',o={typed:s,n:x.n,q:x.q,set:(m?.[1]||'').toLowerCase(),num:m?.[2]||'',finish:f,status:st},k=[key(o.n),o.set,o.num,f,st].join('|');M.has(k)?M.get(k).q+=o.q:M.set(k,o)}
+ return[...M.values()]}
+const readBulk=()=>{if($('bl')){B.txt=$('bl').value;B.from=$('bf').value.trim()}};
+const coming=n=>all('card').filter(c=>c.status!=='Owned'&&key(c.name)===key(n));
+function openBulk(){if($('dlg').open)$('dlg').close();E=B;B.rows=null;bulkRun++;drawBulk();if(!$('ed').open)$('ed').showModal();$('bl').focus()}
+function drawBulk(){$('eddel').hidden=true;const s=$('edsave');s.disabled=false;
+ if(!B.rows){$('et').textContent='Add many cards';s.textContent='Check cards';
+  $('eb').innerHTML=`<label for="bl" style="margin-top:0">Cards, one per line</label><p class="mut sm" style="margin:0 0 6px">Like "1 Mother of Runes" or just the name. A Moxfield or ManaBox list works too, and keeps its prints.</p><textarea id="bl" style="min-height:34vh" spellcheck="false">${esc(B.txt)}</textarea><div class="lab">Status for all</div><div class="chips" id="bs">${chips(ST.map(x=>[x,x]),B.status,'bstat')}</div><p class="mut sm" style="margin:0">You can still change single cards in the next step.</p><div class="lab">Condition</div><div class="chips" id="bc">${chips(CONDS.map(c=>[c,c]),B.cond,'bcond')}</div><label for="bf">From</label><input id="bf" value="${esc(B.from)}" placeholder="Shop or friend" autocomplete="off">`;return}
+ const good=B.rows.filter(x=>!x.bad),bad=B.rows.filter(x=>x.bad),n=good.reduce((a,x)=>a+x.q,0);$('et').textContent='Check your list';s.textContent=`Add ${n} ${n===1?'card':'cards'}`;s.disabled=!n;
+ const row=(x,i)=>{const C=coming(x.n),w=C.reduce((a,c)=>a+c.qty,0),own=all('card').filter(c=>c.status==='Owned'&&key(c.name)===key(x.n)).reduce((a,c)=>a+c.qty,0),p=x.p;
+  return `<li class="row">${thumb(x.n,p&&imgOf(p))}<div><b>${esc(x.n)}</b> <span class="q">×${x.q}</span><div class="mut sm">${esc([p?`${p.set_name} #${p.collector_number}`:'Print not chosen',x.finish!=='nonfoil'?FIN[x.finish]:'',x.fixed?'You typed: '+x.fixed:'',x.lost?"That print wasn't found":'',own||w?`You already have ${[own&&own+' owned',w&&w+' on the way'].filter(Boolean).join(', ')}`:''].filter(Boolean).join(' · '))}</div>${x.status==='Owned'&&w?`<div class="chips" style="margin:6px 0 0">${chips([['1','It arrived'],['','It is another copy']],x.move?'1':'','bmove').replaceAll('<button','<button data-i="'+i+'"')}</div>`:''}</div><div class="end"><div class="seg" role="group" aria-label="Status">${ST.map(v=>`<button class="${v}" data-a="brow" data-i="${i}" data-v="${v}" aria-pressed="${x.status===v}">${v}</button>`).join('')}</div><button data-a="bdrop" data-i="${i}" aria-label="Remove ${esc(x.n)}" title="Remove" style="padding:8px 12px">×</button></div></li>`};
+ $('eb').innerHTML=`<button class="link" data-a="bback">Back to the list</button>`+(B.off?`<div class="issue share">Couldn't reach Scryfall, so the names are not checked. You can still add them.</div>`:'')
+ +(bad.length?`<div class="issue buy">Not found: ${bad.map(x=>esc(x.typed)).join(', ')}. These won't be added. Go back to fix the spelling.</div>`:'')
+ +(good.length?`<div class="lab">Set all to</div><div class="chips">${chips(ST.map(x=>[x,x]),good.every(x=>x.status===good[0].status)?good[0].status:'','ball')}</div><ul>${B.rows.map((x,i)=>x.bad?'':row(x,i)).join('')}</ul>`:'')}
+const redrawBulk=()=>{const d=$('ed').querySelector('.db'),t=d.scrollTop;drawBulk();d.scrollTop=t};
+const setSt=(x,v)=>{x.status=v;x.move=v==='Owned'&&coming(x.n).length>0};
+async function checkBulk(){readBulk();const R=parseBulk(B.txt,B.status);if(!R.length)return toast('Type or paste at least one card');const me=++bulkRun,b=$('edsave');b.disabled=true;b.textContent='Checking…';B.off=false;
+ const ask=async L=>{const D=[];for(let i=0;i<L.length;i+=75){const r=await sf('/cards/collection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:L.slice(i,i+75)})});if(me!==bulkRun)return D;D.push(...(r?.data||[]))}return D},same=(c,n)=>key(c.name)===key(n)||(c.card_faces||[]).some(f=>key(f.name)===key(n));
+ try{const P=R.filter(x=>x.set);if(P.length){const D=await ask(P.map(x=>x.num?{set:x.set,collector_number:x.num}:{name:x.n,set:x.set}));P.forEach(x=>{const c=D.find(c=>c.set===x.set&&(!x.num||c.collector_number.toLowerCase()===x.num.toLowerCase())&&same(c,x.n));if(c){x.p=c;x.n=c.name;remember(c)}else x.lost=true})}
+  const N=[...new Map(R.filter(x=>!x.p).map(x=>[key(x.n),x.n.split('//')[0].trim()])).values()];if(N.length){const D=await ask(N.map(name=>({name})));D.forEach(remember);R.filter(x=>!x.p).forEach(x=>{const c=D.find(c=>same(c,x.n));if(c)x.n=c.name;else x.bad=true})}
+  // A close match is offered, and the row says what was typed.
+  for(const x of R.filter(x=>x.bad).slice(0,20)){const c=await sf('/cards/named?fuzzy='+encodeURIComponent(x.n));if(me!==bulkRun)return;if(c){x.fixed=x.n;x.n=c.name;x.bad=false;remember(c)}}
+  store('mtg-info',info)}catch(e){B.off=true;R.forEach(x=>x.bad=false)}
+ if(me!==bulkRun||E!==B)return;R.forEach(x=>setSt(x,x.status));B.rows=R;drawBulk();$('ed').querySelector('.db').scrollTop=0}
+function saveBulk(){const G=B.rows.filter(x=>!x.bad),bad=B.rows.filter(x=>x.bad),n=G.reduce((a,x)=>a+x.q,0);let t=Date.now();
+ undoAll(()=>G.forEach(x=>{const p=x.p,pr=p?{sid:p.id,set:p.set,setName:p.set_name,num:p.collector_number,img:imgOf(p),fins:p.finishes}:{},base={t:'card',name:x.n,color:info[key(x.n)]?.c||'',finish:x.finish,cond:B.cond,paid:'',from:B.from,notes:'',status:x.status,...pr};let q=x.q;
+  // "It arrived" turns copies on the way into owned ones, so nothing is counted twice.
+  if(x.move)for(const c of coming(x.n)){if(!q)break;const k=Math.min(q,c.qty),{id,...o}=c,got={...o,...(p&&!o.sid?{...pr,finish:x.finish}:{}),status:'Owned',qty:k};if(k===c.qty)put(id,got,1);else{put(id,{...o,qty:c.qty-k},1);put(uid(),{...got,added:t++},1)}q-=k}
+  if(q)put(uid(),{...base,qty:q,added:t++},1)}),`${n} ${n===1?'card':'cards'} saved${bad.length?`. ${bad.length} not found, still in Add many cards`:''}`);
+ B.txt=bad.map(x=>x.typed).join('\n');B.rows=null;$('ed').close();fill()}
+
 /* ---------- read .xlsx without a library ---------- */
 async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf);let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('This is not an Excel file.');
  let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true),F={},D=new TextDecoder();
@@ -558,15 +595,16 @@ const act={
  see:b=>{const p=PRT.get(b.dataset.k).L[+b.dataset.v],i=document.querySelector('#cb .cimg');if(i)i.src=safeImg(imgOf(p));drawStrip(b.dataset.k,+b.dataset.v);document.querySelector(`#cprints [data-v="${b.dataset.v}"]`)?.focus({preventScroll:true});document.querySelector('#card .db').scrollTo({top:0,behavior:'smooth'})},showp:()=>{showP=!showP;store('mtg-showp',showP);document.body.classList.toggle('nop',!showP);render();loadPrices()},
  playthis:()=>{const d=items[deckId],id=deckId,now=standIns(d,tally()).filter(x=>x.i).map(({o,i,q})=>({o,i,q}));undoable('Saved. The app will tell you when to swap',[id],()=>put(id,{...d,now}))},playreset:()=>{const{now,...d}=items[deckId],id=deckId;undoable('Picked stand-ins again',[id],()=>put(id,d))},swapped:b=>{const d=items[deckId],id=deckId;undoable(b.dataset.v+' is in your deck',[id],()=>put(id,{...d,now:d.now.filter(x=>key(x.o)!==key(b.dataset.v))}))},
  phase:b=>{phase=+b.dataset.v;render()},useplan:()=>{const d=items[deckId],f=planFor(d).phases[phase],id=deckId;undoable(`${d.name} is now ${f.name}`,[id],()=>put(id,{...d,list:f.list.map(c=>({...c}))}))},
- edsave:saveEd,eddel:()=>{const{id,t,name}=E;$('ed').close();undoable((name||'Note')+' deleted',[id],()=>put(id,{t,del:1}))},
+ edsave:()=>E===B?(B.rows?saveBulk():checkBulk()):saveEd(),bulk:openBulk,bstat:b=>{B.status=b.dataset.v;$('bs').innerHTML=chips(ST.map(x=>[x,x]),B.status,'bstat')},bcond:b=>{B.cond=b.dataset.v;$('bc').innerHTML=chips(CONDS.map(c=>[c,c]),B.cond,'bcond')},bback:()=>{B.rows=null;bulkRun++;drawBulk()},ball:b=>{B.rows.forEach(x=>setSt(x,b.dataset.v));redrawBulk()},brow:b=>{setSt(B.rows[+b.dataset.i],b.dataset.v);redrawBulk()},bmove:b=>{B.rows[+b.dataset.i].move=!!b.dataset.v;redrawBulk()},bdrop:b=>{B.rows.splice(+b.dataset.i,1);redrawBulk()},eddel:()=>{const{id,t,name}=E;$('ed').close();undoable((name||'Note')+' deleted',[id],()=>put(id,{t,del:1}))},
  import:()=>$('file').click(),doimport:()=>{$('ed').close();applyImport()},connect,syncnow:sync,disconnect:()=>{cfg=null;try{localStorage.removeItem('mtg-sync')}catch{}render();toast('Disconnected. Your cards are still on this device.')},
  backup:()=>download('mtg-masterlist-backup.json','application/json',JSON.stringify({v:1,items})),
  csv:()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};download('mtg-cards.csv','text/csv','\ufeff'+[['Card','Color','Qty','Status','Set','Number','Finish','Condition','From','Notes'],...all('card').sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.name,col(c.name,c.color),c.qty,c.status,c.setName,c.num,FIN[c.finish],c.cond,c.from,c.notes])].map(r=>r.map(q).join(',')).join('\r\n'))}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b)});
-$('ed').addEventListener('close',()=>{$('ed').querySelector('.df').hidden=false});
+$('ed').addEventListener('close',()=>{$('ed').querySelector('.df').hidden=false;$('edsave').textContent='Save';$('edsave').disabled=false;E=null});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>document.body.append($('toast'))));
 for(const i of['find','fcol'])$(i).addEventListener('input',vCards);
 document.addEventListener('change',e=>{const w=e.target.dataset?.sort;if(!w)return;sorts[w]=e.target.value;store('mtg-sort',sorts);const id=e.target.id;render();$(id)?.focus({preventScroll:true})});
+$('ed').addEventListener('input',()=>{if(E===B)readBulk()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();loadPrices()}});addEventListener('online',sync);
 addEventListener('storage',e=>{if(e.key==='mtg-items'){items=load('mtg-items',{});render()}});
 try{navigator.storage?.persist?.()}catch{}
