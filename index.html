@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:44px}
 header{position:sticky;top:0;z-index:4;background:var(--brand);color:#fff;padding:calc(12px + env(safe-area-inset-top)) max(16px,calc(50vw - 540px)) 12px;display:flex;align-items:center;gap:12px}
 h1{font-size:22px;line-height:1.1;margin:0;flex:1}
-h2{font-size:24px;line-height:1.15;margin:0 0 4px}h3{font-size:17px;margin:26px 0 4px}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}h3{font-size:17px;margin:26px 0 4px}h4{font-size:14px;color:var(--mut);margin:16px 0 2px}#cards>.sg:first-child{margin-top:14px}
 #sync{background:none;color:#fff;border-color:#8371ab;font-size:14px;min-height:40px}
 #add{background:#fff;color:#3b2a5c;border:0;font-weight:700}
 main{max-width:1080px;margin:auto;padding:18px 16px}
@@ -34,7 +34,7 @@ nav button[aria-current=page]{color:var(--act);box-shadow:inset 0 3px var(--act)
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .chips button{border-radius:22px;padding:8px 14px}
 [aria-pressed=true]{background:var(--act);color:var(--onact);border-color:var(--act)}
-.tools{display:grid;grid-template-columns:1fr auto auto;gap:8px}.tools select{width:auto}
+.tools{display:grid;grid-template-columns:1fr auto auto;gap:8px}.tools select{width:auto}.srt{width:auto;max-width:100%;flex:none}
 .mut{color:var(--mut)}.sm{font-size:14px}
 ul{list-style:none;padding:0;margin:0}
 .row>.th{grid-area:1/1}.row>div{grid-area:1/2}.row>.end{grid-area:1/3}.pr{grid-area:1/4;text-align:right;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}.nop .pr,.nop .usd{display:none}.nop .row{grid-template-columns:46px minmax(0,1fr) auto}
@@ -94,7 +94,7 @@ ol{padding-left:22px}li{margin:4px 0}
 @media(max-width:640px){
  nav button{font-size:12.5px;padding:4px 1px}h1{font-size:19px}
  .row,.nop .row{grid-template-columns:46px minmax(0,1fr) auto}.row>.end{grid-area:2/2/3/4;justify-content:flex-start}.pr{grid-area:1/3;align-self:start;padding-top:6px}
- .tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.tools select{width:100%}
+ .chips .srt{flex:1 1 150px;min-width:0;max-width:220px}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.tools select{width:100%}
  dialog{height:100dvh;border-radius:0;margin:0}
 }
 </style>
@@ -105,7 +105,7 @@ ol{padding-left:22px}li{margin:4px 0}
 <section id="v-cards">
  <div class="tools"><input id="find" type="search" placeholder="Find in my cards" aria-label="Find in my cards" autocomplete="off">
  <select id="fcol" aria-label="Color"><option value="">All colors</option></select>
- <select id="sort" aria-label="Sort"><option value="name">A to Z</option><option value="new">Latest first</option><option value="set">By set</option></select></div>
+ <select id="sort" data-sort="cards" aria-label="Sort"></select></div>
  <div class="chips" id="fstat"></div><div class="chips"><button data-a="lookup">Look up any card</button><button data-a="tab" data-v="rules">Rules cheat sheet</button></div><div id="cards"></div></section>
 <section id="v-decks" hidden></section><section id="v-buy" hidden></section><section id="v-up" hidden></section><section id="v-meta" hidden></section><section id="v-rules" hidden><button class="link" data-a="tab" data-v="cards">Back to cards</button><h2>Rules cheat sheet</h2><input id="rq" type="search" placeholder="Find a word, like ward or escape" aria-label="Find a rule" autocomplete="off" style="margin-top:10px"><div id="rb"></div></section><section id="v-more" hidden></section>
 </main>
@@ -183,17 +183,42 @@ const DAY=864e5,usd=v=>v?'$'+(+v).toFixed(2):'',freshP=x=>x&&Date.now()-x.at<DAY
 function priceOf(n,c){const x=c?.sid&&prices['id:'+c.sid];if(x){const v=c.finish==='foil'?x.f:c.finish==='etched'?x.e:x.u;if(v)return usd(v)}if(c?.sid&&!x)return'';return c?.sid?'':usd(prices[key(n)]?.u)}
 const price=(n,c)=>`<span class="pr" data-n="${esc(n)}" data-c="${esc(c?.id||'')}">${priceOf(n,c)}</span>`;
 function paintPrices(){document.querySelectorAll('.pr').forEach(e=>{const t=priceOf(e.dataset.n,e.dataset.c?items[e.dataset.c]:null);if(e.textContent!==t)e.textContent=t})}
-async function loadPrices(){if(!showP)return;if(pricing){priceAgain=true;return}pricing=true;
+async function loadPrices(){if(!showP)return;if(pricing){priceAgain=true;return}pricing=true;let got=false;
  try{const names=new Map(),ids=new Set(),add=n=>{const k=key(n);if(k&&!freshP(prices[k]))names.set(k,n.split('//')[0].replace(/"/g,'').trim())};
   document.querySelectorAll('.pr').forEach(e=>{if(!e.dataset.c)add(e.dataset.n)}); // what is on screen comes first
   all('card').forEach(c=>c.sid?freshP(prices['id:'+c.sid])||ids.add(c.sid):add(c.name));[...all('deck'),...all('precon')].forEach(d=>d.list.forEach(c=>add(c.n)));all('up').forEach(u=>add(u.name));
   if(META){META.opponents.forEach(o=>Object.values(o.swaps).flat().forEach(x=>add(x[0])));META.staples.forEach(x=>add(x.name))}if(PLANS)Object.values(PLANS.plans).forEach(p=>p.phases.forEach(f=>f.list.forEach(c=>add(c.n))));
   const I=[...ids];for(let i=0;i<I.length;i+=75){const part=I.slice(i,i+75),q=await sf('/cards/collection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:part.map(id=>({id}))})});
-   part.forEach(id=>prices['id:'+id]={at:Date.now()});(q?.data||[]).forEach(c=>prices['id:'+c.id]={u:c.prices?.usd,f:c.prices?.usd_foil,e:c.prices?.usd_etched,at:Date.now()});store('mtg-price2',prices);paintPrices()}
+   part.forEach(id=>prices['id:'+id]={at:Date.now()});(q?.data||[]).forEach(c=>prices['id:'+c.id]={u:c.prices?.usd,f:c.prices?.usd_foil,e:c.prices?.usd_etched,at:Date.now()});store('mtg-price2',prices);got=true;paintPrices()}
   const L=[...names];while(L.length&&showP){const part=[];let len=0;while(L.length&&part.length<20&&len+L[0][1].length<760){const x=L.shift();part.push(x);len+=x[1].length+7}if(!part.length){L.shift();continue}
    const q=await sf('/cards/search?unique=cards&q='+encodeURIComponent('('+part.map(([,n])=>`!"${n}"`).join(' or ')+') prefer:usd-low usd>0 game:paper -border:gold -is:oversized -layout:art_series -set:30a -set:cei -set:ced'));
-   part.forEach(([k])=>prices[k]={at:Date.now()});(q?.data||[]).forEach(c=>{const k=key(c.name);if(part.some(x=>x[0]===k))prices[k]={u:c.prices?.usd,at:Date.now()}});store('mtg-price2',prices);paintPrices()}
- }catch(e){console.warn('Prices:',e.message)}finally{pricing=false;if(priceAgain){priceAgain=false;loadPrices()}}}
+   part.forEach(([k])=>prices[k]={at:Date.now()});(q?.data||[]).forEach(c=>{const k=key(c.name);if(part.some(x=>x[0]===k))prices[k]={u:c.prices?.usd,at:Date.now()}});store('mtg-price2',prices);got=true;paintPrices()}
+ }catch(e){console.warn('Prices:',e.message)}finally{pricing=false;if(got&&['low','high'].includes(sorts[tab]||(tab==='decks'&&sorts.precon)))render();if(priceAgain){priceAgain=false;loadPrices()}}}
+
+/* ---------- sorting: each tab remembers its own ---------- */
+const SORTS={own:'My order',name:'A to Z',za:'Z to A',type:'Card type',color:'Color',low:'Price, low to high',high:'Price, high to low',mana:'Mana cost, low to high',manaz:'Mana cost, high to low',miss:'Missing first',set:'Set',qty:'Most copies',new:'Latest added'};
+const BASE=['name','za','type','color','low','high','mana','manaz'],SOPT={cards:[...BASE,'set','qty','new'],decks:['own',...BASE,'miss'],precon:['own',...BASE],buy:['own',...BASE],up:['own',...BASE]};
+let sorts=load('mtg-sort',{});
+const sOpts=w=>SOPT[w].filter(o=>showP||(o!=='low'&&o!=='high')),sortBy=w=>sOpts(w).includes(sorts[w])?sorts[w]:SOPT[w][0];
+const sortOptions=w=>sOpts(w).map(o=>`<option value="${o}" ${o===sortBy(w)?'selected':''}>${SORTS[o]}</option>`).join('');
+const sortBox=w=>`<select class="srt" id="srt-${w}" data-sort="${w}" aria-label="Sort">${sortOptions(w)}</select>`;
+const KINDS=['Creature','Planeswalker','Battle','Instant','Sorcery','Artifact','Enchantment','Land'],HUES=['White','Blue','Black','Red','Green'];
+const kindOf=n=>KINDS.find(k=>new RegExp('\\b'+k+'\\b').test(info[key(n)]?.t||''))||'Other';
+const hueRank=c=>{const i=HUES.indexOf(c);return i>=0?i:c==='Colorless'?6:c==='Land'?7:c==='Other'?8:5};
+const manaOf=n=>{const x=info[key(n)];return !x||x.x?98:kindOf(n)==='Land'?97:x.m||0};
+// x is {n:name, c:card, q:copies, h:color, st:deck state}. Returns [[heading, rows]], with no heading when the order needs none.
+function arrange(L,by,get){const X=L.map(o=>({o,...get(o)})),nm=(a,b)=>a.n.localeCompare(b.n),pr=x=>+priceOf(x.n,x.c).slice(1)||0,hue=x=>x.h||'Other',ms=['buy','come','share','have'],
+  num=(f,d)=>{X.forEach(x=>x.v=f(x));X.sort((a,b)=>(a.v>0?0:1)-(b.v>0?0:1)||d*(a.v-b.v)||nm(a,b))},
+  grp=(f,rank)=>{X.forEach(x=>x.g=f(x));X.sort((a,b)=>rank(a)-rank(b)||a.g.localeCompare(b.g)||nm(a,b));const G=new Map();X.forEach(x=>{G.has(x.g)||G.set(x.g,[]);G.get(x.g).push(x)});return[...G].map(([g,R])=>[`${g} (${R.reduce((a,x)=>a+(x.q||1),0)})`,R.map(x=>x.o)])};
+ if(by==='type')return grp(x=>kindOf(x.n),x=>[...KINDS,'Other'].indexOf(x.g));
+ if(by==='color')return grp(hue,x=>hueRank(x.g));
+ if(by==='mana'||by==='manaz')return grp(x=>{const m=manaOf(x.n);return m===97?'Land':m===98?'Other':m+' mana'},x=>{const m=manaOf(x.n);return m>96?m:by==='mana'?m:-m});
+ if(by==='set')return grp(x=>x.c?.setName||'Print not chosen',x=>x.c?.setName?0:1);
+ if(by==='miss')return grp(x=>({buy:'Buy',come:'Arriving',share:'Shared',have:'Have'})[x.st]||'Other',x=>ms.indexOf(x.st));
+ if(by==='low'||by==='high')num(pr,by==='low'?1:-1);else if(by==='qty')X.sort((a,b)=>b.q-a.q||nm(a,b));else if(by==='new')X.sort((a,b)=>(b.c?.added||0)-(a.c?.added||0)||nm(a,b));
+ else if(by==='name')X.sort(nm);else if(by==='za')X.sort((a,b)=>nm(b,a));
+ return[[null,X.map(x=>x.o)]]}
+const lists=(G,row,t='h3')=>G.map(([g,L])=>(g?`<${t} class="sg">${esc(g)}</${t}>`:'')+`<ul>${L.map(row).join('')}</ul>`).join('');
 
 /* ---------- counting: decks first, precons last ---------- */
 function tally(){const S={},P={},N={};
@@ -219,10 +244,9 @@ function vCards(){const C=all('card'),n=s=>C.filter(c=>!s||c.status===s).reduce(
  $('fstat').innerHTML=chips([['','All '+n()],...ST.map(s=>[s,s+' '+n(s)])],fst,'fst');
  const cols=[...new Set(C.map(c=>col(c.name,c.color)).filter(Boolean))].sort(),fc=$('fcol'),cur=fc.value;
  fc.innerHTML='<option value="">All colors</option>'+cols.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
- const q=$('find').value.trim().toLowerCase(),so=$('sort').value;
- const L=C.filter(c=>(!fst||c.status===fst)&&(!fc.value||col(c.name,c.color)===fc.value)&&(!q||[c.name,c.setName,c.from,c.notes].join(' ').toLowerCase().includes(q)||(key(q)&&key(c.name).includes(key(q)))))
-  .sort((a,b)=>(so==='new'?(b.added||0)-(a.added||0):so==='set'?(a.setName||'~').localeCompare(b.setName||'~'):0)||a.name.localeCompare(b.name));
- $('cards').innerHTML=!Object.values(items).some(x=>!x.del)?blank():L.length?'<ul>'+L.map(c=>`<li class="row">${thumb(c.name,c.img)}${price(c.name,c)}<div><button class="nm" data-a="edit" data-id="${esc(c.id)}">${esc(c.name)}</button> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.set?`${c.setName} #${c.num}`:'Print not chosen',c.finish&&c.finish!=='nonfoil'?FIN[c.finish]:'',c.cond,c.from,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`).join('')+'</ul>':'<p class="mut">No cards match.</p>'}
+ const q=$('find').value.trim().toLowerCase(),so=sortBy('cards');$('sort').innerHTML=sortOptions('cards');
+ const L=C.filter(c=>(!fst||c.status===fst)&&(!fc.value||col(c.name,c.color)===fc.value)&&(!q||[c.name,c.setName,c.from,c.notes].join(' ').toLowerCase().includes(q)||(key(q)&&key(c.name).includes(key(q)))));
+ $('cards').innerHTML=!Object.values(items).some(x=>!x.del)?blank():L.length?lists(arrange(L,so,c=>({n:c.name,c,q:c.qty,h:col(c.name,c.color)})),c=>`<li class="row">${thumb(c.name,c.img)}${price(c.name,c)}<div><button class="nm" data-a="edit" data-id="${esc(c.id)}">${esc(c.name)}</button> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.set?`${c.setName} #${c.num}`:'Print not chosen',c.finish&&c.finish!=='nonfoil'?FIN[c.finish]:'',c.cond,c.from,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`):'<p class="mut">No cards match.</p>'}
 function vDecks(){const D=all('deck'),P=all('precon'),T=tally();let d=[...D,...P].find(x=>x.id===deckId)||D[0]||P[0];deckId=d?.id||'';
  let h=`<div class="chips">${chips([...D,...P].map(x=>[x.id,x.name+(x.t==='precon'?' (precon)':'')]),deckId,'deck')}<button data-a="newlist" data-v="deck">+ Deck</button><button data-a="newlist" data-v="precon">+ Precon</button></div>`;
  if(!d)return $('v-decks').innerHTML=h+blank();
@@ -230,24 +254,25 @@ function vDecks(){const D=all('deck'),P=all('precon'),T=tally();let d=[...D,...P
  if(d.t==='deck'){h+=`<div class="chips" role="group" aria-label="Deck view">${chips([['list','Cards'],...(planFor(d)?[['plan','Phases']]:[]),['check','Deck check'],['notes','Combo notes']],dview,'dview')}</div>`;if(dview!=='list'&&!(dview==='plan'&&!planFor(d)))return $('v-decks').innerHTML=h+(dview==='check'?deckCheck(d):dview==='plan'?planView(d,T):notesView(d))}
  const BR=d.t==='precon'?new Map(borrowed(T).map(b=>[b.k,b])):null,R=d.list.map(c=>[c,d.t==='deck'?state(d,c,T):BR.has(key(c.n))?['share',`${BR.get(key(c.n)).q} used in ${BR.get(key(c.n)).decks}`]:null]);
  if(d.t==='deck'){const K={have:0,share:0,come:0,buy:0};R.forEach(([c,s])=>K[s[0]]+=c.q);const W={have:'Have',share:'Shared',come:'Arriving',buy:'Buy'};
-  h+=`<div class="bar">${Object.entries(K).map(([k,n])=>`<i class="${k}" style="width:${n/(tot||1)*100}%"></i>`).join('')}</div><div class="nums">${Object.entries(K).map(([k,n])=>`<span class="pill ${k}">${W[k]} ${n}</span>`).join('')}</div><div class="chips"><button data-a="hide" aria-pressed="${hideHave}">Only what's missing</button><button class="jump" data-a="jump" data-v="side">Upgrades and meta cards</button><button data-a="jump" data-v="copy">Copy missing cards</button></div><div class="cols"><div>`}
- const G=new Map();R.filter(([,s])=>!(hideHave&&s&&(s[0]==='have'||s[0]==='share'))).forEach(r=>{const g=r[0].c||(d.t==='deck'?'Other':'Cards');G.has(g)||G.set(g,[]);G.get(g).push(r)});
- for(const[g,L]of G)h+=`<h3>${esc(g)}</h3><ul>`+L.map(([c,s])=>`<li class="row">${thumb(c.n)}${price(c.n)}<div><button class="nm" data-a="card" data-v="${esc(c.n)}">${esc(c.n)}</button> <span class="q">×${c.q}</span><div class="mut sm">${esc(col(c.n))}</div></div><div class="end">${s?`<span class="pill ${s[0]}">${esc(s[1])}</span>`:''}${s?.[0]==='buy'?`<button data-a="got" data-v="${esc(c.n)}">Add</button>`:''}${s?.[0]==='come'?`<button data-a="arrived" data-v="${esc(key(c.n))}">Arrived</button>`:''}</div></li>`).join('')+'</ul>';
+  h+=`<div class="bar">${Object.entries(K).map(([k,n])=>`<i class="${k}" style="width:${n/(tot||1)*100}%"></i>`).join('')}</div><div class="nums">${Object.entries(K).map(([k,n])=>`<span class="pill ${k}">${W[k]} ${n}</span>`).join('')}</div><div class="chips">${sortBox('decks')}<button data-a="hide" aria-pressed="${hideHave}">Only what's missing</button><button class="jump" data-a="jump" data-v="side">Upgrades and meta cards</button><button data-a="jump" data-v="copy">Copy missing cards</button></div><div class="cols"><div>`}
+ else h+=`<div class="chips">${sortBox('precon')}</div>`;
+ const by=sortBy(d.t==='deck'?'decks':'precon'),RS=R.filter(([,s])=>!(hideHave&&s&&(s[0]==='have'||s[0]==='share'))),G=new Map();if(by!=='own')arrange(RS,by,([c,s])=>({n:c.n,q:c.q,h:col(c.n),st:s?.[0]})).forEach(([g,L])=>G.set(g||'',L));else RS.forEach(r=>{const g=r[0].c||(d.t==='deck'?'Other':'Cards');G.has(g)||G.set(g,[]);G.get(g).push(r)});
+ for(const[g,L]of G)h+=(g?`<h3>${esc(g)}</h3>`:'')+'<ul>'+L.map(([c,s])=>`<li class="row">${thumb(c.n)}${price(c.n)}<div><button class="nm" data-a="card" data-v="${esc(c.n)}">${esc(c.n)}</button> <span class="q">×${c.q}</span><div class="mut sm">${esc([by!=='own'&&/^comm|^compan/i.test(c.c||'')?c.c:'',col(c.n)].filter(Boolean).join(' · '))}</div></div><div class="end">${s?`<span class="pill ${s[0]}">${esc(s[1])}</span>`:''}${s?.[0]==='buy'?`<button data-a="got" data-v="${esc(c.n)}">Add</button>`:''}${s?.[0]==='come'?`<button data-a="arrived" data-v="${esc(key(c.n))}">Arrived</button>`:''}</div></li>`).join('')+'</ul>';
  if(d.t==='deck'){const X=extras(d),no=L=>L.filter(x=>own(T,x.n)[0]==='buy').map(x=>[x.n,1]);h+='</div>'+sidePanel(d,T,X)+'</div>'+copyBox([R.filter(([,s])=>s[0]==='buy').map(([c])=>{const k=key(c.n);return[c.n,Math.max(1,c.q-(T.S[k]?.all||0)-(T.P[k]||0))]}),cp.up?no(X.up):[],cp.meta?no(X.meta):[],cp.pre?borrowed(T).filter(b=>d.list.some(c=>key(c.n)===b.k)).map(b=>[b.n,b.q]):[]],{opts:true})}
  else{const L=borrowed(T).filter(b=>d.list.some(c=>key(c.n)===b.k));h+=copyBox([L.map(b=>[b.n,b.q])],{...PRE,note:L.length?PRE.note:'Your decks are not using any card from this precon.'})}
  $('v-decks').innerHTML=h}
-function vBuy(){const T=tally(),D=all('deck'),A=[],B=[],C=borrowed(T).map(b=>[b.n,b.q,b.decks,b.pre]);
+function vBuy(){const by=sortBy('buy'),T=tally(),D=all('deck'),A=[],B=[],C=borrowed(T).map(b=>[b.n,b.q,b.decks,b.pre]);
  for(const[k,n]of Object.entries(T.N)){const s=T.S[k]?.all||0,p=T.P[k]||0,short=Math.max(0,n.tot-s-p),w=D.filter(d=>n.by[d.id]).map(d=>d.name).join(', ');
   if(short)(s+p?B:A).push([n.name,short,w]);}
- const sec=(t,note,L)=>`<h3>${t} (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">${note}</p><ul>`+L.map(([n,q,w,pre])=>`<li class="row">${thumb(n)}${price(n)}<div><b>${esc(n)}</b> <span class="q">×${q}</span><div class="mut sm">${esc([w,pre?'from '+pre:col(n)].filter(Boolean).join(pre?', ':' · '))}</div></div><div class="end"><button data-a="got" data-v="${esc(n)}" data-q="${q}">Add</button></div></li>`).join('')+'</ul>';
+ const sec=(t,note,L)=>`<h3>${t} (${L.reduce((a,x)=>a+x[1],0)})</h3><p class="mut sm" style="margin:0">${note}</p>`+lists(arrange(L,by,([n,q])=>({n,q,h:col(n)})),([n,q,w,pre])=>`<li class="row">${thumb(n)}${price(n)}<div><b>${esc(n)}</b> <span class="q">×${q}</span><div class="mut sm">${esc([w,pre?'from '+pre:col(n)].filter(Boolean).join(pre?', ':' · '))}</div></div><div class="end"><button data-a="got" data-v="${esc(n)}" data-q="${q}">Add</button></div></li>`,'h4');
  const O=all('card').filter(c=>c.status!=='Owned').sort((a,b)=>a.status<b.status?1:a.status>b.status?-1:a.name.localeCompare(b.name));
- $('v-buy').innerHTML=`<h2>Buy list</h2>`+(D.length?sec("Don't own yet",'No copy anywhere.',A)+sec('Need more copies','You have some, but not enough for every deck that plays it.',B)+copyBox([A,B]):'<p>Add a deck to see what is missing.</p>')
- +`<div class="head" style="margin-top:26px"><h3 style="margin:0">On the way (${O.reduce((a,c)=>a+c.qty,0)})</h3>${O.some(c=>c.status==='Ordered')?'<button data-a="allarrived">All ordered arrived</button>':''}</div><ul>`+O.map(c=>`<li class="row">${thumb(c.name,c.img)}${price(c.name,c)}<div><b>${esc(c.name)}</b> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.from,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`).join('')+'</ul>'+(D.length&&C.length?sec('For your precons, buy last','Your decks are borrowing these from your precons. Buy a copy only if you want every precon to stay complete.',C)+copyBox([C],PRE):'')}
+ $('v-buy').innerHTML=`<div class="head"><h2>Buy list</h2>${sortBox('buy')}</div>`+(D.length?sec("Don't own yet",'No copy anywhere.',A)+sec('Need more copies','You have some, but not enough for every deck that plays it.',B)+copyBox([A,B]):'<p>Add a deck to see what is missing.</p>')
+ +`<div class="head" style="margin-top:26px"><h3 style="margin:0">On the way (${O.reduce((a,c)=>a+c.qty,0)})</h3>${O.some(c=>c.status==='Ordered')?'<button data-a="allarrived">All ordered arrived</button>':''}</div>`+lists(arrange(O,by,c=>({n:c.name,c,q:c.qty,h:col(c.name,c.color)})),c=>`<li class="row">${thumb(c.name,c.img)}${price(c.name,c)}<div><b>${esc(c.name)}</b> <span class="q">×${c.qty}</span><div class="mut sm">${esc([c.from,c.notes].filter(Boolean).join(' · '))}</div></div><div class="end">${seg(c)}</div></li>`,'h4')+(D.length&&C.length?sec('For your precons, buy last','Your decks are borrowing these from your precons. Buy a copy only if you want every precon to stay complete.',C)+copyBox([C],PRE):'')}
 function vUp(){const U=all('up'),T=tally(),ds=[...new Set(U.map(u=>u.deck))].sort((a,b)=>b.localeCompare(a));if(upDeck&&!ds.includes(upDeck))upDeck='';
- const cur=upDeck||ds[0]||'';let h=`<div class="head"><div><h2>Upgrades and matchups</h2><span class="mut">Cards to swap in, not in your lists yet</span></div><button data-a="newup">+ Add</button></div><div class="chips">${chips(ds.map(d=>[d,d]),cur,'updeck')}</div>`;
+ const cur=upDeck||ds[0]||'';let h=`<div class="head"><div><h2>Upgrades and matchups</h2><span class="mut">Cards to swap in, not in your lists yet</span></div><button data-a="newup">+ Add</button></div><div class="chips">${chips(ds.map(d=>[d,d]),cur,'updeck')}</div>${U.length?sortBox('up'):''}`;
  for(const[kind,t]of[['upgrade','Upgrades'],['matchup','Matchup cards']]){const L=U.filter(u=>u.deck===cur&&u.kind===kind).sort((a,b)=>(a.ord||0)-(b.ord||0));if(!L.length)continue;
-  h+=`<h3>${t}</h3><ul>`+L.map(u=>{const s=T.S[key(u.name)],p=T.P[key(u.name)],[k,w]=s?.own||p?['have','Have']:s?['come','Arriving']:['buy',"Don't have"];
-   return `<li class="row">${thumb(u.name)}${price(u.name)}<div><button class="nm" data-a="editup" data-id="${esc(u.id)}">${esc(u.name)}</button><div class="sm"><b>${esc(u.group)}</b>${u.why?' · '+esc(u.why):''}</div>${u.swap?`<div class="mut sm">Swap out ${esc(u.swap)}</div>`:''}</div><div class="end"><span class="pill ${k}">${w}</span>${k==='buy'?`<button data-a="got" data-v="${esc(u.name)}">Add</button>`:''}</div></li>`}).join('')+'</ul>'}
+  h+=`<h3>${t}</h3>`+lists(arrange(L,sortBy('up'),u=>({n:u.name,h:col(u.name)})),u=>{const s=T.S[key(u.name)],p=T.P[key(u.name)],[k,w]=s?.own||p?['have','Have']:s?['come','Arriving']:['buy',"Don't have"];
+   return `<li class="row">${thumb(u.name)}${price(u.name)}<div><button class="nm" data-a="editup" data-id="${esc(u.id)}">${esc(u.name)}</button><div class="sm"><b>${esc(u.group)}</b>${u.why?' · '+esc(u.why):''}</div>${u.swap?`<div class="mut sm">Swap out ${esc(u.swap)}</div>`:''}</div><div class="end"><span class="pill ${k}">${w}</span>${k==='buy'?`<button data-a="got" data-v="${esc(u.name)}">Add</button>`:''}</div></li>`},'h4')}
  $('v-up').innerHTML=h}
 function vMore(){if($('v-more').contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName))return;
  const u=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'your-username',miss=[...all('card').map(c=>c.name),...[...all('deck'),...all('precon')].flatMap(d=>d.list.map(c=>c.n)),...all('up').map(x=>x.name)].filter((n,i,a)=>info[key(n)]?.x&&a.indexOf(n)===i);
@@ -518,7 +543,8 @@ const act={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b)});
 $('ed').addEventListener('close',()=>{$('ed').querySelector('.df').hidden=false});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>document.body.append($('toast'))));
-for(const i of['find','fcol','sort'])$(i).addEventListener('input',vCards);
+for(const i of['find','fcol'])$(i).addEventListener('input',vCards);
+document.addEventListener('change',e=>{const w=e.target.dataset?.sort;if(!w)return;sorts[w]=e.target.value;store('mtg-sort',sorts);const id=e.target.id;render();$(id)?.focus({preventScroll:true})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();loadPrices()}});addEventListener('online',sync);
 addEventListener('storage',e=>{if(e.key==='mtg-items'){items=load('mtg-items',{});render()}});
 try{navigator.storage?.persist?.()}catch{}
