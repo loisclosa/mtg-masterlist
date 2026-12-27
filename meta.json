@@ -40,22 +40,22 @@
     "Light-Paws": [
      [
       "Rest in Peace",
-      "Sentinel's Eyes",
+      "Gods Willing",
       "Shuts off their graveyard"
      ],
      [
+      "Scavenger Grounds",
+      "Dust Bowl",
+      "Exiles graveyards on demand"
+     ],
+     [
       "Elite Spellbinder",
-      "Mask of Law and Grace",
+      "Illuminator Virtuoso",
       "See their hand and make the best card cost 2 more"
      ],
      [
-      "Curse of Silence",
-      "Triclopean Sight",
-      "Name their commander or key card so it costs more"
-     ],
-     [
       "Archivist of Oghma",
-      "Lashknife",
+      "Sentinel's Mark",
       "Draws every time they fetch or tutor"
      ]
     ],
@@ -87,7 +87,6 @@
      "Drannith Magistrate",
      "Voice of Victory",
      "Grand Abolisher",
-     "Scavenger Grounds",
      "Silence"
     ],
     "Amalia": [
@@ -120,19 +119,19 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Sanctifier en-Vec",
-      "Tithe Taker",
-      "Protection from black and red"
+      "Liliana the Faultless",
+      "Triclopean Sight",
+      "Gives another creature hexproof for a turn"
      ],
      [
       "Brave the Elements",
-      "Loran's Escape",
+      "Tithe Taker",
       "Protects your white creatures from one color"
      ],
      [
-      "Spirit Link",
-      "Erase",
-      "Lifegain to win the race"
+      "Portable Hole",
+      "Silence",
+      "Exiles a cheap permanent for 1 mana"
      ]
     ],
     "Amalia": [
@@ -193,28 +192,18 @@
     "Light-Paws": [
      [
       "Portable Hole",
-      "Mesa Enchantress",
+      "Silence",
       "Exiles a cheap permanent for 1 mana"
      ],
      [
-      "Witch Enchanter",
-      "Erase",
-      "Destroys an artifact or enchantment, or is a land"
-     ],
-     [
-      "Sanctifier en-Vec",
-      "Hope of Ghirapur",
-      "Protection from black and red"
-     ],
-     [
-      "Spirit Link",
-      "Orim's Chant",
-      "Lifegain to win the race"
-     ],
-     [
       "Get Lost",
-      "Starfield Mystic",
+      "Timely Ward",
       "2-mana removal for creatures and enchantments"
+     ],
+     [
+      "Fateful Absence",
+      "Triclopean Sight",
+      "2-mana instant removal"
      ]
     ],
     "Amalia": [
@@ -273,24 +262,24 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Elite Spellbinder",
-      "Heliod's Pilgrim",
-      "See their hand and make the best card cost 2 more"
+      "Get Lost",
+      "Timely Ward",
+      "2-mana removal for creatures and enchantments"
      ],
      [
       "Teferi's Protection",
-      "Lashknife",
+      "Alseid of Life's Bounty",
       "Survives a board wipe"
      ],
      [
-      "Ranger-Captain of Eos",
-      "Archon of Sun's Grace",
-      "Sacrifice it to stop noncreature spells for a turn"
+      "Elite Spellbinder",
+      "Illuminator Virtuoso",
+      "See their hand and make the best card cost 2 more"
      ],
      [
-      "Witch Enchanter",
-      "Mirran Crusader",
-      "Destroys an artifact or enchantment, or is a land"
+      "Ranger-Captain of Eos",
+      "Hero of Iroas",
+      "Sacrifice it to stop noncreature spells for a turn"
      ]
     ],
     "Amalia": [
@@ -356,23 +345,18 @@
     "Light-Paws": [
      [
       "Elite Spellbinder",
-      "Heliod's Pilgrim",
+      "Illuminator Virtuoso",
       "See their hand and make the best card cost 2 more"
      ],
      [
-      "Sanctifier en-Vec",
-      "Lashknife",
-      "Protection from black and red"
-     ],
-     [
-      "Curse of Silence",
-      "Triclopean Sight",
-      "Name their commander or key card so it costs more"
-     ],
-     [
       "Archivist of Oghma",
-      "Cast Out",
+      "Sentinel's Mark",
       "Draws every time they fetch or tutor"
+     ],
+     [
+      "Teferi's Protection",
+      "Alseid of Life's Bounty",
+      "Survives a board wipe"
      ]
     ],
     "Amalia": [
@@ -436,18 +420,18 @@
      ],
      [
       "Hushbringer",
-      "Heliod's Pilgrim",
+      "Solitude",
       "Stops enter and death triggers from creatures"
      ],
      [
-      "Portable Hole",
-      "Mesa Enchantress",
-      "Exiles a cheap permanent for 1 mana"
+      "Get Lost",
+      "Timely Ward",
+      "2-mana removal for creatures and enchantments"
      ],
      [
-      "Get Lost",
-      "Mask of Law and Grace",
-      "2-mana removal for creatures and enchantments"
+      "Portable Hole",
+      "Silence",
+      "Exiles a cheap permanent for 1 mana"
      ]
     ],
     "Amalia": [
@@ -506,24 +490,19 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Curse of Silence",
-      "Mask of Law and Grace",
-      "Name their commander or key card so it costs more"
-     ],
-     [
-      "Witch Enchanter",
-      "Erase",
-      "Destroys an artifact or enchantment, or is a land"
-     ],
-     [
-      "Spirit Link",
-      "Ossification",
-      "Lifegain to win the race"
-     ],
-     [
       "Elite Spellbinder",
-      "On Thin Ice",
+      "Illuminator Virtuoso",
       "See their hand and make the best card cost 2 more"
+     ],
+     [
+      "Teferi's Protection",
+      "Alseid of Life's Bounty",
+      "Survives a board wipe"
+     ],
+     [
+      "Archivist of Oghma",
+      "Sentinel's Mark",
+      "Draws every time they fetch or tutor"
      ]
     ],
     "Amalia": [
@@ -582,22 +561,22 @@
     "Light-Paws": [
      [
       "Rest in Peace",
-      "Sentinel's Eyes",
+      "Gods Willing",
       "Shuts off their graveyard"
      ],
      [
+      "Scavenger Grounds",
+      "Dust Bowl",
+      "Exiles graveyards on demand"
+     ],
+     [
       "Hushbringer",
-      "Skyclave Apparition",
+      "Solitude",
       "Stops enter and death triggers from creatures"
      ],
      [
-      "Elite Spellbinder",
-      "Lashknife",
-      "See their hand and make the best card cost 2 more"
-     ],
-     [
       "Get Lost",
-      "Triclopean Sight",
+      "Timely Ward",
       "2-mana removal for creatures and enchantments"
      ]
     ],
@@ -627,10 +606,9 @@
    "keep": {
     "Light-Paws": [
      "Containment Priest",
-     "Scavenger Grounds",
      "Swords to Plowshares",
      "Path to Exile",
-     "Erase"
+     "Witch Enchanter"
     ],
     "Amalia": [
      "Swords to Plowshares",
@@ -663,23 +641,18 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Witch Enchanter",
-      "Mask of Law and Grace",
-      "Destroys an artifact or enchantment, or is a land"
-     ],
-     [
       "Kor Sanctifiers",
-      "Mesa Enchantress",
+      "Containment Priest",
       "Destroys an artifact or enchantment"
      ],
      [
       "Portable Hole",
-      "Lashknife",
+      "Silence",
       "Exiles a cheap permanent for 1 mana"
      ],
      [
       "March of Otherworldly Light",
-      "Heliod's Pilgrim",
+      "Lashknife",
       "Exiles artifacts, creatures or enchantments"
      ]
     ],
@@ -744,23 +717,18 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Sanctifier en-Vec",
-      "Hope of Ghirapur",
-      "Protection from black and red"
-     ],
-     [
-      "Portable Hole",
-      "Mesa Enchantress",
-      "Exiles a cheap permanent for 1 mana"
-     ],
-     [
       "Get Lost",
-      "Lashknife",
+      "Timely Ward",
       "2-mana removal for creatures and enchantments"
      ],
      [
+      "Portable Hole",
+      "Silence",
+      "Exiles a cheap permanent for 1 mana"
+     ],
+     [
       "Brave the Elements",
-      "Loran's Escape",
+      "Tithe Taker",
       "Protects your white creatures from one color"
      ]
     ],
@@ -820,22 +788,22 @@
     "Light-Paws": [
      [
       "Rest in Peace",
-      "Sentinel's Eyes",
+      "Gods Willing",
       "Shuts off their graveyard"
      ],
      [
-      "Sanctifier en-Vec",
-      "Tithe Taker",
-      "Protection from black and red"
+      "Scavenger Grounds",
+      "Dust Bowl",
+      "Exiles graveyards on demand"
      ],
      [
-      "Archivist of Oghma",
-      "Cast Out",
-      "Draws every time they fetch or tutor"
+      "Liliana the Faultless",
+      "Triclopean Sight",
+      "Gives another creature hexproof for a turn"
      ],
      [
       "Brave the Elements",
-      "Loran's Escape",
+      "Tithe Taker",
       "Protects your white creatures from one color"
      ]
     ],
@@ -866,8 +834,7 @@
     "Light-Paws": [
      "Containment Priest",
      "Mask of Law and Grace",
-     "Mirran Crusader",
-     "Scavenger Grounds"
+     "Sanctifier en-Vec"
     ],
     "Amalia": [
      "Auriok Champion",
@@ -903,19 +870,14 @@
       "Stops their enter-the-battlefield triggers"
      ],
      [
-      "Sanctifier en-Vec",
-      "Lashknife",
-      "Protection from black and red"
+      "Get Lost",
+      "Timely Ward",
+      "2-mana removal for creatures and enchantments"
      ],
      [
       "Portable Hole",
-      "Mesa Enchantress",
+      "Silence",
       "Exiles a cheap permanent for 1 mana"
-     ],
-     [
-      "Get Lost",
-      "Triclopean Sight",
-      "2-mana removal for creatures and enchantments"
      ]
     ],
     "Amalia": [
@@ -972,23 +934,18 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Witch Enchanter",
-      "Mask of Law and Grace",
-      "Destroys an artifact or enchantment, or is a land"
-     ],
-     [
       "Kor Sanctifiers",
-      "Lashknife",
+      "Containment Priest",
       "Destroys an artifact or enchantment"
      ],
      [
       "March of Otherworldly Light",
-      "Triclopean Sight",
+      "Lashknife",
       "Exiles artifacts, creatures or enchantments"
      ],
      [
       "Portable Hole",
-      "Mesa Enchantress",
+      "Silence",
       "Exiles a cheap permanent for 1 mana"
      ]
     ],
@@ -1017,7 +974,7 @@
    },
    "keep": {
     "Light-Paws": [
-     "Erase",
+     "Witch Enchanter",
      "Cathar Commando",
      "Drannith Magistrate",
      "Swords to Plowshares",
@@ -1054,22 +1011,17 @@
     "Light-Paws": [
      [
       "Ranger-Captain of Eos",
-      "Heliod's Pilgrim",
+      "Hero of Iroas",
       "Sacrifice it to stop noncreature spells for a turn"
      ],
      [
       "Elite Spellbinder",
-      "Lashknife",
+      "Illuminator Virtuoso",
       "See their hand and make the best card cost 2 more"
      ],
      [
-      "Curse of Silence",
-      "Triclopean Sight",
-      "Name their commander or key card so it costs more"
-     ],
-     [
       "Archivist of Oghma",
-      "Cast Out",
+      "Sentinel's Mark",
       "Draws every time they fetch or tutor"
      ]
     ],
@@ -1125,19 +1077,19 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Portable Hole",
-      "Mesa Enchantress",
-      "Exiles a cheap permanent for 1 mana"
-     ],
-     [
       "Get Lost",
-      "Mask of Law and Grace",
+      "Timely Ward",
       "2-mana removal for creatures and enchantments"
      ],
      [
       "Fateful Absence",
-      "Lashknife",
+      "Triclopean Sight",
       "2-mana instant removal"
+     ],
+     [
+      "Portable Hole",
+      "Silence",
+      "Exiles a cheap permanent for 1 mana"
      ]
     ],
     "Amalia": [
@@ -1197,24 +1149,19 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Sanctifier en-Vec",
-      "Lashknife",
-      "Protection from black and red"
+      "Teferi's Protection",
+      "Alseid of Life's Bounty",
+      "Survives a board wipe"
      ],
      [
       "Elite Spellbinder",
-      "Heliod's Pilgrim",
+      "Illuminator Virtuoso",
       "See their hand and make the best card cost 2 more"
      ],
      [
-      "Curse of Silence",
-      "Triclopean Sight",
-      "Name their commander or key card so it costs more"
-     ],
-     [
-      "Teferi's Protection",
-      "Mesa Enchantress",
-      "Survives a board wipe"
+      "Ranger-Captain of Eos",
+      "Hero of Iroas",
+      "Sacrifice it to stop noncreature spells for a turn"
      ]
     ],
     "Amalia": [
@@ -1296,7 +1243,7 @@
   {
    "name": "Solitude",
    "pct": 40,
-   "tip": "Exiles a creature for free. Protection from white stops it."
+   "tip": "Exiles a creature for free. Use hexproof to stop it. Protection from white also works, but it makes Light-Paws's own white Auras fall off."
   },
   {
    "name": "Subtlety",
