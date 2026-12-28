@@ -1477,7 +1477,7 @@
  },
  "main": {
   "Light-Paws": {
-   "v": "2026-12-27",
+   "v": "2026-12-28",
    "list": [
     {
      "n": "Light-Paws, Emperor's Voice",
@@ -1495,7 +1495,7 @@
      "c": "Protector"
     },
     {
-     "n": "Alseid of Life's Bounty",
+     "n": "Optimistic Scavenger",
      "q": 1,
      "c": "Protector"
     },
@@ -1550,6 +1550,11 @@
      "c": "Hatebear"
     },
     {
+     "n": "Doorkeeper Thrull",
+     "q": 1,
+     "c": "Hatebear"
+    },
+    {
      "n": "Hope of Ghirapur",
      "q": 1,
      "c": "Hatebear"
@@ -1575,22 +1580,12 @@
      "c": "Card engine"
     },
     {
-     "n": "Hero of Iroas",
-     "q": 1,
-     "c": "Backup threat"
-    },
-    {
      "n": "Illuminator Virtuoso",
      "q": 1,
      "c": "Backup threat"
     },
     {
      "n": "Skyclave Apparition",
-     "q": 1,
-     "c": "Creature removal"
-    },
-    {
-     "n": "Solitude",
      "q": 1,
      "c": "Creature removal"
     },
@@ -1705,11 +1700,6 @@
      "c": "Aura - protection"
     },
     {
-     "n": "Timely Ward",
-     "q": 1,
-     "c": "Aura - protection"
-    },
-    {
      "n": "Swift Reconfiguration",
      "q": 1,
      "c": "Aura - protection"
@@ -1760,17 +1750,7 @@
      "c": "Spell"
     },
     {
-     "n": "Path to Exile",
-     "q": 1,
-     "c": "Spell"
-    },
-    {
      "n": "Galadriel's Dismissal",
-     "q": 1,
-     "c": "Spell"
-    },
-    {
-     "n": "Gods Willing",
      "q": 1,
      "c": "Spell"
     },
@@ -1801,6 +1781,11 @@
     },
     {
      "n": "Enlightened Tutor",
+     "q": 1,
+     "c": "Spell"
+    },
+    {
+     "n": "Helping Hand",
      "q": 1,
      "c": "Spell"
     },
@@ -1840,7 +1825,7 @@
      "c": "Land"
     },
     {
-     "n": "Hall of Heliod's Generosity",
+     "n": "Mishra's Factory",
      "q": 1,
      "c": "Land"
     },
@@ -1856,7 +1841,7 @@
     },
     {
      "n": "Snow-Covered Plains",
-     "q": 25,
+     "q": 28,
      "c": "Land"
     }
    ],
@@ -1868,7 +1853,7 @@
       "Teferi's Protection"
      ],
      "o": [
-      "Alseid of Life's Bounty"
+      "Containment Priest"
      ]
     },
     {
@@ -1885,11 +1870,9 @@
      "vs": "Flicker",
      "eg": "Phelia",
      "i": [
-      "Hushbringer",
-      "Doorkeeper Thrull"
+      "Hushbringer"
      ],
      "o": [
-      "Solitude",
       "Skyclave Apparition"
      ]
     },
@@ -1901,7 +1884,7 @@
       "Portable Hole"
      ],
      "o": [
-      "Containment Priest",
+      "Doorkeeper Thrull",
       "Silence"
      ]
     },
@@ -1909,10 +1892,12 @@
      "vs": "Big threats",
      "eg": "Atraxa, Tifa",
      "i": [
+      "Path to Exile",
       "Get Lost"
      ],
      "o": [
-      "Timely Ward"
+      "Sanctifier en-Vec",
+      "Mana Tithe"
      ]
     },
     {
@@ -1923,12 +1908,18 @@
       "Scavenger Grounds"
      ],
      "o": [
-      "Gods Willing",
+      "Helping Hand",
       "Dust Bowl"
      ]
     }
    ],
    "buy": [
+    {
+     "i": "Helping Hand",
+     "o": "Hero of Iroas",
+     "why": "Brings Light-Paws back for 1 mana when she dies, with no extra commander cost.",
+     "c": "Spell"
+    },
     {
      "i": "Gemstone Caverns",
      "o": "Snow-Covered Plains",
@@ -1939,7 +1930,9 @@
    "tips": [
     "Decide before round 1. Duel Commander normally has no sideboard, so you can't swap between games. Ask if the event has its own rule.",
     "If you don't know what people play, change nothing. Keep it to about 3 cards.",
-    "Don't use the Flicker and Equipment swaps together. Hushbringer and Doorkeeper Thrull also stop Kor Sanctifiers and Witch Enchanter."
+    "Don't use the Flicker and Equipment swaps together. Hushbringer stops Kor Sanctifiers and Witch Enchanter when they enter.",
+    "Doorkeeper Thrull is in your deck and stops your own cards too. Play Skyclave Apparition and Witch Enchanter before it.",
+    "Don't use Helping Hand while your Containment Priest is out. The creature would be exiled instead."
    ]
   }
  }

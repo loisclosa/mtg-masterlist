@@ -40,7 +40,7 @@
     "Light-Paws": [
      [
       "Rest in Peace",
-      "Gods Willing",
+      "Helping Hand",
       "Shuts off their graveyard"
      ],
      [
@@ -196,7 +196,7 @@
      ],
      [
       "Teferi's Protection",
-      "Alseid of Life's Bounty",
+      "Containment Priest",
       "Survives a board wipe"
      ],
      [
@@ -271,7 +271,7 @@
      ],
      [
       "Teferi's Protection",
-      "Alseid of Life's Bounty",
+      "Containment Priest",
       "Survives a board wipe"
      ]
     ],
@@ -337,7 +337,7 @@
      ],
      [
       "Get Lost",
-      "Timely Ward",
+      "Containment Priest",
       "2-mana removal for creatures and enchantments"
      ],
      [
@@ -368,8 +368,8 @@
     "Light-Paws": [
      "Drannith Magistrate",
      "Swords to Plowshares",
-     "Path to Exile",
-     "Solitude"
+     "On Thin Ice",
+     "Ossification"
     ],
     "Amalia": [
      "Fatal Push",
@@ -402,18 +402,13 @@
    "swaps": {
     "Light-Paws": [
      [
-      "Doorkeeper Thrull",
-      "Skyclave Apparition",
-      "Stops their enter-the-battlefield triggers"
-     ],
-     [
       "Hushbringer",
-      "Solitude",
+      "Skyclave Apparition",
       "Stops enter and death triggers from creatures"
      ],
      [
       "Get Lost",
-      "Timely Ward",
+      "Sanctifier en-Vec",
       "2-mana removal for creatures and enchantments"
      ],
      [
@@ -444,8 +439,9 @@
     "Light-Paws": [
      "Containment Priest",
      "Swords to Plowshares",
-     "Path to Exile",
-     "On Thin Ice"
+     "On Thin Ice",
+     "Doorkeeper Thrull",
+     "Ossification"
     ],
     "Amalia": [
      "Fatal Push",
@@ -479,7 +475,7 @@
     "Light-Paws": [
      [
       "Kor Sanctifiers",
-      "Containment Priest",
+      "Doorkeeper Thrull",
       "Destroys an artifact or enchantment"
      ],
      [
@@ -521,7 +517,7 @@
      "Cathar Commando",
      "Skyclave Apparition",
      "Swords to Plowshares",
-     "Path to Exile"
+     "On Thin Ice"
     ],
     "Amalia": [
      "Fatal Push",
@@ -555,12 +551,12 @@
     "Light-Paws": [
      [
       "Get Lost",
-      "Timely Ward",
+      "Sanctifier en-Vec",
       "2-mana removal for creatures and enchantments"
      ],
      [
       "Teferi's Protection",
-      "Alseid of Life's Bounty",
+      "Triclopean Sight",
       "Survives a board wipe"
      ],
      [
@@ -570,7 +566,7 @@
      ],
      [
       "Ranger-Captain of Eos",
-      "Hero of Iroas",
+      "Spirit Link",
       "Sacrifice it to stop noncreature spells for a turn"
      ]
     ],
@@ -680,7 +676,7 @@
      "Cathar Commando",
      "Drannith Magistrate",
      "Swords to Plowshares",
-     "Solitude"
+     "On Thin Ice"
     ],
     "Amalia": [
      "Fatal Push",
@@ -718,7 +714,7 @@
      ],
      [
       "Teferi's Protection",
-      "Alseid of Life's Bounty",
+      "Containment Priest",
       "Survives a board wipe"
      ],
      [
@@ -789,7 +785,7 @@
      ],
      [
       "Rest in Peace",
-      "Gods Willing",
+      "Helping Hand",
       "Shuts off their graveyard"
      ],
      [
@@ -854,7 +850,7 @@
     "Light-Paws": [
      [
       "Rest in Peace",
-      "Gods Willing",
+      "Helping Hand",
       "Shuts off their graveyard"
      ],
      [
@@ -864,12 +860,12 @@
      ],
      [
       "Hushbringer",
-      "Solitude",
+      "Skyclave Apparition",
       "Stops enter and death triggers from creatures"
      ],
      [
       "Get Lost",
-      "Timely Ward",
+      "Sanctifier en-Vec",
       "2-mana removal for creatures and enchantments"
      ]
     ],
@@ -900,8 +896,8 @@
     "Light-Paws": [
      "Containment Priest",
      "Swords to Plowshares",
-     "Path to Exile",
-     "Witch Enchanter"
+     "Witch Enchanter",
+     "On Thin Ice"
     ],
     "Amalia": [
      "Swords to Plowshares",
@@ -930,7 +926,7 @@
     "Light-Paws": [
      [
       "Get Lost",
-      "Timely Ward",
+      "Sanctifier en-Vec",
       "2-mana removal for creatures and enchantments"
      ],
      [
@@ -965,8 +961,6 @@
    "keep": {
     "Light-Paws": [
      "Swords to Plowshares",
-     "Path to Exile",
-     "Solitude",
      "On Thin Ice",
      "Ossification"
     ],
@@ -1002,7 +996,7 @@
     "Light-Paws": [
      [
       "Teferi's Protection",
-      "Alseid of Life's Bounty",
+      "Containment Priest",
       "Survives a board wipe"
      ],
      [
@@ -1012,7 +1006,7 @@
      ],
      [
       "Ranger-Captain of Eos",
-      "Hero of Iroas",
+      "Silence",
       "Sacrifice it to stop noncreature spells for a turn"
      ]
     ],
@@ -1072,12 +1066,12 @@
     "Light-Paws": [
      [
       "Ranger-Captain of Eos",
-      "Hero of Iroas",
+      "Spirit Link",
       "Sacrifice it to stop noncreature spells for a turn"
      ],
      [
       "Rest in Peace",
-      "Gods Willing",
+      "Helping Hand",
       "Shuts off their graveyard"
      ],
      [
@@ -1152,7 +1146,7 @@
     "Light-Paws": [
      [
       "Rest in Peace",
-      "Gods Willing",
+      "Helping Hand",
       "Shuts off their graveyard"
      ],
      [
@@ -1232,17 +1226,17 @@
     "Light-Paws": [
      [
       "Get Lost",
-      "Timely Ward",
+      "Silence",
       "2-mana removal that also hits planeswalkers"
      ],
      [
       "Rest in Peace",
-      "Gods Willing",
+      "Helping Hand",
       "Shuts off their graveyard"
      ],
      [
       "Teferi's Protection",
-      "Alseid of Life's Bounty",
+      "Containment Priest",
       "Survives a board wipe"
      ],
      [
@@ -1392,7 +1386,7 @@
      ],
      [
       "Get Lost",
-      "Timely Ward",
+      "Containment Priest",
       "2-mana removal for creatures and enchantments"
      ]
     ],
@@ -1452,7 +1446,7 @@
     "Light-Paws": [
      [
       "Get Lost",
-      "Timely Ward",
+      "Sanctifier en-Vec",
       "2-mana removal for creatures and enchantments"
      ],
      [
@@ -1489,7 +1483,7 @@
      "Drannith Magistrate",
      "Dust Bowl",
      "Swords to Plowshares",
-     "Path to Exile"
+     "On Thin Ice"
     ],
     "Amalia": [
      "Fatal Push",
@@ -1825,6 +1819,13 @@
      "Mother of Runes"
     ],
     "text": "Careful: giving Light-Paws protection from white makes her white Auras fall off. Choose the color of their removal, and avoid white unless you have to."
+   },
+   {
+    "cards": [
+     "Light-Paws, Emperor's Voice",
+     "Helping Hand"
+    ],
+    "text": "When Light-Paws dies, leave her in the graveyard instead of moving her to the command zone. Helping Hand then brings her back for 1 mana, tapped, and her extra commander cost doesn't go up. Containment Priest and Rest in Peace stop this."
    }
   ],
   "Amalia": [
