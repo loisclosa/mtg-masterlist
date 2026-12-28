@@ -1,1480 +1,6 @@
 {
  "v": 1,
- "plans": {
-  "Amalia": {
-   "note": "Lurrus is your companion, so she starts outside the 100 cards. This only works while every creature, artifact and enchantment in the deck costs 2 or less. Some swaps in the Meta tab cost more (Kor Sanctifiers, Witch Enchanter, Elite Spellbinder, Ranger-Captain of Eos). If you bring those in, you play that game without Lurrus.",
-   "phases": [
-    {
-     "name": "Starter",
-     "about": "The whole game plan with cheap cards: gain life, grow Amalia, drain them, and rebuild after a board wipe. It has removal, hand attack and graveyard hate, so it isn't helpless against anything.",
-     "swaps": [],
-     "list": [
-      {
-       "n": "Amalia Benavides Aguirre",
-       "q": 1,
-       "c": "Commander"
-      },
-      {
-       "n": "Lurrus of the Dream-Den",
-       "q": 1,
-       "c": "Companion"
-      },
-      {
-       "n": "Soul Warden",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Soul's Attendant",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Aunt May",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Guide of Souls",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Suture Priest",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Starscape Cleric",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Lunarch Veteran",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Hinterland Sanctifier",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Daxos, Blessed by the Sun",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Sacred Cat",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Ruin-Lurker Bat",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Curious Farm Animals",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Liliana the Faultless",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Enlightened Confidant",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Vampire of the Dire Moon",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Soulmender",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Healer's Hawk",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Case of the Uneaten Feast",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Ajani's Welcome",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Blood Artist",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Zulaport Cutthroat",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Cruel Celebrant",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Vengeful Bloodwitch",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Marionette Apprentice",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Elas il-Kor, Sadistic Pilgrim",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Viscera Seer",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Carrion Feeder",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Umbral Collar Zealot",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Fleshtaker",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Bartolomé del Presidio",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Voice of the Blessed",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Essence Channeler",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Sorin of House Markov",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Mother of Runes",
-       "q": 1,
-       "c": "Protection"
-      },
-      {
-       "n": "Swords to Plowshares",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Fatal Push",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Cut Down",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Infernal Grasp",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Dismember",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Snuff Out",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Disfigure",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Oust",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Accursed Marauder",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Damn",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Deep-Cavern Bat",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Thoughtseize",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Inquisition of Kozilek",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Duress",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Unearth",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Raise the Past",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Return to the Ranks",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Rally the Ancestors",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Dewdrop Cure",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Helping Hand",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Jolted Awake",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Emperor of Bones",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Rotten Reunion",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Lingering Souls",
-       "q": 1,
-       "c": "Tokens"
-      },
-      {
-       "n": "Spectral Procession",
-       "q": 1,
-       "c": "Tokens"
-      },
-      {
-       "n": "Skullclamp",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Aether Vial",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Springleaf Drum",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Thraben Inspector",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Command Tower",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Godless Shrine",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Concealed Courtyard",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Caves of Koilos",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Isolated Chapel",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Fetid Heath",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Shattered Sanctum",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Silent Clearing",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Brightclimb Pathway",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Shineshadow Snarl",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Temple of Silence",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Tainted Field",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Scoured Barrens",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Evolving Wilds",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Bojuka Bog",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Snow-Covered Plains",
-       "q": 8,
-       "c": "Land"
-      },
-      {
-       "n": "Plains",
-       "q": 4,
-       "c": "Land"
-      },
-      {
-       "n": "Snow-Covered Swamp",
-       "q": 9,
-       "c": "Land"
-      }
-     ]
-    },
-    {
-     "name": "Minmax",
-     "about": "The biggest jump in power for what you spend: protection, free removal, steady card draw and smoother lands. This is a good place to stop for shop events.",
-     "swaps": [
-      {
-       "i": "Voice of Victory",
-       "o": "Disfigure",
-       "why": "They can't cast spells on your turn."
-      },
-      {
-       "i": "Giver of Runes",
-       "o": "Soulmender",
-       "why": "A second Mother of Runes, so your key creature stays alive."
-      },
-      {
-       "i": "Auriok Champion",
-       "o": "Curious Farm Animals",
-       "why": "Gains life like Soul Warden, and black and red removal can't touch it."
-      },
-      {
-       "i": "Dark Confidant",
-       "o": "Thraben Inspector",
-       "why": "An extra card every turn, and your lifegain pays for it."
-      },
-      {
-       "i": "Flare of Malice",
-       "o": "Oust",
-       "why": "Free if you sacrifice a black creature, and it beats hexproof."
-      },
-      {
-       "i": "Bitterbloom Bearer",
-       "o": "Spectral Procession",
-       "why": "A new flyer every turn, and each one triggers your lifegain."
-      },
-      {
-       "i": "Hammerhead, Maggia Boss",
-       "o": "Fleshtaker",
-       "why": "Sacrificing is free and he grows each time."
-      },
-      {
-       "i": "Shadowspear",
-       "o": "Vampire of the Dire Moon",
-       "why": "Gives Amalia lifelink and trample, and turns off hexproof."
-      },
-      {
-       "i": "Windswept Heath",
-       "o": "Evolving Wilds",
-       "why": "Finds Godless Shrine or Shadowy Backstreet, untapped if you need it."
-      },
-      {
-       "i": "Marsh Flats",
-       "o": "Tainted Field",
-       "why": "Your own-color fetch land. If you already have it, play it from phase 1."
-      },
-      {
-       "i": "Shadowy Backstreet",
-       "o": "Temple of Silence",
-       "why": "Both colors, and your fetch lands can find it."
-      },
-      {
-       "i": "Bleachbone Verge",
-       "o": "Shineshadow Snarl",
-       "why": "Both colors, almost always untapped."
-      },
-      {
-       "i": "Multiversal Passage",
-       "o": "Scoured Barrens",
-       "why": "Any color you need, untapped for 2 life."
-      },
-      {
-       "i": "Eiganjo, Seat of the Empire",
-       "o": "Plains",
-       "why": "A land that is also removal."
-      },
-      {
-       "i": "Takenuma, Abandoned Mire",
-       "o": "Snow-Covered Swamp",
-       "why": "A land that brings back a creature."
-      }
-     ],
-     "list": [
-      {
-       "n": "Amalia Benavides Aguirre",
-       "q": 1,
-       "c": "Commander"
-      },
-      {
-       "n": "Lurrus of the Dream-Den",
-       "q": 1,
-       "c": "Companion"
-      },
-      {
-       "n": "Soul Warden",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Soul's Attendant",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Aunt May",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Guide of Souls",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Suture Priest",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Starscape Cleric",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Lunarch Veteran",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Hinterland Sanctifier",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Daxos, Blessed by the Sun",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Sacred Cat",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Ruin-Lurker Bat",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Liliana the Faultless",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Enlightened Confidant",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Healer's Hawk",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Case of the Uneaten Feast",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Ajani's Welcome",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Auriok Champion",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Blood Artist",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Zulaport Cutthroat",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Cruel Celebrant",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Vengeful Bloodwitch",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Marionette Apprentice",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Elas il-Kor, Sadistic Pilgrim",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Viscera Seer",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Carrion Feeder",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Umbral Collar Zealot",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Bartolomé del Presidio",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Hammerhead, Maggia Boss",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Voice of the Blessed",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Essence Channeler",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Sorin of House Markov",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Mother of Runes",
-       "q": 1,
-       "c": "Protection"
-      },
-      {
-       "n": "Voice of Victory",
-       "q": 1,
-       "c": "Protection"
-      },
-      {
-       "n": "Giver of Runes",
-       "q": 1,
-       "c": "Protection"
-      },
-      {
-       "n": "Swords to Plowshares",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Fatal Push",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Cut Down",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Infernal Grasp",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Dismember",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Snuff Out",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Accursed Marauder",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Damn",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Flare of Malice",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Deep-Cavern Bat",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Thoughtseize",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Inquisition of Kozilek",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Duress",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Unearth",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Raise the Past",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Return to the Ranks",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Rally the Ancestors",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Dewdrop Cure",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Helping Hand",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Jolted Awake",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Emperor of Bones",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Rotten Reunion",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Lingering Souls",
-       "q": 1,
-       "c": "Tokens"
-      },
-      {
-       "n": "Bitterbloom Bearer",
-       "q": 1,
-       "c": "Tokens"
-      },
-      {
-       "n": "Skullclamp",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Aether Vial",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Springleaf Drum",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Dark Confidant",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Shadowspear",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Command Tower",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Godless Shrine",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Concealed Courtyard",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Caves of Koilos",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Isolated Chapel",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Fetid Heath",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Shattered Sanctum",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Silent Clearing",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Brightclimb Pathway",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Bojuka Bog",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Windswept Heath",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Marsh Flats",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Shadowy Backstreet",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Bleachbone Verge",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Multiversal Passage",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Eiganjo, Seat of the Empire",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Takenuma, Abandoned Mire",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Snow-Covered Plains",
-       "q": 8,
-       "c": "Land"
-      },
-      {
-       "n": "Plains",
-       "q": 3,
-       "c": "Land"
-      },
-      {
-       "n": "Snow-Covered Swamp",
-       "q": 8,
-       "c": "Land"
-      }
-     ]
-    },
-    {
-     "name": "Best in slot",
-     "about": "The strongest version. The top cards add power, and the fetch lands mostly add consistency, so buy the spells first and Scrubland last.",
-     "swaps": [
-      {
-       "i": "Ocelot Pride",
-       "o": "Healer's Hawk",
-       "why": "Makes a Cat at the end of every turn you gained life. The best 1-drop for this deck."
-      },
-      {
-       "i": "Orcish Bowmasters",
-       "o": "Accursed Marauder",
-       "why": "Two bodies, kills small creatures, and punishes extra draws."
-      },
-      {
-       "i": "Demonic Tutor",
-       "o": "Rotten Reunion",
-       "why": "Finds whatever wins the game right now."
-      },
-      {
-       "i": "The Meathook Massacre",
-       "o": "Damn",
-       "why": "A board wipe you control the size of, and then it drains."
-      },
-      {
-       "i": "Esper Sentinel",
-       "o": "Springleaf Drum",
-       "why": "Taxes their spells or draws you cards from turn 1."
-      },
-      {
-       "i": "Urza's Saga",
-       "o": "Bojuka Bog",
-       "why": "Finds Skullclamp or Shadowspear, and makes two big tokens."
-      },
-      {
-       "i": "Prismatic Vista",
-       "o": "Snow-Covered Swamp",
-       "why": "Fetches either of your basics."
-      },
-      {
-       "i": "Verdant Catacombs",
-       "o": "Snow-Covered Swamp",
-       "why": "Fetch land that finds your dual lands."
-      },
-      {
-       "i": "Polluted Delta",
-       "o": "Snow-Covered Swamp",
-       "why": "Fetch land that finds your dual lands."
-      },
-      {
-       "i": "Bloodstained Mire",
-       "o": "Plains",
-       "why": "Fetch land that finds your dual lands."
-      },
-      {
-       "i": "Arid Mesa",
-       "o": "Plains",
-       "why": "Fetch land that finds your dual lands."
-      },
-      {
-       "i": "Flooded Strand",
-       "o": "Plains",
-       "why": "Fetch land that finds your dual lands."
-      },
-      {
-       "i": "Shizo, Death's Storehouse",
-       "o": "Snow-Covered Plains",
-       "why": "Makes Amalia very hard to block."
-      },
-      {
-       "i": "Scrubland",
-       "o": "Snow-Covered Plains",
-       "why": "The perfect dual land. Buy it last, or never: the deck works without it."
-      }
-     ],
-     "list": [
-      {
-       "n": "Amalia Benavides Aguirre",
-       "q": 1,
-       "c": "Commander"
-      },
-      {
-       "n": "Lurrus of the Dream-Den",
-       "q": 1,
-       "c": "Companion"
-      },
-      {
-       "n": "Soul Warden",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Soul's Attendant",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Aunt May",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Guide of Souls",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Suture Priest",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Starscape Cleric",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Lunarch Veteran",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Hinterland Sanctifier",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Daxos, Blessed by the Sun",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Sacred Cat",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Ruin-Lurker Bat",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Liliana the Faultless",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Enlightened Confidant",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Case of the Uneaten Feast",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Ajani's Welcome",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Auriok Champion",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Ocelot Pride",
-       "q": 1,
-       "c": "Lifegain"
-      },
-      {
-       "n": "Blood Artist",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Zulaport Cutthroat",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Cruel Celebrant",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Vengeful Bloodwitch",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Marionette Apprentice",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Elas il-Kor, Sadistic Pilgrim",
-       "q": 1,
-       "c": "Drain"
-      },
-      {
-       "n": "Viscera Seer",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Carrion Feeder",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Umbral Collar Zealot",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Bartolomé del Presidio",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Hammerhead, Maggia Boss",
-       "q": 1,
-       "c": "Sacrifice outlet"
-      },
-      {
-       "n": "Voice of the Blessed",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Essence Channeler",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Sorin of House Markov",
-       "q": 1,
-       "c": "Big threat"
-      },
-      {
-       "n": "Mother of Runes",
-       "q": 1,
-       "c": "Protection"
-      },
-      {
-       "n": "Voice of Victory",
-       "q": 1,
-       "c": "Protection"
-      },
-      {
-       "n": "Giver of Runes",
-       "q": 1,
-       "c": "Protection"
-      },
-      {
-       "n": "Swords to Plowshares",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Fatal Push",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Cut Down",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Infernal Grasp",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Dismember",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Snuff Out",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Flare of Malice",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Orcish Bowmasters",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "The Meathook Massacre",
-       "q": 1,
-       "c": "Removal"
-      },
-      {
-       "n": "Deep-Cavern Bat",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Thoughtseize",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Inquisition of Kozilek",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Duress",
-       "q": 1,
-       "c": "Hand attack"
-      },
-      {
-       "n": "Unearth",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Raise the Past",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Return to the Ranks",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Rally the Ancestors",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Dewdrop Cure",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Helping Hand",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Jolted Awake",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Emperor of Bones",
-       "q": 1,
-       "c": "Bring back"
-      },
-      {
-       "n": "Lingering Souls",
-       "q": 1,
-       "c": "Tokens"
-      },
-      {
-       "n": "Bitterbloom Bearer",
-       "q": 1,
-       "c": "Tokens"
-      },
-      {
-       "n": "Skullclamp",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Aether Vial",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Dark Confidant",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Shadowspear",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Demonic Tutor",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Esper Sentinel",
-       "q": 1,
-       "c": "Cards and speed"
-      },
-      {
-       "n": "Command Tower",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Godless Shrine",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Concealed Courtyard",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Caves of Koilos",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Isolated Chapel",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Fetid Heath",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Shattered Sanctum",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Silent Clearing",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Brightclimb Pathway",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Windswept Heath",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Marsh Flats",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Shadowy Backstreet",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Bleachbone Verge",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Multiversal Passage",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Eiganjo, Seat of the Empire",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Takenuma, Abandoned Mire",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Urza's Saga",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Prismatic Vista",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Verdant Catacombs",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Polluted Delta",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Bloodstained Mire",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Arid Mesa",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Flooded Strand",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Shizo, Death's Storehouse",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Scrubland",
-       "q": 1,
-       "c": "Land"
-      },
-      {
-       "n": "Snow-Covered Plains",
-       "q": 6,
-       "c": "Land"
-      },
-      {
-       "n": "Snow-Covered Swamp",
-       "q": 5,
-       "c": "Land"
-      }
-     ]
-    }
-   ]
-  }
- },
+ "plans": {},
  "main": {
   "Light-Paws": {
    "v": "2026-12-28",
@@ -1933,6 +459,575 @@
     "Don't use the Flicker and Equipment swaps together. Hushbringer stops Kor Sanctifiers and Witch Enchanter when they enter.",
     "Doorkeeper Thrull is in your deck and stops your own cards too. Play Skyclave Apparition and Witch Enchanter before it.",
     "Don't use Helping Hand while your Containment Priest is out. The creature would be exiled instead."
+   ]
+  },
+  "Amalia": {
+   "v": "2026-12-29",
+   "list": [
+    {
+     "n": "Amalia Benavides Aguirre",
+     "q": 1,
+     "c": "Commander"
+    },
+    {
+     "n": "Lurrus of the Dream-Den",
+     "q": 1,
+     "c": "Companion"
+    },
+    {
+     "n": "Archfiend's Vessel",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Aunt May",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Auriok Champion",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Curious Farm Animals",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Daxos, Blessed by the Sun",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Enlightened Confidant",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Guide of Souls",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Hinterland Sanctifier",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Liliana the Faultless",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Lunarch Veteran",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Ocelot Pride",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Ruin-Lurker Bat",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Sacred Cat",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Soul Warden",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Soul's Attendant",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Starscape Cleric",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Ajani's Welcome",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Case of the Uneaten Feast",
+     "q": 1,
+     "c": "Lifegain"
+    },
+    {
+     "n": "Blood Artist",
+     "q": 1,
+     "c": "Drain"
+    },
+    {
+     "n": "Cruel Celebrant",
+     "q": 1,
+     "c": "Drain"
+    },
+    {
+     "n": "Elas il-Kor, Sadistic Pilgrim",
+     "q": 1,
+     "c": "Drain"
+    },
+    {
+     "n": "Marionette Apprentice",
+     "q": 1,
+     "c": "Drain"
+    },
+    {
+     "n": "Vengeful Bloodwitch",
+     "q": 1,
+     "c": "Drain"
+    },
+    {
+     "n": "Zulaport Cutthroat",
+     "q": 1,
+     "c": "Drain"
+    },
+    {
+     "n": "Bartolomé del Presidio",
+     "q": 1,
+     "c": "Sacrifice outlet"
+    },
+    {
+     "n": "Carrion Feeder",
+     "q": 1,
+     "c": "Sacrifice outlet"
+    },
+    {
+     "n": "Hammerhead, Maggia Boss",
+     "q": 1,
+     "c": "Sacrifice outlet"
+    },
+    {
+     "n": "Umbral Collar Zealot",
+     "q": 1,
+     "c": "Sacrifice outlet"
+    },
+    {
+     "n": "Viscera Seer",
+     "q": 1,
+     "c": "Sacrifice outlet"
+    },
+    {
+     "n": "Sorin of House Markov",
+     "q": 1,
+     "c": "Big threat"
+    },
+    {
+     "n": "Giver of Runes",
+     "q": 1,
+     "c": "Protection"
+    },
+    {
+     "n": "Mother of Runes",
+     "q": 1,
+     "c": "Protection"
+    },
+    {
+     "n": "Voice of Victory",
+     "q": 1,
+     "c": "Protection"
+    },
+    {
+     "n": "Accursed Marauder",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Orcish Bowmasters",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Dismember",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Erode",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Fatal Push",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Flare of Malice",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Razorgrass Ambush",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Requiting Hex",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Snuff Out",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Swords to Plowshares",
+     "q": 1,
+     "c": "Removal"
+    },
+    {
+     "n": "Ghost Vacuum",
+     "q": 1,
+     "c": "Graveyard hate"
+    },
+    {
+     "n": "Deep-Cavern Bat",
+     "q": 1,
+     "c": "Hand attack"
+    },
+    {
+     "n": "Duress",
+     "q": 1,
+     "c": "Hand attack"
+    },
+    {
+     "n": "Inquisition of Kozilek",
+     "q": 1,
+     "c": "Hand attack"
+    },
+    {
+     "n": "Thoughtseize",
+     "q": 1,
+     "c": "Hand attack"
+    },
+    {
+     "n": "Emperor of Bones",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Dewdrop Cure",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Helping Hand",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Jolted Awake",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Raise the Past",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Rally the Ancestors",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Return to the Ranks",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Unearth",
+     "q": 1,
+     "c": "Bring back"
+    },
+    {
+     "n": "Bitterbloom Bearer",
+     "q": 1,
+     "c": "Tokens"
+    },
+    {
+     "n": "Lingering Souls",
+     "q": 1,
+     "c": "Tokens"
+    },
+    {
+     "n": "Dark Confidant",
+     "q": 1,
+     "c": "Cards and speed"
+    },
+    {
+     "n": "Aether Vial",
+     "q": 1,
+     "c": "Cards and speed"
+    },
+    {
+     "n": "Shadowspear",
+     "q": 1,
+     "c": "Cards and speed"
+    },
+    {
+     "n": "Skullclamp",
+     "q": 1,
+     "c": "Cards and speed"
+    },
+    {
+     "n": "Demonic Tutor",
+     "q": 1,
+     "c": "Cards and speed"
+    },
+    {
+     "n": "Arid Mesa",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Bleachbone Verge",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Bloodstained Mire",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Brightclimb Pathway",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Caves of Koilos",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Command Tower",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Concealed Courtyard",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Dalkovan Encampment",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Eiganjo, Seat of the Empire",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Fetid Heath",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Flooded Strand",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Godless Shrine",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Isolated Chapel",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Marsh Flats",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Multiversal Passage",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Plaza of Heroes",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Polluted Delta",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Prismatic Vista",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Mana Confluence",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Shadowy Backstreet",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Shattered Sanctum",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Shizo, Death's Storehouse",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Silent Clearing",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Spymaster's Vault",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Takenuma, Abandoned Mire",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Urborg, Tomb of Yawgmoth",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Urza's Saga",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Verdant Catacombs",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Windswept Heath",
+     "q": 1,
+     "c": "Land"
+    },
+    {
+     "n": "Plains",
+     "q": 4,
+     "c": "Land"
+    },
+    {
+     "n": "Swamp",
+     "q": 3,
+     "c": "Land"
+    }
+   ],
+   "swaps": [
+    {
+     "vs": "Equipment, auras or artifacts",
+     "eg": "Cloud, Light-Paws",
+     "i": [
+      "Cathar Commando",
+      "Seam Rip"
+     ],
+     "o": [
+      "Archfiend's Vessel",
+      "Ghost Vacuum"
+     ]
+    },
+    {
+     "vs": "Big creatures",
+     "eg": "Atraxa, Tifa",
+     "i": [
+      "Path to Exile",
+      "Sheoldred's Edict"
+     ],
+     "o": [
+      "Ruin-Lurker Bat",
+      "Ghost Vacuum"
+     ]
+    },
+    {
+     "vs": "Graveyard decks",
+     "eg": "Terra, Uro",
+     "i": [
+      "Dauthi Voidwalker"
+     ],
+     "o": [
+      "Hammerhead, Maggia Boss"
+     ]
+    },
+    {
+     "vs": "Spell combo",
+     "eg": "Tasigur, Emry",
+     "i": [
+      "Drannith Magistrate",
+      "Grand Abolisher"
+     ],
+     "o": [
+      "Archfiend's Vessel",
+      "Hammerhead, Maggia Boss"
+     ]
+    },
+    {
+     "vs": "Red aggro",
+     "eg": "Zurgo, Deadpool",
+     "i": [
+      "Healer's Hawk",
+      "Vault Skirge"
+     ],
+     "o": [
+      "Aether Vial",
+      "Ghost Vacuum"
+     ]
+    },
+    {
+     "vs": "Board wipes",
+     "eg": "Quintorius",
+     "i": [
+      "Selfless Spirit"
+     ],
+     "o": [
+      "Aether Vial"
+     ]
+    }
+   ],
+   "buy": [
+    {
+     "i": "Scrubland",
+     "o": "Mana Confluence",
+     "why": "Makes the same two colors without costing life, and your fetch lands can find it. It is a small upgrade, so buy it last.",
+     "c": "Land"
+    }
+   ],
+   "tips": [
+    "Decide before round 1. Duel Commander normally has no sideboard, so you can't swap between games. Ask if the event has its own rule.",
+    "If you don't know what people play, change nothing.",
+    "Lurrus starts outside your 100 cards. She only works while every creature, artifact and enchantment in your deck costs 2 or less. All of these swaps are safe.",
+    "Against red decks, Mana Confluence costs 1 life each time you tap it, so tap your other lands first. If most people play red, use a Plains there."
    ]
   }
  }

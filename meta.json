@@ -61,24 +61,19 @@
     ],
     "Amalia": [
      [
-      "Scavenger Grounds",
-      "Evolving Wilds",
-      "Exiles graveyards on demand, yours too"
+      "Dauthi Voidwalker",
+      "Hammerhead, Maggia Boss",
+      "Their cards get exiled instead of going to the graveyard"
      ],
      [
-      "Elite Spellbinder",
-      "Cut Down",
-      "See their hand and make the best card cost 2 more"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Kaya's Guile",
-      "Disfigure",
-      "Makes them sacrifice, exiles a graveyard, or gains life"
-     ],
-     [
-      "Hope of Ghirapur",
-      "Auriok Champion",
-      "Stops noncreature spells for a turn"
+      "Grand Abolisher",
+      "Ruin-Lurker Bat",
+      "They can't cast spells on your turn"
      ]
     ]
    },
@@ -93,7 +88,8 @@
      "Voice of Victory",
      "Thoughtseize",
      "Duress",
-     "Kambal, Consul of Allocation"
+     "Inquisition of Kozilek",
+     "Ghost Vacuum"
     ]
    },
    "src": "https://www.mtgtop8.com/event?e=95819&d=926658&f=EDH"
@@ -136,19 +132,19 @@
     ],
     "Amalia": [
      [
-      "Mask of Law and Grace",
-      "Helping Hand",
-      "Protection from black and red"
+      "Healer's Hawk",
+      "Aether Vial",
+      "Lifelink flyer for 1 mana"
      ],
      [
-      "Kaya's Guile",
-      "Duress",
-      "Makes them sacrifice, exiles a graveyard, or gains life"
+      "Vault Skirge",
+      "Ghost Vacuum",
+      "Lifelink flyer that blocks early attacks"
      ],
      [
-      "Portable Hole",
-      "Reprieve",
-      "Exiles a cheap permanent for 1 mana"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -208,18 +204,18 @@
     "Amalia": [
      [
       "Sheoldred's Edict",
-      "Path to Exile",
+      "Ghost Vacuum",
       "They sacrifice, so hexproof and protection don't help"
      ],
      [
-      "Kaya's Guile",
-      "Cut Down",
-      "Makes them sacrifice, exiles a graveyard, or gains life"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Elite Spellbinder",
-      "Disfigure",
-      "See their hand and make the best card cost 2 more"
+      "Grand Abolisher",
+      "Hammerhead, Maggia Boss",
+      "They can't cast spells on your turn"
      ]
     ]
    },
@@ -277,19 +273,19 @@
     ],
     "Amalia": [
      [
-      "Elite Spellbinder",
-      "Disfigure",
-      "See their hand and make the best card cost 2 more"
+      "Grand Abolisher",
+      "Hammerhead, Maggia Boss",
+      "They can't cast spells on your turn"
      ],
      [
-      "Kaya's Guile",
-      "Cut Down",
-      "Makes them sacrifice, exiles a graveyard, or gains life"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Archivist of Oghma",
-      "Jolted Awake",
-      "Draws every time they fetch or tutor"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -304,7 +300,7 @@
      "Voice of Victory",
      "Thoughtseize",
      "Auriok Champion",
-     "Infernal Grasp"
+     "Dismember"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/aragorn-king-of-gondor/"
@@ -348,19 +344,19 @@
     ],
     "Amalia": [
      [
-      "Portable Hole",
-      "Duress",
-      "Exiles a cheap permanent for 1 mana"
+      "Healer's Hawk",
+      "Aether Vial",
+      "Lifelink flyer for 1 mana"
      ],
      [
-      "Witch Enchanter",
-      "Reprieve",
-      "Destroys an artifact or enchantment, or is a land"
+      "Vault Skirge",
+      "Ghost Vacuum",
+      "Lifelink flyer that blocks early attacks"
      ],
      [
-      "Get Lost",
-      "Rotten Reunion",
-      "2-mana removal for creatures and enchantments"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -373,8 +369,8 @@
     ],
     "Amalia": [
      "Fatal Push",
-     "Cut Down",
-     "Disfigure",
+     "Requiting Hex",
+     "Erode",
      "Swords to Plowshares",
      "Soul Warden"
     ]
@@ -419,19 +415,19 @@
     ],
     "Amalia": [
      [
-      "Portable Hole",
-      "Duress",
-      "Exiles a cheap permanent for 1 mana"
+      "Seam Rip",
+      "Ghost Vacuum",
+      "Exiles a permanent that costs 2 or less"
      ],
      [
-      "Get Lost",
-      "Reprieve",
-      "2-mana removal for creatures and enchantments"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ],
      [
-      "Fateful Absence",
-      "Auriok Champion",
-      "2-mana instant removal"
+      "Cathar Commando",
+      "Archfiend's Vessel",
+      "Destroys an artifact or enchantment"
      ]
     ]
    },
@@ -445,9 +441,9 @@
     ],
     "Amalia": [
      "Fatal Push",
-     "Cut Down",
-     "Disfigure",
-     "Infernal Grasp",
+     "Requiting Hex",
+     "Erode",
+     "Dismember",
      "Blood Artist"
     ]
    },
@@ -491,24 +487,19 @@
     ],
     "Amalia": [
      [
-      "Witch Enchanter",
-      "Auriok Champion",
-      "Destroys an artifact or enchantment, or is a land"
-     ],
-     [
-      "Kor Sanctifiers",
-      "Rotten Reunion",
+      "Cathar Commando",
+      "Archfiend's Vessel",
       "Destroys an artifact or enchantment"
      ],
      [
-      "Portable Hole",
-      "Reprieve",
-      "Exiles a cheap permanent for 1 mana"
+      "Seam Rip",
+      "Ghost Vacuum",
+      "Exiles a permanent that costs 2 or less"
      ],
      [
-      "March of Otherworldly Light",
-      "Curious Farm Animals",
-      "Exiles artifacts, creatures or enchantments"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -521,10 +512,9 @@
     ],
     "Amalia": [
      "Fatal Push",
-     "Cut Down",
-     "Disfigure",
-     "Duress",
-     "Swift Reconfiguration"
+     "Requiting Hex",
+     "Erode",
+     "Duress"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/cloud-midgar-mercenary/"
@@ -572,24 +562,24 @@
     ],
     "Amalia": [
      [
-      "Hope of Ghirapur",
-      "Disfigure",
-      "Stops noncreature spells for a turn"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Elite Spellbinder",
-      "Cut Down",
-      "See their hand and make the best card cost 2 more"
+      "Grand Abolisher",
+      "Hammerhead, Maggia Boss",
+      "They can't cast spells on your turn"
      ],
      [
-      "Ranger-Captain of Eos",
-      "Auriok Champion",
-      "Sacrifice it to stop noncreature spells for a turn"
+      "Selfless Spirit",
+      "Aether Vial",
+      "Sacrifice it so your creatures survive a board wipe that destroys"
      ],
      [
-      "Teferi's Protection",
-      "Fatal Push",
-      "Survives a board wipe"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -605,8 +595,7 @@
      "Voice of Victory",
      "Thoughtseize",
      "Inquisition of Kozilek",
-     "Duress",
-     "Kambal, Consul of Allocation"
+     "Duress"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/atraxa-grand-unifier/"
@@ -649,24 +638,19 @@
     ],
     "Amalia": [
      [
+      "Cathar Commando",
+      "Archfiend's Vessel",
+      "Destroys an artifact or enchantment"
+     ],
+     [
+      "Seam Rip",
+      "Ghost Vacuum",
+      "Exiles a permanent that costs 2 or less"
+     ],
+     [
       "Sheoldred's Edict",
-      "Path to Exile",
+      "Ruin-Lurker Bat",
       "They sacrifice, so hexproof and protection don't help"
-     ],
-     [
-      "Kaya's Guile",
-      "Auriok Champion",
-      "Makes them sacrifice, exiles a graveyard, or gains life"
-     ],
-     [
-      "Witch Enchanter",
-      "Reprieve",
-      "Destroys an artifact or enchantment, or is a land"
-     ],
-     [
-      "Portable Hole",
-      "Duress",
-      "Exiles a cheap permanent for 1 mana"
      ]
     ]
    },
@@ -680,9 +664,8 @@
     ],
     "Amalia": [
      "Fatal Push",
-     "Cut Down",
-     "Swift Reconfiguration",
-     "Infernal Grasp"
+     "Requiting Hex",
+     "Dismember"
     ]
    },
    "src": "https://www.mtgtop8.com/event?e=95312&f=EDH"
@@ -725,19 +708,19 @@
     ],
     "Amalia": [
      [
-      "Elite Spellbinder",
-      "Cut Down",
-      "See their hand and make the best card cost 2 more"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Hope of Ghirapur",
-      "Disfigure",
-      "Stops noncreature spells for a turn"
+      "Grand Abolisher",
+      "Hammerhead, Maggia Boss",
+      "They can't cast spells on your turn"
      ],
      [
-      "Archivist of Oghma",
-      "Jolted Awake",
-      "Draws every time they fetch or tutor"
+      "Selfless Spirit",
+      "Aether Vial",
+      "Sacrifice it so your creatures survive a board wipe that destroys"
      ]
     ]
    },
@@ -752,7 +735,7 @@
      "Voice of Victory",
      "Thoughtseize",
      "Duress",
-     "Infernal Grasp"
+     "Dismember"
     ]
    },
    "src": "https://mtgtop8.com/event?e=95915&d=927351&f=EDH"
@@ -796,19 +779,19 @@
     ],
     "Amalia": [
      [
-      "Mask of Law and Grace",
-      "Helping Hand",
-      "Protection from black and red"
+      "Dauthi Voidwalker",
+      "Hammerhead, Maggia Boss",
+      "Their cards get exiled instead of going to the graveyard"
      ],
      [
-      "Portable Hole",
-      "Duress",
-      "Exiles a cheap permanent for 1 mana"
+      "Healer's Hawk",
+      "Aether Vial",
+      "Lifelink flyer for 1 mana"
      ],
      [
-      "Scavenger Grounds",
-      "Evolving Wilds",
-      "Exiles graveyards on demand, yours too"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -823,7 +806,8 @@
      "Auriok Champion",
      "Soul Warden",
      "Blood Artist",
-     "Swords to Plowshares"
+     "Swords to Plowshares",
+     "Ghost Vacuum"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/ellie-brick-master-ellie-vengeful-hunter/"
@@ -871,23 +855,18 @@
     ],
     "Amalia": [
      [
-      "Scavenger Grounds",
-      "Evolving Wilds",
-      "Exiles graveyards on demand, yours too"
+      "Dauthi Voidwalker",
+      "Hammerhead, Maggia Boss",
+      "Their cards get exiled instead of going to the graveyard"
      ],
      [
-      "Kaya's Guile",
-      "Disfigure",
-      "Makes them sacrifice, exiles a graveyard, or gains life"
-     ],
-     [
-      "Get Lost",
-      "Cut Down",
-      "2-mana removal for creatures and enchantments"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ],
      [
       "Sheoldred's Edict",
-      "Fatal Push",
+      "Aether Vial",
       "They sacrifice, so hexproof and protection don't help"
      ]
     ]
@@ -901,10 +880,11 @@
     ],
     "Amalia": [
      "Swords to Plowshares",
-     "Path to Exile",
+     "Erode",
      "Thoughtseize",
      "Duress",
-     "Infernal Grasp"
+     "Dismember",
+     "Ghost Vacuum"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/terra-magical-adept/"
@@ -942,19 +922,19 @@
     ],
     "Amalia": [
      [
-      "Get Lost",
-      "Duress",
-      "2-mana removal for creatures and enchantments"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ],
      [
       "Sheoldred's Edict",
-      "Reprieve",
+      "Ghost Vacuum",
       "They sacrifice, so hexproof and protection don't help"
      ],
      [
-      "Portable Hole",
-      "Auriok Champion",
-      "Exiles a cheap permanent for 1 mana"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ]
     ]
    },
@@ -966,10 +946,10 @@
     ],
     "Amalia": [
      "Fatal Push",
-     "Cut Down",
-     "Infernal Grasp",
+     "Requiting Hex",
+     "Dismember",
      "Swords to Plowshares",
-     "Path to Exile"
+     "Erode"
     ]
    },
    "src": "https://www.mtgtop8.com/archetype?a=2643&meta=115&f=EDH"
@@ -1012,19 +992,19 @@
     ],
     "Amalia": [
      [
-      "Elite Spellbinder",
-      "Cut Down",
-      "See their hand and make the best card cost 2 more"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Hope of Ghirapur",
-      "Disfigure",
-      "Stops noncreature spells for a turn"
+      "Grand Abolisher",
+      "Hammerhead, Maggia Boss",
+      "They can't cast spells on your turn"
      ],
      [
-      "Teferi's Protection",
-      "Rotten Reunion",
-      "Survives a board wipe"
+      "Selfless Spirit",
+      "Aether Vial",
+      "Sacrifice it so your creatures survive a board wipe that destroys"
      ]
     ]
    },
@@ -1039,7 +1019,7 @@
      "Auriok Champion",
      "Voice of Victory",
      "Thoughtseize",
-     "Kambal, Consul of Allocation"
+     "Inquisition of Kozilek"
     ]
    },
    "src": "https://www.mtgtop8.com/event?e=95850&f=EDH"
@@ -1087,24 +1067,19 @@
     ],
     "Amalia": [
      [
-      "Hope of Ghirapur",
-      "Auriok Champion",
-      "Stops noncreature spells for a turn"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Ranger-Captain of Eos",
-      "Disfigure",
-      "Sacrifice it to stop noncreature spells for a turn"
+      "Grand Abolisher",
+      "Hammerhead, Maggia Boss",
+      "They can't cast spells on your turn"
      ],
      [
-      "Scavenger Grounds",
-      "Evolving Wilds",
-      "Exiles graveyards on demand, yours too"
-     ],
-     [
-      "Elite Spellbinder",
-      "Cut Down",
-      "See their hand and make the best card cost 2 more"
+      "Dauthi Voidwalker",
+      "Ruin-Lurker Bat",
+      "Their cards get exiled instead of going to the graveyard"
      ]
     ]
    },
@@ -1119,7 +1094,8 @@
      "Voice of Victory",
      "Thoughtseize",
      "Duress",
-     "Inquisition of Kozilek"
+     "Inquisition of Kozilek",
+     "Ghost Vacuum"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/tasigur-the-golden-fang/"
@@ -1167,24 +1143,19 @@
     ],
     "Amalia": [
      [
-      "Scavenger Grounds",
-      "Evolving Wilds",
-      "Exiles graveyards on demand, yours too"
+      "Dauthi Voidwalker",
+      "Hammerhead, Maggia Boss",
+      "Their cards get exiled instead of going to the graveyard"
      ],
      [
-      "Witch Enchanter",
-      "Auriok Champion",
-      "Destroys an artifact or enchantment, or is a land"
-     ],
-     [
-      "March of Otherworldly Light",
-      "Helping Hand",
-      "Exiles artifacts, creatures or enchantments"
-     ],
-     [
-      "Kor Sanctifiers",
-      "Rotten Reunion",
+      "Cathar Commando",
+      "Archfiend's Vessel",
       "Destroys an artifact or enchantment"
+     ],
+     [
+      "Drannith Magistrate",
+      "Ruin-Lurker Bat",
+      "They can only cast spells from their hand, so no commander"
      ]
     ]
    },
@@ -1197,9 +1168,10 @@
     ],
     "Amalia": [
      "Fatal Push",
-     "Cut Down",
+     "Requiting Hex",
      "Voice of Victory",
-     "Duress"
+     "Duress",
+     "Ghost Vacuum"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/emry-lurker-of-the-loch/"
@@ -1247,24 +1219,19 @@
     ],
     "Amalia": [
      [
-      "Get Lost",
-      "Cut Down",
-      "2-mana removal that also hits planeswalkers"
+      "Selfless Spirit",
+      "Aether Vial",
+      "Sacrifice it so your creatures survive a board wipe that destroys"
      ],
      [
-      "Fateful Absence",
-      "Disfigure",
-      "2-mana instant that also hits planeswalkers"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Scavenger Grounds",
-      "Evolving Wilds",
-      "Exiles graveyards on demand, yours too"
-     ],
-     [
-      "Teferi's Protection",
-      "Rotten Reunion",
-      "Survives a board wipe"
+      "Dauthi Voidwalker",
+      "Hammerhead, Maggia Boss",
+      "Their cards get exiled instead of going to the graveyard"
      ]
     ]
    },
@@ -1279,7 +1246,8 @@
      "Voice of Victory",
      "Thoughtseize",
      "Duress",
-     "Auriok Champion"
+     "Auriok Champion",
+     "Ghost Vacuum"
     ]
    },
    "src": "https://mtgcommand.app/primer/duel-commander/quintorius-history-chaser/"
@@ -1322,19 +1290,19 @@
     ],
     "Amalia": [
      [
-      "Portable Hole",
-      "Reprieve",
-      "Exiles a cheap permanent for 1 mana"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ],
      [
-      "Elite Spellbinder",
-      "Duress",
-      "See their hand and make the best card cost 2 more"
+      "Grand Abolisher",
+      "Hammerhead, Maggia Boss",
+      "They can't cast spells on your turn"
      ],
      [
-      "Archivist of Oghma",
-      "Jolted Awake",
-      "Draws every time they fetch or tutor"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -1348,7 +1316,7 @@
     "Amalia": [
      "Voice of Victory",
      "Fatal Push",
-     "Cut Down",
+     "Requiting Hex",
      "Swords to Plowshares"
     ]
    },
@@ -1392,19 +1360,19 @@
     ],
     "Amalia": [
      [
-      "Mask of Law and Grace",
-      "Helping Hand",
-      "Protection from black and red"
+      "Healer's Hawk",
+      "Aether Vial",
+      "Lifelink flyer for 1 mana"
      ],
      [
-      "Get Lost",
-      "Reprieve",
-      "2-mana removal for creatures and enchantments"
+      "Vault Skirge",
+      "Ghost Vacuum",
+      "Lifelink flyer that blocks early attacks"
      ],
      [
-      "Portable Hole",
-      "Duress",
-      "Exiles a cheap permanent for 1 mana"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ]
     ]
    },
@@ -1419,7 +1387,7 @@
      "Auriok Champion",
      "Soul Warden",
      "Fatal Push",
-     "Disfigure"
+     "Erode"
     ]
    },
    "src": "https://www.mtgtop8.com/event?e=95630&d=925311&f=EDH"
@@ -1462,19 +1430,19 @@
     ],
     "Amalia": [
      [
-      "Get Lost",
-      "Duress",
-      "2-mana removal for creatures and enchantments"
+      "Path to Exile",
+      "Ruin-Lurker Bat",
+      "Exiles any creature for 1 mana"
      ],
      [
-      "Archivist of Oghma",
-      "Jolted Awake",
-      "Draws every time they fetch or tutor"
+      "Sheoldred's Edict",
+      "Ghost Vacuum",
+      "They sacrifice, so hexproof and protection don't help"
      ],
      [
-      "Portable Hole",
-      "Auriok Champion",
-      "Exiles a cheap permanent for 1 mana"
+      "Drannith Magistrate",
+      "Archfiend's Vessel",
+      "They can only cast spells from their hand, so no commander"
      ]
     ]
    },
@@ -1487,7 +1455,7 @@
     ],
     "Amalia": [
      "Fatal Push",
-     "Infernal Grasp",
+     "Dismember",
      "Swords to Plowshares",
      "Thoughtseize"
     ]
